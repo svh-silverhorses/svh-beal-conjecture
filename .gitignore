@@ -1,18 +1,19 @@
 # Lean 4 / Lake build artifacts
-lean4/.lake/
-lean4/build/
+lean4-formal-proofs/.lake/
+lean4-formal-proofs/build/
+**/.lake/
 *.olean
 *.ilean
 *.trace
 
 # C++ compiled binaries and build objects
-engines/cpp/fractal_crt_neon_u256
-engines/cpp/beal_3411_u256_engine
-engines/cpp/nearmiss_descent_feedback
-engines/cpp/attack_bench_runner
-engines/cpp/attack_bench_runner_v2
-engines/cpp/gate2_kraus_deep
-engines/cpp/svh_gen8_adaptive_mesh
+computational-engines/cpp-neon-sieves/fractal_crt_neon_u256
+computational-engines/cpp-neon-sieves/beal_3411_u256_engine
+computational-engines/cpp-neon-sieves/nearmiss_descent_feedback
+computational-engines/cpp-neon-sieves/attack_bench_runner
+computational-engines/cpp-neon-sieves/attack_bench_runner_v2
+computational-engines/cpp-neon-sieves/gate2_kraus_deep
+computational-engines/cpp-neon-sieves/svh_gen8_adaptive_mesh
 *.o
 *.dSYM/
 
