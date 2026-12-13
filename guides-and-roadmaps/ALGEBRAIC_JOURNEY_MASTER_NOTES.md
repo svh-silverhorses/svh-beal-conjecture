@@ -81,7 +81,7 @@ z_{n+1} = z_n^2 + c.
 ```
 
 - **Escape-Radius Dichotomy:** If $`\lvert z_n\rvert > 2`$ at any step, the triangle inequality forces $`|z_{n+1}| = |z_n^2 + c| \ge |z_n|^2 - |c| > |z_n|`$, so $`\lvert z_n\rvert \to \infty`$ irrevocably. The Mandelbrot set $`\mathcal{M}`$ is the exact boundary of points whose orbits stay trapped forever.
-- **Zero-Memory / High-Iteration Principle:** You do *not* store a 40 GB table of every complex coordinate to test membership in $`\mathcal{M}`$; you hold just two floating-point numbers $`(x, y)`$ in CPU registers (~16–24 bytes!) and let pure algebraic iteration do the filtering.
+- **Zero-Memory / High-Iteration Principle:** You do *not* store a 40 GB table of every complex coordinate to test membership in $`\mathcal{M}`$; you hold just two floating-point numbers $`(x, y)`$ in CPU registers (~16–24 bytes) and let pure algebraic iteration do the filtering.
 
 ### 2. The Intuition
 Two core principles were born right here and governed the entire Beal program:
@@ -90,8 +90,8 @@ Two core principles were born right here and governed the entire Beal program:
 
 ### 3. Step-by-Step Thinking Process
 - *Question:* How can a single laptop test trillions of Diophantine triples $`A^x + B^y = C^z`$ without running out of RAM?
-- *Pivot:* Treat each candidate $`(A, B)`$ like a point $`c`$ in the Mandelbrot plane: apply cheap local modular tests in CPU registers (24 bytes per thread!) so `99.9%+` of candidates "escape" (get rejected as impossible) in 1–2 nanoseconds before a single 256-bit multiplication ever runs.
-- *Outcome:* Directly inspired the 6-to-8-generation RAM collapse (`40 GB → 400 MB → 4 MB → 240 KB → 2.56 KB → 24 B`), eventually reaching **`3.90 trillion checks/second`** on Apple Silicon!
+- *Pivot:* Treat each candidate $`(A, B)`$ like a point $`c`$ in the Mandelbrot plane: apply cheap local modular tests in CPU registers (24 bytes per thread) so `99.9%+` of candidates "escape" (get rejected as impossible) in 1–2 nanoseconds before a single 256-bit multiplication ever runs.
+- *Outcome:* Directly inspired the 6-to-8-generation RAM collapse (`40 GB → 400 MB → 4 MB → 240 KB → 2.56 KB → 24 B`), eventually reaching **`3.90 trillion checks/second`** on Apple Silicon.
 
 ### 4. Verified Artifacts
 - *The Mandelbrot Toolkit* & *From 40 Gigabytes to 24 Bytes — RAM State Efficiency and the Mandelbrot Iteration Principle* (SVH Research Articles).
@@ -134,7 +134,7 @@ A^3 + B^3 = (A + B)(A + \omega B)(A + \omega^2 B).
 ```
 
 ### 2. The Intuition
-Seeing $`1 + \omega + \omega^2 = 0`$ after studying complex-plane orbits made a light bulb explode: **cubes are secretly $`120^\circ`$ rotations!** Once you step off $`\mathbb{Z}`$ into the hexagonal lattice $`\mathbb{Z}[\omega]`$, a sum of two cubes $`A^3 + B^3`$ is no longer an indivisible blob—it is a product of **three symmetric complex factors** whose sum vanishes cleanly:
+Seeing $`1 + \omega + \omega^2 = 0`$ after studying complex-plane orbits made a light bulb explode: **cubes are secretly $`120^\circ`$ rotations.** Once you step off $`\mathbb{Z}`$ into the hexagonal lattice $`\mathbb{Z}[\omega]`$, a sum of two cubes $`A^3 + B^3`$ is no longer an indivisible blob—it is a product of **three symmetric complex factors** whose sum vanishes cleanly:
 
 ```math
 (A + B) + \omega(A + \omega B) + \omega^2(A + \omega^2 B) = 0.
@@ -149,16 +149,16 @@ Seeing $`1 + \omega + \omega^2 = 0`$ after studying complex-plane orbits made a 
 (A + B) - (A + \omega B) = (1 - \omega)B = \lambda B.
 ```
 
-   Because $`\gcd(A, B) = 1`$ in $`\mathbb{Z}`$, any common Eisenstein prime dividing two of the three factors MUST divide $`\lambda = 1 - \omega`$!
+   Because $`\gcd(A, B) = 1`$ in $`\mathbb{Z}`$, any common Eisenstein prime dividing two of the three factors MUST divide $`\lambda = 1 - \omega`$.
 4. **Case Split on $`\lambda \mid C`$:**
-   - Case 1 ($`\lambda \nmid C`$, i.e., $`3 \nmid C`$): All three factors are pairwise coprime in the UFD $`\mathbb{Z}[\omega]`$, so each factor must be a unit times a cube. Check modulo $`9`$ ($`\lambda^4`$): every cube not divisible by $`\lambda`$ satisfies $`\alpha^3 \equiv \pm 1 \pmod 9`$, so $`\pm 1 \pm 1 \equiv \pm 1 \pmod 9`$ is impossible!
-   - Case 2 ($`\lambda \mid C`$, i.e., $`3 \mid C`$): Write $`C = \lambda^k C_0`$ with $`\lambda \nmid C_0`$. Dividing out $`\lambda`$ gives a **strictly smaller** valuation $`k \to k - 1`$ satisfying the exact same equation (**Infinite Descent Funnel**!). Since $`k \in \mathbb{N}`$ cannot decrease forever, no nonzero solution exists!
-5. **The Wall We Hit Next:** What happens when the exponents are **different** ($`A^3 + B^4 = C^{11}`$ or $`A^3 + B^5 = C^7`$)? You can no longer factor $`A^3 + B^4`$ linearly in $`\mathbb{Z}[\omega]`$! That forced Stage 2 and Stage 3.
+   - Case 1 ($`\lambda \nmid C`$, i.e., $`3 \nmid C`$): All three factors are pairwise coprime in the UFD $`\mathbb{Z}[\omega]`$, so each factor must be a unit times a cube. Check modulo $`9`$ ($`\lambda^4`$): every cube not divisible by $`\lambda`$ satisfies $`\alpha^3 \equiv \pm 1 \pmod 9`$, so $`\pm 1 \pm 1 \equiv \pm 1 \pmod 9`$ is impossible.
+   - Case 2 ($`\lambda \mid C`$, i.e., $`3 \mid C`$): Write $`C = \lambda^k C_0`$ with $`\lambda \nmid C_0`$. Dividing out $`\lambda`$ gives a **strictly smaller** valuation $`k \to k - 1`$ satisfying the exact same equation (**Infinite Descent Funnel**). Since $`k \in \mathbb{N}`$ cannot decrease forever, no nonzero solution exists.
+5. **The Wall We Hit Next:** What happens when the exponents are **different** ($`A^3 + B^4 = C^{11}`$ or $`A^3 + B^5 = C^7`$)? You can no longer factor $`A^3 + B^4`$ linearly in $`\mathbb{Z}[\omega]`$. That forced Stage 2 and Stage 3.
 
 ### 4. Verified Artifacts
 - **SVH Series I** (`arxiv-papers/01-eisenstein-descent-and-cubic-slice/main.tex`)
 - **Lean 4 (`SeriesI_Eisenstein.lean`, 7 verified theorems):** `norm_mul`, `norm_nonneg`, `norm_eq_zero_iff`, `omega_identities`, `lambda_ramification`, `cubic_factorization`, `beal_parity_and_k_ge_3`.
-- (Spin-off: The exact $`1+\omega+\omega^2=0`$ three-way cancellation & $`\lambda`$-descent became the `SVH-E3` Hexagonal Ternary Semiconductor RTL/SPICE architecture in Series VI!)
+- (Spin-off: The exact $`1+\omega+\omega^2=0`$ three-way cancellation & $`\lambda`$-descent became the `SVH-E3` Hexagonal Ternary Semiconductor RTL/SPICE architecture in Series VI)
 
 ---
 
@@ -177,7 +177,7 @@ Seeing $`1 + \omega + \omega^2 = 0`$ after studying complex-plane orbits made a 
 ```
 
   A triple $`(A, B, C)`$ is valid mod $`M_0 = M_a M_b`$ iff it survives *every* prime factor simultaneously.
-- **Unconditional 2-Adic Parity Lemma (`beal_parity_and_k_ge_3`):** In any coprime solution $`A^x + B^y = C^z`$ ($`x, y, z \ge 3`$), **exactly one** of $`A, B, C`$ is even and the other two are odd. Since the even term is raised to an exponent $`\ge 3`$, it is divisible by at least $`2^3 = 8`$ (giving exact $`2`$-adic valuation $`k \ge 3`$ and a guaranteed $`2^{12}`$ cancellation later in Stage 6!).
+- **Unconditional 2-Adic Parity Lemma (`beal_parity_and_k_ge_3`):** In any coprime solution $`A^x + B^y = C^z`$ ($`x, y, z \ge 3`$), **exactly one** of $`A, B, C`$ is even and the other two are odd. Since the even term is raised to an exponent $`\ge 3`$, it is divisible by at least $`2^3 = 8`$ (giving exact $`2`$-adic valuation $`k \ge 3`$ and a guaranteed $`2^{12}`$ cancellation later in Stage 6).
 
 ### 2. The Intuition
 Before attempting a theoretical proof of an open signature like $`(3, 5, 7)`$ or $`(3, 4, 11)`$, we wanted to know: *could a counterexample actually exist?* Combining the Mandelbrot stateless-register habit (Stage 0) with CRT power-residue bitmasks built an algebraic sieve so tight that 99.9%+ of pairs die in L1 cache.
@@ -186,8 +186,8 @@ Before attempting a theoretical proof of an open signature like $`(3, 5, 7)`$ or
 1. Choose primes $`q_i \equiv 1 \pmod{\mathrm{lcm}}`$ where $`x`$-th, $`y`$-th, and $`z`$-th powers are maximally sparse (e.g., $`M_0 = 17{,}848{,}467`$ for $`(3,4,11)`$).
 2. Precompute tiny survivor bitmasks fitting completely inside ARM64 L1 cache (`2.56 KB` → `24 B` hot loop).
 3. Use 4-wide ARM64 NEON SIMD (`uint64x2_t` / division-free Barrett/Montgomery reduction + 2-level Fractal CRT) so 8 CPU cores test **4 pairs per clock cycle** in exact 256-bit arithmetic (`__uint128_t` limbs).
-4. **Result:** Certified **174 / 174** open Beal signatures (all exponent triples from $`\{3,4,5,7,11,13,17,19,23,29\}`$) from $`10^{38.5}`$ up to $`10^{54}`$ (`482T+` cumulative checks, peak **`3.90 T/s`**, **`0` coprime hits**!).
-5. **The Wall We Hit Next:** Computation alone can never check up to $`\infty`$ — *unless* we can mathematically connect a finite floor $`M_{\mathrm{floor}} = 10^{38.5}\text{--}10^{54}`$ to an analytic upper bound! That insight planted the seed for Stage 6 (Proof-Collision Inversion).
+4. **Result:** Certified **174 / 174** open Beal signatures (all exponent triples from $`\{3,4,5,7,11,13,17,19,23,29\}`$) from $`10^{38.5}`$ up to $`10^{54}`$ (`482T+` cumulative checks, peak **`3.90 T/s`**, **`0` coprime hits**).
+5. **The Wall We Hit Next:** Computation alone can never check up to $`\infty`$ — *unless* we can mathematically connect a finite floor $`M_{\mathrm{floor}} = 10^{38.5}\text{--}10^{54}`$ to an analytic upper bound. That insight planted the seed for Stage 6 (Proof-Collision Inversion).
 
 ### 4. Verified Artifacts
 - `computational-engines/cpp-neon-sieves/fractal_crt_neon_u256.cpp`, `computational-engines/cpp-neon-sieves/svh_gen8_adaptive_mesh.cpp` (`309.10T` new checks in Gen-8, `0` hits), `computational-engines/verified-benchmark-results/sweep_174_results.json`.
@@ -209,7 +209,7 @@ S(x, y, z) := \frac{1}{x} + \frac{1}{y} + \frac{1}{z}, \qquad \chi(x, y, z) := S
 
   - $`S > 1`$ (*spherical*): infinitely many coprime solutions (e.g., Pythagorean $`(2,2,2)`$, $`(2,3,5)`$).
   - $`S = 1`$ (*Euclidean*): genus-1 elliptic curve; finite/no solutions ($`(3,3,3)`$, $`(2,4,4)`$, $`(2,3,6)`$).
-  - $`S < 1`$ (*hyperbolic*): by **Darmon–Granville (1995) + Faltings's Theorem (1983)**, *every* fixed signature $`(x,y,z)`$ with $`S < 1`$ has **at most finitely many** primitive solutions! Every Beal signature ($`x,y,z \ge 3`$, not all $`3`$) satisfies $`S \le \frac{11}{12} < 1`$.
+  - $`S < 1`$ (*hyperbolic*): by **Darmon–Granville (1995) + Faltings's Theorem (1983)**, *every* fixed signature $`(x,y,z)`$ with $`S < 1`$ has **at most finitely many** primitive solutions. Every Beal signature ($`x,y,z \ge 3`$, not all $`3`$) satisfies $`S \le \frac{11}{12} < 1`$.
 - **The Radical & `abc` Quality:**
 
 ```math
@@ -219,17 +219,17 @@ S(x, y, z) := \frac{1}{x} + \frac{1}{y} + \frac{1}{z}, \qquad \chi(x, y, z) := S
   For a Beal triple $`(A^x, B^y, C^z)`$ with $`M = \max(A^x, B^y, C^z)`$:
 
 ```math
-\mathrm{rad}(A^x B^y C^z) = \mathrm{rad}(ABC) \le A \cdot B \cdot C \le M^{1/x} \cdot M^{1/y} \cdot M^{1/z} = M^{S(x,y,z)}!!
+\mathrm{rad}(A^x B^y C^z) = \mathrm{rad}(ABC) \le A \cdot B \cdot C \le M^{1/x} \cdot M^{1/y} \cdot M^{1/z} = M^{S(x,y,z)}.
 ```
 
-  **The Key Realization:** The smaller $`S(x,y,z)`$ is, the *larger* the `abc` quality $`q \ge 1/S`$ of any hypothetical solution — meaning higher-exponent Beal signatures are **easier** to kill analytically, and the lowest-exponent (largest $`S`$) open signatures are the global bottlenecks!
+  **The Key Realization:** The smaller $`S(x,y,z)`$ is, the *larger* the `abc` quality $`q \ge 1/S`$ of any hypothetical solution — meaning higher-exponent Beal signatures are **easier** to kill analytically, and the lowest-exponent (largest $`S`$) open signatures are the global bottlenecks.
 - Cayley–Gauss $`\mathrm{SL}_2(\mathbb{Z})`$ Binary-Cubic Reduction: For Hall's equation $`x^3 - y^2 = k`$, representing $`(x, y)`$ via binary cubic forms $`a u^3 + 3b u^2 v + 3c u v^2 + d v^3`$ and the Cayley syzygy $`H^3 + G^2 = \text{disc} \cdot F^2`$ gave a `2.85M×` speedup recovering Elkies's record triples.
 
 ### 2. Step-by-Step Solving Thought Process
 1. Enumerate all 220 Beal signatures with exponents in $`\{3,4,5,7,11,13,17,19,23,29\}`$ and sort them by descending $`S = \frac{1}{x} + \frac{1}{y} + \frac{1}{z}`$.
 2. Cross off every signature already proved in the literature (`(3,3,3)` Euler, `(3,3,4)`/`(3,3,5)` Bruin, `(3,4,4)` Darmon–Merel, `(3,4,5)` Siksek–Stoll, `(3,5,5)` Poonen, `(3, 3, p)` for $`p \le 10^9`$ Kraus/Chen–Siksek).
 3. **Result:** The entire Beal mountain range reduced to a crystal-clear ladder of peaks:
-   - Peak 0: `(3,4,7)` ($`S = 61/84 = 0.72619`$) $`\to`$ we closed it in Stage 7!
+   - Peak 0: `(3,4,7)` ($`S = 61/84 = 0.72619`$) $`\to`$ we closed it in Stage 7.
    - Peak 1: `(3,5,7)` ($`S = 71/105 = 0.67619`$)
    - Peak 2: `(3,4,11)` ($`S = 89/132 = 0.67424`$)
    - Peak 3: `(3,4,13)` ($`S = 103/156 = 0.66026`$)
@@ -252,7 +252,7 @@ S(x, y, z) := \frac{1}{x} + \frac{1}{y} + \frac{1}{z}, \qquad \chi(x, y, z) := S
 W(a, b) := a b' - a' b.
 ```
 
-  Because $`a + b = -c`$, differentiating gives $`a' + b' = -c'`$, so $`W(a,b) = W(b,c) = W(c,a)`$!
+  Because $`a + b = -c`$, differentiating gives $`a' + b' = -c'`$, so $`W(a,b) = W(b,c) = W(c,a)`$.
 - **Multiplicity Cancellation:** If an irreducible polynomial $`p`$ divides $`a`$ with multiplicity $`e \ge 1`$, then $`p^{e-1}`$ divides both $`a`$ and $`a'`$, hence $`p^{e-1} \mid W(a, b)`$. Doing this for $`a, b, c`$ simultaneously gives
 
 ```math
@@ -271,19 +271,19 @@ W(a, b) := a b' - a' b.
 x \deg A < \deg A + \deg B + \deg C, \quad y \deg B < \deg A + \deg B + \deg C, \quad z \deg C < \deg A + \deg B + \deg C.
 ```
 
-  Multiplying by $`yz, zx, xy`$ and summing forces $`(yz + zx + xy)(\deg A + \deg B + \deg C) < xyz(\deg A + \deg B + \deg C)`$ — a contradiction unless $`\deg A = \deg B = \deg C = 0`$!
+  Multiplying by $`yz, zx, xy`$ and summing forces $`(yz + zx + xy)(\deg A + \deg B + \deg C) < xyz(\deg A + \deg B + \deg C)`$ — a contradiction unless $`\deg A = \deg B = \deg C = 0`$.
 - **Near-Miss Polynomial Valleys & Continued-Fraction Descent:** Harvesting `111,978` near-misses ($`\lvert \delta\rvert \le 10^{-13}`$) showed they ride polynomial near-miss valleys ($`B(u)^4 - A(u)^3`$, $`C(u)^7 - B(u)^5`$) that contract up to `37,086×` before bouncing off strictly positive algebraic residuals ($`\Delta_v = -8k^6 < 0`$).
 
 ### 2. The Intuition & The No-Free-Lunch Wall on $`\mathbb{Z}`$
-- *Aha! #1:* By mining Mathlib `v4.37.0-rc2`, we found `Mathlib/NumberTheory/FLT/Polynomial.lean` (`Polynomial.flt_catalan`) already formalized—allowing us to **unconditionally prove the entire Beal Conjecture over every characteristic $`0`$ polynomial ring $`k[X]`$ inside Lean 4 with ZERO external hypotheses** (`SvhBeal.ProofF.beal_polynomial_unconditional`)!
+- *Key Discovery #1:* By mining Mathlib `v4.37.0-rc2`, we found `Mathlib/NumberTheory/FLT/Polynomial.lean` (`Polynomial.flt_catalan`) already formalized—allowing us to **unconditionally prove the entire Beal Conjecture over every characteristic $`0`$ polynomial ring $`k[X]`$ inside Lean 4 with ZERO external hypotheses** (`SvhBeal.ProofF.beal_polynomial_unconditional`).
 - Wall Hit on $`\mathbb{Z}`$: Why can't we just run the exact same Wronskian proof on integers $`\mathbb{Z}`$?
-  - Try the **arithmetic derivative** $`n'`$ ($`p' = 1`$, $`(ab)' = a'b + ab'`$): it satisfies the Leibniz rule and kills prime powers, **but fails additivity** ($`(a + b)' \ne a' + b'`$), so $`W(a,b) \ne W(b,c)`$!
-  - Try **Buium's $`p`$-derivation** $`\delta_p(x) = (x - x^p)/p`$: it preserves $`p`$-adic algebra, **but carries explode the Archimedean size**, breaking $`\deg W < \deg a + \deg b`$!
-- **Conclusion (No-Free-Lunch Wall):** To prove Beal over $`\mathbb{Z}`$, you **MUST** cross from elementary ring algebra into **Arithmetic Geometry (Elliptic Curves & Modularity)**!
+  - Try the **arithmetic derivative** $`n'`$ ($`p' = 1`$, $`(ab)' = a'b + ab'`$): it satisfies the Leibniz rule and kills prime powers, **but fails additivity** ($`(a + b)' \ne a' + b'`$), so $`W(a,b) \ne W(b,c)`$.
+  - Try **Buium's $`p`$-derivation** $`\delta_p(x) = (x - x^p)/p`$: it preserves $`p`$-adic algebra, **but carries explode the Archimedean size**, breaking $`\deg W < \deg a + \deg b`$.
+- **Conclusion (No-Free-Lunch Wall):** To prove Beal over $`\mathbb{Z}`$, you **MUST** cross from elementary ring algebra into **Arithmetic Geometry (Elliptic Curves & Modularity)**.
 
 ### 3. Verified Artifacts
 - **SVH Series III** (`arxiv-papers/03-integer-wronskians-no-free-lunch-wall/main.tex`)
-- **Lean 4:** `ProofA_Valleys.lean` (7 theorems) + **`ProofF_MathlibFLT_Hypergeometric.lean`** (`beal_polynomial_unconditional`, calling Mathlib's `Polynomial.flt_catalan` directly!).
+- **Lean 4:** `ProofA_Valleys.lean` (7 theorems) + **`ProofF_MathlibFLT_Hypergeometric.lean`** (`beal_polynomial_unconditional`, calling Mathlib's `Polynomial.flt_catalan` directly).
 
 ---
 
@@ -317,7 +317,7 @@ c_4^3 - c_6^2 = 1728 \Delta, \qquad j(E) = \frac{c_4^3}{\Delta}.
   - *Good reduction:* $`p \nmid N_E`$ ($`f_p = 0`$).
   - Multiplicative (semistable) reduction ($`\mathrm{I}_n`$): $`p \parallel N_E`$ ($`f_p = 1`$).
   - Additive (wild/tame) reduction ($`\mathrm{II}, \mathrm{III}, \mathrm{IV}, \mathrm{I}_n^{\ast}, \mathrm{IV}^{\ast}, \mathrm{III}^{\ast}, \mathrm{II}^{\ast}`$): $`f_p = 2`$ for $`p \ge 5`$, and $`f_2 \le 8, f_3 \le 5`$ at $`p = 2, 3`$.
-- **Szpiro & Modified Szpiro Conjecture:** Relates the global size of $`\Delta_{\min}`$ (which grows like $`(A^x B^y C^z)^2`$) to the tiny radical-like conductor $`N_E`$ (which only grows like $`\mathrm{rad}(ABC)`$!):
+- **Szpiro & Modified Szpiro Conjecture:** Relates the global size of $`\Delta_{\min}`$ (which grows like $`(A^x B^y C^z)^2`$) to the tiny radical-like conductor $`N_E`$ (which only grows like $`\mathrm{rad}(ABC)`$):
 
 ```math
 |\Delta_{\min}(E)| \le C_0 \cdot N_E^{6 + \eta}.
@@ -326,8 +326,8 @@ c_4^3 - c_6^2 = 1728 \Delta, \qquad j(E) = \frac{c_4^3}{\Delta}.
   By Gauss AGM periods ($`\varpi`$) and Faltings height $`h_F(E)`$, Szpiro's conjecture is algebraically equivalent to `abc` and to **Frey's Degree Conjecture** ($`\deg \phi_E \ll N_E^{2+\varepsilon}`$ via Shimura–Watkins's identity $`\deg(\phi_E)/c_E^2 = \frac{N}{2\pi} e^{2h_F(E)} L(\mathrm{Sym}^2 E, 2)`$).
 
 ### 2. Step-by-Step Solving Thought Process
-1. Built our 58-curve elliptic observatory (`Series IV` & `Series V`) computing exact 5-case 2-adic Tate reduction, Gauss AGM Faltings heights, $`L(E, 1)`$, $`L(\mathrm{Sym}^2 E, 2)`$, analytic $`\lvert \mathrm{Sha}\rvert`$ (perfect squares up to $`121 = 11^2`$), and exact integer modular degrees up to `151.48 trillion`!
-2. Verified empirically that across all `10/10` known Fermat–Catalan solutions, the empirical Modified Szpiro exponent never exceeds **`6.8475`**—far below `8.00`!
+1. Built our 58-curve elliptic observatory (`Series IV` & `Series V`) computing exact 5-case 2-adic Tate reduction, Gauss AGM Faltings heights, $`L(E, 1)`$, $`L(\mathrm{Sym}^2 E, 2)`$, analytic $`\lvert \mathrm{Sha}\rvert`$ (perfect squares up to $`121 = 11^2`$), and exact integer modular degrees up to `151.48 trillion`.
+2. Verified empirically that across all `10/10` known Fermat–Catalan solutions, the empirical Modified Szpiro exponent never exceeds **`6.8475`**—far below `8.00`.
 
 ### 3. Verified Artifacts
 - **SVH Series IV, V & VII** (`arxiv-papers/04-frey-szpiro-faltings-bridge/`, `05-modular-degree-bsd-and-frey-conjecture/`, `07-effective-szpiro-and-beal-cascade/`).
@@ -338,17 +338,17 @@ c_4^3 - c_6^2 = 1728 \Delta, \qquad j(E) = \frac{c_4^3}{\Delta}.
 
 ![Stage 6 Visual Diagram: Calc 1 AM-GM Minimum and the SVH Proof-Collision Vise](diagrams/fig07_stage6_proof_collision_vise.png)
 
-> **Figure 7 (Stage 6):** Left — Calc 1 parabola $`Q(a) = a^2 - Ma + M^2`$ proving the exact zero $`O(\cdot)`$ floor $`Q_{\min} = \frac{3}{4}M^2`$. Right — The Proof-Collision Vise plotting Computational Floor vs. Modified Szpiro Ceiling: any $`C_0 \le 10^{21.15}`$ closes ALL of Beal!
+> **Figure 7 (Stage 6):** Left — Calc 1 parabola $`Q(a) = a^2 - Ma + M^2`$ proving the exact zero $`O(\cdot)`$ floor $`Q_{\min} = \frac{3}{4}M^2`$. Right — The Proof-Collision Vise plotting Computational Floor vs. Modified Szpiro Ceiling: any $`C_0 \le 10^{21.15}`$ closes ALL of Beal.
 
 ### 1. Algebraic Lesson
 Let $`A^x + B^y = C^z`$ ($`x, y, z \ge 3`$, $`\gcd(A,B,C)=1`$) with $`M = \max(A^x, B^y, C^z)`$ and $`Q = A^x B^y C^z`$.
 1. **Exact AM–GM Product Lower Bound (`Q_ge_three_fourths_M_sq`):** Without loss of generality let $`C^z = M`$ so $`a + b = M`$ (with $`a = A^x, b = B^y`$). The sharp universal lower bound sits directly on the Frey discriminant invariant $`c_4 = 16(a^2 + ab + b^2)`$:
 
 ```math
-Q_{\mathrm{inv}} := a^2 + ab + b^2 = \frac{3}{4} M^2 + \frac{1}{4}(a - b)^2 \ge \frac{3}{4} M^2 \implies Q_{\mathrm{inv}}^3 \ge \frac{27}{64} M^6!!
+Q_{\mathrm{inv}} := a^2 + ab + b^2 = \frac{3}{4} M^2 + \frac{1}{4}(a - b)^2 \ge \frac{3}{4} M^2 \implies Q_{\mathrm{inv}}^3 \ge \frac{27}{64} M^6.
 ```
 
-   (That $`\frac{27}{64}`$ is exact—ZERO big $`O`$ slop!)
+   (That $`\frac{27}{64}`$ is exact—ZERO big $`O`$ slop)
 2. Exact $`2^{12}`$ Cancellation (`exact_2_pow_12_cancellation`): By Stage 2's parity lemma ($`k \ge 3`$ on the even term), shifting $`E_{a,b}`$ to its minimal Weierstrass model divides $`\Delta = 16(abc)^2`$ by $`2^{12}`$ — which cancels cleanly against the $`2`$-adic conductor factor $`N_E \le \frac{1}{2}\mathrm{rad}(ABC)`$ (or $`2\mathrm{rad}(ABC)`$ depending on $`v_2`$).
 3. **Zero $`O(\cdot)`$ Propagation Inequality:** Plugging $`Q_{\mathrm{inv}}^3 \ge \frac{27}{64} M^6`$ and $`N_E \le \mathrm{rad}(ABC) \le M^S`$ into Modified Szpiro $`\lvert \Delta_{\min}\rvert \le C_0 N_E^{6+\eta}`$ gives:
 
@@ -366,10 +366,10 @@ M^{6 - S(6+\eta)} \le \frac{64}{27}\cdot 4^\eta \cdot C_0.
 Think of this as a **vise grip crushing counterexamples from both sides**:
 - **Bottom jaw (Computational Floor):** Gen-8 ARM64 NEON pushes $`M_{\mathrm{floor}}`$ UP ($`10^{38.5}`$ on `(3,5,7)`, `10⁴⁰·⁰` on `(3,4,13)`, $`10^{54}`$ on high exponents).
 - **Top jaw (Analytic Szpiro Ceiling):** Effective Modified Szpiro pushes $`M_{\max}`$ DOWN.
-- The moment $`M_{\max} \le M_{\mathrm{floor}}`$, the two jaws **collide** and ZERO solutions can exist!
-- **Numerical Payoff (Lean-Certified!):**
-  - At Tier 3 (`(3,5,7)` floor $`10^{38.5}`$, $`S = 71/105`$, $`6 - 8S = 62/105`$): $`C_0 \le 10^{21.15}`$ closes ALL of Beal!
-  - At Post-2026 `(3,4,13)` (floor $`10^{40.0}`$, $`S = 103/156`$, $`6 - 8S = 28/39`$, Szpiro threshold `936/103 > 9.087`): $`C_0 \le 10^{27.14}`$ closes ALL remaining signatures!
+- The moment $`M_{\max} \le M_{\mathrm{floor}}`$, the two jaws **collide** and ZERO solutions can exist.
+- **Numerical Payoff (Lean-Certified):**
+  - At Tier 3 (`(3,5,7)` floor $`10^{38.5}`$, $`S = 71/105`$, $`6 - 8S = 62/105`$): $`C_0 \le 10^{21.15}`$ closes ALL of Beal.
+  - At Post-2026 `(3,4,13)` (floor $`10^{40.0}`$, $`S = 103/156`$, $`6 - 8S = 28/39`$, Szpiro threshold `936/103 > 9.087`): $`C_0 \le 10^{27.14}`$ closes ALL remaining signatures.
 
 ### 3. Verified Artifacts
 - **SVH Series VII, VIII & X**; **Lean 4 (`ProofD_Collision.lean`, 8 theorems + `ProofE.gen8_tier3_and_post33p_collision_bounds`)**; 3D Proof-Collision Vise Visualizer (`interactive-3d-visualizers/beal_proof_collision_3d.html`).
@@ -383,8 +383,8 @@ Think of this as a **vise grip crushing counterexamples from both sides**:
 > **Figure 8 (Stage 7):** Left — Modularity and Ribet Level Lowering stripping every prime $`q \mid C`$ to shrink $`N_E`$ into tiny finite levels. Right — Smooth $`L`$-function plot showing $`L(E_{396}, 1) = 1.76327 \ne 0`$, forcing $`\mathrm{rank}\,E_{396}(\mathbb{Q}) = 0`$ and closing `(3, 4, 4)` unconditionally.
 
 ### 1. Algebraic Lesson
-- **Square-Lift Embedding:** Every solution to $`A^3 + B^4 = C^p`$ is automatically a solution to $`(B^2)^2 + A^3 = C^p`$ (signature $`(2, 3, p)`$ with the extra constraint that the square term is a 4th power!).
-  - **Immediate Kill of `(3, 4, 7)` (SVH Series VIII):** Poonen–Schaefer–Stoll (2007) determined all primitive solutions of $`X^2 + Y^3 = Z^7`$. Checking all 5 nonzero solutions shows **$`0/5`$ have $`\lvert X\rvert`$ a perfect square** $`\implies`$ all 3 permutations of `(3, 4, 7)` are **unconditionally eliminated**!
+- **Square-Lift Embedding:** Every solution to $`A^3 + B^4 = C^p`$ is automatically a solution to $`(B^2)^2 + A^3 = C^p`$ (signature $`(2, 3, p)`$ with the extra constraint that the square term is a 4th power).
+  - **Immediate Kill of `(3, 4, 7)` (SVH Series VIII):** Poonen–Schaefer–Stoll (2007) determined all primitive solutions of $`X^2 + Y^3 = Z^7`$. Checking all 5 nonzero solutions shows **$`0/5`$ have $`\lvert X\rvert`$ a perfect square** $`\implies`$ all 3 permutations of `(3, 4, 7)` are **unconditionally eliminated**.
 - **Ribet Level Lowering on `(3, 4, 11)`:** For $`E_{(+B^2, A)}`$ with $`\Delta = -1728 C^{11}`$:
   - By Wiles–BCDT, $`E`$ is modular. Because $`11 \mid v_q(\Delta)`$ for every prime $`q \ge 5`$ dividing $`C`$, **Ribet's Level-Lowering Theorem** strips every bad prime $`q \mid C`$ from the mod $`11`$ Galois representation $`\bar{\rho}_{E, 11}`$, forcing
 
@@ -392,14 +392,14 @@ Think of this as a **vise grip crushing counterexamples from both sides**:
 \bar{\rho}_{E, 11} \cong \bar{\rho}_{f, 11}
 ```
 
-for a weight-2 newform $`f`$ of tiny conductor $`N \in \{27, 32, 54, 96, 108, 288, 864, 1728\}`$!
+for a weight-2 newform $`f`$ of tiny conductor $`N \in \{27, 32, 54, 96, 108, 288, 864, 1728\}`$.
 - **Kraus Local-Trace Criterion:** At any good prime $`q \nmid 6 \cdot 11 \cdot C`$, $`\bar{\rho}_{E, 11} \cong \bar{\rho}_{f, 11}`$ forces
 
 ```math
 a_q(E) \equiv a_q(f) \pmod{11} \quad (\text{or } a_q(f) \equiv \pm(q + 1) \pmod{11} \text{ if } q \mid C).
 ```
 
-  - Checking $`q = 7`$ kills `54a1`/`54b1` (**proving $`2 \nmid C`$**); checking $`q = 17`$ kills `96a1`/`96b1` (**proving $`3 \nmid C`$**); Tate-curve inertia kills $`11 \mid C`$ $`\implies`$ **$`\gcd(C, 66) = 1`$ unconditionally!**
+  - Checking $`q = 7`$ kills `54a1`/`54b1` (**proving $`2 \nmid C`$**); checking $`q = 17`$ kills `96a1`/`96b1` (**proving $`3 \nmid C`$**); Tate-curve inertia kills $`11 \mid C`$ $`\implies`$ **$`\gcd(C, 66) = 1`$ unconditionally.**
 - **Modular Curves & Exact Bi-Elliptic Collapse (`Z_0(11) → E_396`):**
   - If $`\bar{\rho}_{E, 11}`$ were reducible, $`E`$ would give a rational point on $`X_0(11) \cong 11\text{a}1`$.
   - Computing the exact degree-12 $`j`$-map via the tangent line to the rational 5-torsion point on $`11\text{a}1`$ gave the quadratic discriminant $`\Delta_x(s) = s(s^3 + 20s^2 + 56s + 44)`$ and collapsed the double cover $`Z_0(11)`$ to the genus-2 bi-elliptic curve:
@@ -408,11 +408,11 @@ a_q(E) \equiv a_q(f) \pmod{11} \quad (\text{or } a_q(f) \equiv \pm(q + 1) \pmod{
 Z_0(11) : W^2 = u^6 + 60 u^4 + 504 u^2 + 1188, \qquad \mathrm{Jac}(Z_0(11)) \sim 11\text{a}1 \times E_{396}.
 ```
 
-  - Since $`L(E_{396}, 1) = 1.7632679755 \ne 0`$, Kolyvagin's theorem forces $`\mathrm{rank} E_{396}(\mathbb{Q}) = 0`$, $`E_{396}(\mathbb{Q}) \cong \mathbb{Z}/3\mathbb{Z}`$ with $`X = -8 < 0`$, and $`\sqrt{1188} \notin \mathbb{Q} \implies`$ $`Z_0(11)(\mathbb{Q}) = \{\infty^+, \infty^-\}`$ (cusps only!).
+  - Since $`L(E_{396}, 1) = 1.7632679755 \ne 0`$, Kolyvagin's theorem forces $`\mathrm{rank} E_{396}(\mathbb{Q}) = 0`$, $`E_{396}(\mathbb{Q}) \cong \mathbb{Z}/3\mathbb{Z}`$ with $`X = -8 < 0`$, and $`\sqrt{1188} \notin \mathbb{Q} \implies`$ $`Z_0(11)(\mathbb{Q}) = \{\infty^+, \infty^-\}`$ (cusps only).
 
 ### 2. The Two Walls We Hit Here
-1. **Kraus Saturation Wall:** Sweeping all 71 primes $`q \equiv 1 \pmod{11}`$ up to $`q = 5{,}000`$ in C++20 proved that single-prime Kraus traces saturate to **`11/11` already at $`q = 19`$**—unable to touch the **6 surviving non-CM twists** at $`N \in \{864, 1728\}`$!
-2. **Rank-1 Cartan Wall:** For CM newforms, $`X_{\mathrm{ns}}^+(11) \cong 121\text{b}1`$ has **genus 1 and rank 1** (infinitely many rational points!), blocking classical Chabauty (whose Schoof–Tzanakis cusp polynomial $`P_{\mathrm{cusp}}(X) = X^5+11X^4+33X^3-121X-121`$ we audited through $`50 \cdot P_0`$, 98-digit coords, $`\lvert h(nP_0) - 0.08988\,n^2\rvert \le 1.5040`$, $`0/60`$ divisible by $`2`$ or $`3`$, $`C^{11} > 10^{100}`$ by $`\lvert n\rvert = 10`$).
+1. **Kraus Saturation Wall:** Sweeping all 71 primes $`q \equiv 1 \pmod{11}`$ up to $`q = 5{,}000`$ in C++20 proved that single-prime Kraus traces saturate to **`11/11` already at $`q = 19`$**—unable to touch the **6 surviving non-CM twists** at $`N \in \{864, 1728\}`$.
+2. **Rank-1 Cartan Wall:** For CM newforms, $`X_{\mathrm{ns}}^+(11) \cong 121\text{b}1`$ has **genus 1 and rank 1** (infinitely many rational points), blocking classical Chabauty (whose Schoof–Tzanakis cusp polynomial $`P_{\mathrm{cusp}}(X) = X^5+11X^4+33X^3-121X-121`$ we audited through $`50 \cdot P_0`$, 98-digit coords, $`\lvert h(nP_0) - 0.08988\,n^2\rvert \le 1.5040`$, $`0/60`$ divisible by $`2`$ or $`3`$, $`C^{11} > 10^{100}`$ by $`\lvert n\rvert = 10`$).
 
 ### 3. Verified Artifacts
 - **SVH Series VIII & IX**; **Lean 4 (`ProofB_Z0_11.lean`, 14 verified theorems)**.
@@ -435,25 +435,25 @@ c_4^{(t)} = t^2 c_4, \qquad c_6^{(t)} = t^3 c_6, \qquad \Delta^{(t)} = t^6 \Delt
 - **Explicit Integral Good-at-2 Model (`4 | A` Theorem):** When $`A = 4k`$ and $`B = 2m + 1`$ is odd, twisting by $`t = -2`$ and shifting $`(X, Y) \mapsto (4x, 8y + 4)`$ yields the global integral model
 
 ```math
-E_{(+B^2, 4k)}^{(-2)} : y^2 + y = x^3 + 3k x + m(m + 1), \qquad \Delta_{\mathrm{good}} = -27(64k^3 + B^4) \equiv 1 \pmod 2!!
+E_{(+B^2, 4k)}^{(-2)} : y^2 + y = x^3 + 3k x + m(m + 1), \qquad \Delta_{\mathrm{good}} = -27(64k^3 + B^4) \equiv 1 \pmod 2.
 ```
 
-  Odd discriminant $`\implies`$ **good reduction at $`p = 2`$** $`\implies`$ $`E`$ itself has **abelian** inertia $`\Phi_2(E) \cong C_2`$, immediately killing `4 | A` against every non-abelian $`Q_8`$-inertia twist!
-- **2-Adic Local Root Numbers & Halberstadt's `III` Table:** Even when two curves share the exact same conductor $`f_2`$ and Kodaira type `III` ($`v_2(c_4) = 7, v_2(c_6) = 9, v_2(\Delta) = 12, f_2 = 5`$), their local root number $`w_2(E) \in \{+1, -1\}`$ depends on the odd units $`(u_4 \bmod 4,\, u_6 \bmod 8)`$! Whenever $`\bar{\rho}_{E, p} \cong \bar{\rho}_{f, p}`$ with $`p \ge 5`$, all four quadratic twists $`t \in \{+1, -1, +2, -2\}`$ must share **identical 2-adic root numbers**!
-- **Global Symplectic Incompatibility (Quaternion Normalizers):** Any isomorphism $`\phi : E[p] \cong f[p]`$ has a global Weil-pairing determinant character $`\sigma \in \mathbb{F}_p^\times / (\mathbb{F}_p^\times)^2 \cong \{\pm 1\}`$ (**symplectic** $`+1`$ vs. **anti-symplectic** $`-1`$), which MUST agree at EVERY prime!
+  Odd discriminant $`\implies`$ **good reduction at $`p = 2`$** $`\implies`$ $`E`$ itself has **abelian** inertia $`\Phi_2(E) \cong C_2`$, immediately killing `4 | A` against every non-abelian $`Q_8`$-inertia twist.
+- **2-Adic Local Root Numbers & Halberstadt's `III` Table:** Even when two curves share the exact same conductor $`f_2`$ and Kodaira type `III` ($`v_2(c_4) = 7, v_2(c_6) = 9, v_2(\Delta) = 12, f_2 = 5`$), their local root number $`w_2(E) \in \{+1, -1\}`$ depends on the odd units $`(u_4 \bmod 4,\, u_6 \bmod 8)`$. Whenever $`\bar{\rho}_{E, p} \cong \bar{\rho}_{f, p}`$ with $`p \ge 5`$, all four quadratic twists $`t \in \{+1, -1, +2, -2\}`$ must share **identical 2-adic root numbers**.
+- **Global Symplectic Incompatibility (Quaternion Normalizers):** Any isomorphism $`\phi : E[p] \cong f[p]`$ has a global Weil-pairing determinant character $`\sigma \in \mathbb{F}_p^\times / (\mathbb{F}_p^\times)^2 \cong \{\pm 1\}`$ (**symplectic** $`+1`$ vs. **anti-symplectic** $`-1`$), which MUST agree at EVERY prime.
   - At $`p = 3`$ (wild inertia $`\mathrm{Dic}_{12} \subset B_{3,\infty}^\times`$), normalizer elements have reduced norms in $`\{1, 3\} \pmod{\mathbb{Q}^{\times 2}} \implies \sigma_3 \in \left\{\left(\frac{1}{p}\right), \left(\frac{3}{p}\right)\right\}`$.
   - At $`p = 2`$ (wild inertia $`Q_8 \subset B_{2,\infty}^\times`$ with odd valuation parity shift), normalizer elements have reduced norm $`2 \pmod{\mathbb{Q}^{\times 2}} \implies \sigma_2 = \left(\frac{2}{p}\right)`$.
-  - **CRT Magic mod 24:** Whenever $`\left(\frac{2}{p}\right) = -1`$ AND $`\left(\frac{3}{p}\right) = +1`$ — i.e., **for EVERY prime $`p \equiv 11, 13 \pmod{24}`$ (`11, 13, 37, 59, 61, 83, ...`)** — we get the unavoidable global contradiction:
+  - **CRT Magic mod 24:** Whenever $`\left(\frac{2}{p}\right) = -1`$ AND $`\left(\frac{3}{p}\right) = +1`$ — i.e., **for EVERY prime $`p \equiv 11, 13 \pmod{24}`$ (`11, 13, 37, 59, 61, 83,...`)** — we get the unavoidable global contradiction:
 
 ```math
-\sigma_2 = -1 \ne +1 = \sigma_3!!
+\sigma_2 = -1 \ne +1 = \sigma_3.
 ```
 
-### 2. Step-by-Step Solving Thought Process (How We Cut `6 → 3` Unconditionally!)
-1. **Kill #1 ($`864\text{a}1^{(-3)}`$):** Killed globally by $`\sigma_2 = -1 \ne +1 = \sigma_3`$ (cross-verified via the Ferrari 3-division cubic resolvent $`u^3 + \Delta_E/27 = 0`$ on `69/69` curves and `8/8` 2-isogenies) — **transfers verbatim to `(3, 4, 13)`** and all $`p \equiv 11, 13 \pmod{24}`$!
-2. **Kill #2 ($`864\text{c}1^{(+1)}`$):** Computed all `40/40` 2-adic classes of $`2 \mid B,\; A \equiv 1 \pmod 4`$ with a fast double-twin C++20 $`L`$-function engine: every Beal class has $`(w_2(1), w_2(-1), w_2(+2), w_2(-2)) \in \{(-1,-1,-1,-1), (+1,+1,-1,-1)\}`$, contradicting $`864\text{c}1^{(+1)}`$ ($`(+1,-1,+1,+1)`$) at **both** $`t = -1`$ and $`t = +2`$!
-3. **Kill #3 ($`864\text{b}1^{(+2)}`$):** For all odd $`B = 2m+1`$ and $`A = 8n+6`$, twisting by $`+2`$ forces $`u_4 = -9(4n+3) \equiv 1 \pmod 4`$ and $`u_6 = 27 B^2 \equiv 3 \pmod 8 \implies`$ Halberstadt $`w_2 = -1`$, contradicting $`864\text{b}1^{(+1)}`$ ($`u_6 = -81 \equiv 7 \pmod 8 \implies w_2 = +1`$)!
-4. **Result:** ALL level $`864`$ twists are dead! Only **3** twists survive at $`N = 1728`$ ($`864\text{a}1^{(+2)}`$, $`864\text{b}1^{(-6)}`$, $`864\text{c}1^{(+2)}`$), with Window 2 locked to $`C \equiv 9 \pmod{16}`$ (for both $`p = 11`$ and $`p = 13`$!). Cohomological completeness at $`p = 2, 3`$ proved these final 3 twists are locally indistinguishable from $`E_1`$ at every prime on a single elliptic Frey curve!
+### 2. Step-by-Step Solving Thought Process (How We Cut `6 → 3` Unconditionally)
+1. **Kill #1 ($`864\text{a}1^{(-3)}`$):** Killed globally by $`\sigma_2 = -1 \ne +1 = \sigma_3`$ (cross-verified via the Ferrari 3-division cubic resolvent $`u^3 + \Delta_E/27 = 0`$ on `69/69` curves and `8/8` 2-isogenies) — **transfers verbatim to `(3, 4, 13)`** and all $`p \equiv 11, 13 \pmod{24}`$.
+2. **Kill #2 ($`864\text{c}1^{(+1)}`$):** Computed all `40/40` 2-adic classes of $`2 \mid B,\; A \equiv 1 \pmod 4`$ with a fast double-twin C++20 $`L`$-function engine: every Beal class has $`(w_2(1), w_2(-1), w_2(+2), w_2(-2)) \in \{(-1,-1,-1,-1), (+1,+1,-1,-1)\}`$, contradicting $`864\text{c}1^{(+1)}`$ ($`(+1,-1,+1,+1)`$) at **both** $`t = -1`$ and $`t = +2`$.
+3. **Kill #3 ($`864\text{b}1^{(+2)}`$):** For all odd $`B = 2m+1`$ and $`A = 8n+6`$, twisting by $`+2`$ forces $`u_4 = -9(4n+3) \equiv 1 \pmod 4`$ and $`u_6 = 27 B^2 \equiv 3 \pmod 8 \implies`$ Halberstadt $`w_2 = -1`$, contradicting $`864\text{b}1^{(+1)}`$ ($`u_6 = -81 \equiv 7 \pmod 8 \implies w_2 = +1`$).
+4. **Result:** ALL level $`864`$ twists are dead. Only **3** twists survive at $`N = 1728`$ ($`864\text{a}1^{(+2)}`$, $`864\text{b}1^{(-6)}`$, $`864\text{c}1^{(+2)}`$), with Window 2 locked to $`C \equiv 9 \pmod{16}`$ (for both $`p = 11`$ and $`p = 13`$). Cohomological completeness at $`p = 2, 3`$ proved these final 3 twists are locally indistinguishable from $`E_1`$ at every prime on a single elliptic Frey curve.
 
 ### 3. Verified Artifacts
 - `computational-engines/20-approach-strategy-and-motives/a03_symplectic_root_killer.py`; **Lean 4 (`ProofE_A03_EisensteinPicard.lean` + `ProofF.beal_3413_symplectic_and_window2_transfer`)**.
@@ -468,7 +468,7 @@ E_{(+B^2, 4k)}^{(-2)} : y^2 + y = x^3 + 3k x + m(m + 1), \qquad \Delta_{\mathrm{
 
 ### 1. Algebraic Lesson
 - **Binary Elliptic Radical Leakage (`binary_frey_radical_leakage`):** For three distinct odd primes like `(3, 5, 7)` ($`A^3 + B^5 = C^7`$), no binary $`\mathbb{Q}`$-elliptic Frey curve can absorb all three exponents without leaking an uncontrollable bad prime into its conductor.
-- Darmon's Chebyshev Frey Hyperelliptic Curves $`C_r`$: Using the Chebyshev polynomial $`f_r(x)`$ defined by $`f_r(2\cos\theta) = 2\cos(r\theta)`$ (whose critical values are identically $`\pm 2`$!), Darmon constructs:
+- Darmon's Chebyshev Frey Hyperelliptic Curves $`C_r`$: Using the Chebyshev polynomial $`f_r(x)`$ defined by $`f_r(2\cos\theta) = 2\cos(r\theta)`$ (whose critical values are identically $`\pm 2`$), Darmon constructs:
   - Genus-2 $`C_5`$: $`y^2 = C^7(x^5 - 5x^3 + 5x) + 2(A^3 - B^5)`$ with exact Bareiss $`9 \times 9`$ Sylvester discriminant
 
 ```math
@@ -481,15 +481,15 @@ E_{(+B^2, 4k)}^{(-2)} : y^2 + y = x^3 + 3k x + m(m + 1), \qquad \Delta_{\mathrm{
 \mathrm{disc}(F_7) = 2^{12} \cdot 7^7 \cdot A^9 \cdot B^{15} \cdot C^{42}.
 ```
 
-- **Twisted Real Multiplication (RM):** The Jacobian $`J_5 = \mathrm{Jac}(C_5)`$ splits over $`\mathbb{Q}(\sqrt{5})`$ (`12/12` good primes verified via exact Weil polynomials!), and on $`C_7`$ split prime $`q = 13`$ has reduced cubic $`h_{13}(u) = u^3 - 3u^2 - 4u + 13`$ with $`\mathrm{disc}(h_{13}) = 49 = 7^2`$ (maximal order $`\mathbb{Z}[2\cos(2\pi/7)]`$!) while inert primes collapse identically to pure $`T^3`$ polynomials $`L_q(T) = 1 - c_q T^3 + q^3 T^6`$.
-- **The Node-Thickness Invariance Wall (`c7_global_divisibility_vs_node_thickness_wall`):** Even though $`7 \mid 42`$ globally in $`\mathrm{disc}(C_7)`$, at a prime $`q \mid A`$ the local singularity splits into $`3`$ distinct $`A_1`$-nodes of thickness $`3 v_q(A)`$ each (NOT one node of thickness $`9`$!)—proving that single-variable $`C_r`$ curves preserve local node thicknesses $`(3, 5, 7)`$ and cannot erase the $`A^6 \pmod 7`$ bad-prime leak on their own!
+- **Twisted Real Multiplication (RM):** The Jacobian $`J_5 = \mathrm{Jac}(C_5)`$ splits over $`\mathbb{Q}(\sqrt{5})`$ (`12/12` good primes verified via exact Weil polynomials), and on $`C_7`$ split prime $`q = 13`$ has reduced cubic $`h_{13}(u) = u^3 - 3u^2 - 4u + 13`$ with $`\mathrm{disc}(h_{13}) = 49 = 7^2`$ (maximal order $`\mathbb{Z}[2\cos(2\pi/7)]`$) while inert primes collapse identically to pure $`T^3`$ polynomials $`L_q(T) = 1 - c_q T^3 + q^3 T^6`$.
+- **The Node-Thickness Invariance Wall (`c7_global_divisibility_vs_node_thickness_wall`):** Even though $`7 \mid 42`$ globally in $`\mathrm{disc}(C_7)`$, at a prime $`q \mid A`$ the local singularity splits into $`3`$ distinct $`A_1`$-nodes of thickness $`3 v_q(A)`$ each (NOT one node of thickness $`9`$)—proving that single-variable $`C_r`$ curves preserve local node thicknesses $`(3, 5, 7)`$ and cannot erase the $`A^6 \pmod 7`$ bad-prime leak on their own.
 
 ### 2. Verified Artifacts
 - **SVH Series X**; **Lean 4 (`ProofC_DarmonC5.lean`, 14 verified theorems)**.
 
 ---
 
-## Stage 10 — Full Circle Back to $`\mathbb{Z}[\omega]`$: Eisenstein Picard Curves & Zero-Wall Eisenstein Hypergeometric Motives!
+## Stage 10 — Full Circle Back to $`\mathbb{Z}[\omega]`$: Eisenstein Picard Curves & Zero-Wall Eisenstein Hypergeometric Motives
 
 ![Stage 10 Visual Diagram: A2 Cusp Wall vs Zero-Wall Rank-3 Eisenstein Hypergeometric Motive](diagrams/fig11_stage10_cusp_wall_vs_hypergeometric_3413.png)
 
@@ -500,40 +500,40 @@ E_{(+B^2, 4k)}^{(-2)} : y^2 + y = x^3 + 3k x + m(m + 1), \qquad \Delta_{\mathrm{
   1. **Gate 2 Genus-3 Eisenstein Picard Curve:**
 
 ```math
-\mathcal{P}_{3,4,11}(A, B) : y^3 = x^4 + 4Bx - 3A, \qquad \mathrm{disc}_x = -6912(A^3 + B^4) = -2^8 \cdot 3^3 \cdot C^{11}!
+\mathcal{P}_{3,4,11}(A, B) : y^3 = x^4 + 4Bx - 3A, \qquad \mathrm{disc}_x = -6912(A^3 + B^4) = -2^8 \cdot 3^3 \cdot C^{11}.
 ```
 
-- Good reduction at EVERY prime $`q \ge 5`$ dividing $`A`$ or $`B`$!
-  - Degree-6 Weil polynomials factor cleanly over $`\mathbb{Z}[\omega]`$ with **ultra-sparse** mod-11 traces (`13/121 = 10.7%` at $`q = 67`$ — smashing elliptic saturation!).
-     - **The Subtle Wall We Caught Honestly (`picard_3411_a2_cusp_monodromy_wall`):** Shifting to $`x = (A + Bt)/B`$ gives the single local $`A_2`$-cusp $`y^3 = u t^2 + c q^{11m}`$, which acquires good reduction over $`\mathbb{Q}_q(q^{11m/6})`$. Because $`\mathrm{lcm}(2,3) = 6`$ and $`6 \mid 11m \iff 6 \mid m`$, $`\mathcal{P}_{3,4,11}`$ retains tame $`C_6`$ inertia at $`q \mid C`$ whenever $`6 \nmid v_q(C)`$!
+- Good reduction at EVERY prime $`q \ge 5`$ dividing $`A`$ or $`B`$.
+  - Degree-6 Weil polynomials factor cleanly over $`\mathbb{Z}[\omega]`$ with **ultra-sparse** mod-11 traces (`13/121 = 10.7%` at $`q = 67`$ — smashing elliptic saturation).
+     - **The Subtle Wall We Caught Honestly (`picard_3411_a2_cusp_monodromy_wall`):** Shifting to $`x = (A + Bt)/B`$ gives the single local $`A_2`$-cusp $`y^3 = u t^2 + c q^{11m}`$, which acquires good reduction over $`\mathbb{Q}_q(q^{11m/6})`$. Because $`\mathrm{lcm}(2,3) = 6`$ and $`6 \mid 11m \iff 6 \mid m`$, $`\mathcal{P}_{3,4,11}`$ retains tame $`C_6`$ inertia at $`q \mid C`$ whenever $`6 \nmid v_q(C)`$.
   2. Gate 3 Trinomial Curve $`H_{3,5,7}`$:
 
 ```math
 H_{3,5,7}(A, B) : y^2 = x^5 + 20 B x^2 + 48 A, \qquad \mathrm{disc}_x = 2^{16} \cdot 3^4 \cdot 5^5 \cdot A C^7.
 ```
 
-Shifting to $`x = (2B^2 + At)/A`$ proved an exact single $`A_1`$-node of thickness $`7 v_q(C)`$ at all $`q \ge 7`$ dividing $`C`$ (unramified mod 7!), good at all $`q \mid B`$, isolating only the thickness $`v_q(A)`$ node at $`x = 0`$.
+Shifting to $`x = (2B^2 + At)/A`$ proved an exact single $`A_1`$-node of thickness $`7 v_q(C)`$ at all $`q \ge 7`$ dividing $`C`$ (unramified mod 7), good at all $`q \mid B`$, isolating only the thickness $`v_q(A)`$ node at $`x = 0`$.
 - SHATTERING THE $`A_2`$ CUSP WALL — Hypergeometric Motives $`H(\alpha; \beta \mid t)`$:
   - Attach a hypergeometric motive at $`t = -A^x/B^y`$ so $`1 - t = C^p/B^y`$:
     - $`x \beta_j \in \mathbb{Z} \implies`$ controlled/unramified at $`q \mid A`$;
     - $`y \alpha_j \in \mathbb{Z} \implies`$ controlled/unramified at $`q \mid B`$;
-    - **The Zero-Wall Condition:** $`\gamma := \sum \beta_j - \sum \alpha_j \in \mathbb{Z} \implies`$ **unipotent** pseudoreflection monodromy at $`t = 1`$ ($`q \mid C`$), completely destroying the $`A_2`$ cusp wall!
-  - **Exhaustive Sieve Result (77 Zero-Wall Motives Found!):**
+    - **The Zero-Wall Condition:** $`\gamma := \sum \beta_j - \sum \alpha_j \in \mathbb{Z} \implies`$ **unipotent** pseudoreflection monodromy at $`t = 1`$ ($`q \mid C`$), completely destroying the $`A_2`$ cusp wall.
+  - **Exhaustive Sieve Result (77 Zero-Wall Motives Found):**
     - Independently rediscovered **Jaswal's** Oct 2026 `(3,3,p)` Rank-3 Eisenstein motive $`H(0,0,0; \frac{1}{3},\frac{1}{3},\frac{1}{3})`$ ($`\gamma = 1`$) and **Pacetti–Villagra Torcomian's** (`arXiv:2512.17845`) `(3,5,p)` Rank-4 motive $`H(\frac{1}{5},\frac{2}{5},\frac{3}{5},\frac{4}{5}; 0,0,\frac{1}{3},\frac{2}{3})`$ ($`\gamma = -1`$).
     - **Discovered Brand-New SVH Rank-3 Eisenstein `(3, 4, p)` Motive over $`\mathbb{Q}(\sqrt{-3})`$:**
 
 ```math
-H\left(0, \tfrac{1}{4}, \tfrac{3}{4};\, \tfrac{1}{3}, \tfrac{1}{3}, \tfrac{1}{3} \mid t = -\frac{A^3}{B^4}\right), \qquad \gamma = 1 - 1 = 0 \in \mathbb{Z}!!
+H\left(0, \tfrac{1}{4}, \tfrac{3}{4};\, \tfrac{1}{3}, \tfrac{1}{3}, \tfrac{1}{3} \mid t = -\frac{A^3}{B^4}\right), \qquad \gamma = 1 - 1 = 0 \in \mathbb{Z}.
 ```
 
 - **Discovered Brand-New SVH Rank-4 Eisenstein `(3, 5, p)` Motive:** $`H(\frac{1}{5},\frac{2}{5},\frac{3}{5},\frac{4}{5}; 0,\frac{2}{3},\frac{2}{3},\frac{2}{3})`$ ($`\gamma = 0`$).
   - **Beukers–Cohen–Mellit Gauss-Sum & Pigeonhole Proof:**
-    - Exact finite-field Gauss-sum evaluation confirmed Frobenius traces lie strictly in $`\mathbb{Z}[\omega]`$ (`max_err = 1.14e-12`)!
-    - On **`(3, 4, 13)` at $`q = 157`$**: only **`96 / 169` (`56.8%`)** of $`\mathbb{Z}[\omega]/(13)`$ traces are realized (`73` forbidden traces!).
-    - By **Pigeonhole Principle**, at any prime $`q \equiv 1 \pmod{12}`$, the 1-parameter family $`t \in \mathbb{F}_q \setminus \{0, 1\}`$ has only $`q - 2`$ points in a $`p^2`$-element $`\mathbb{Z}[\omega]/(p)`$ trace space: at $`q = 13`$ (`(3,4,11)`), coverage is $`\le 11/121 = 9.1\%`$; at $`q = 37`$ (`(3,4,13)`), coverage is $`\le 35/169 = 20.7\%`$!
+    - Exact finite-field Gauss-sum evaluation confirmed Frobenius traces lie strictly in $`\mathbb{Z}[\omega]`$ (`max_err = 1.14e-12`).
+    - On **`(3, 4, 13)` at $`q = 157`$**: only **`96 / 169` (`56.8%`)** of $`\mathbb{Z}[\omega]/(13)`$ traces are realized (`73` forbidden traces).
+    - By **Pigeonhole Principle**, at any prime $`q \equiv 1 \pmod{12}`$, the 1-parameter family $`t \in \mathbb{F}_q \setminus \{0, 1\}`$ has only $`q - 2`$ points in a $`p^2`$-element $`\mathbb{Z}[\omega]/(p)`$ trace space: at $`q = 13`$ (`(3,4,11)`), coverage is $`\le 11/121 = 9.1\%`$; at $`q = 37`$ (`(3,4,13)`), coverage is $`\le 35/169 = 20.7\%`$.
 
 ### 2. The Poetic Full Circle
-Look at what happened: in **Stage 1**, we left $`\mathbb{Z}`$ for the Eisenstein integers $`\mathbb{Z}[\omega]`$ to factor $`A^3 + B^3`$. Ten stages later, at the cutting edge of 2026 arithmetic geometry, the exact motive that smashes both elliptic Kraus saturation and the $`A_2`$ cusp wall on `(3, 4, 13)` lives over $`\mathbb{Q}(\sqrt{-3})`$ with Frobenius traces landing right back in $`\mathbb{Z}[\omega]`$!
+Look at what happened: in **Stage 1**, we left $`\mathbb{Z}`$ for the Eisenstein integers $`\mathbb{Z}[\omega]`$ to factor $`A^3 + B^3`$. Ten stages later, at the cutting edge of 2026 arithmetic geometry, the exact motive that smashes both elliptic Kraus saturation and the $`A_2`$ cusp wall on `(3, 4, 13)` lives over $`\mathbb{Q}(\sqrt{-3})`$ with Frobenius traces landing right back in $`\mathbb{Z}[\omega]`$.
 
 ### 3. Verified Artifacts
 - `computational-engines/20-approach-strategy-and-motives/eisenstein_picard_breakdown.py`, `beal_theorem_discovery_sieve.db`; **Lean 4 (`ProofE` + `ProofF.hypergeometric_zero_wall_monodromy_criterion` & `post2026_frontier_szpiro_thresholds`)**.
@@ -561,6 +561,6 @@ Look at what happened: in **Stage 1**, we left $`\mathbb{Z}`$ for the Eisenstein
 3. **Late-2026 arXiv Preprints (Pending Peer Review):** `arXiv:2609.26996` (`(3,5,7)`), Jaswal Oct–Nov 2026 (`(3,4,11)`, `(3,4,17)`, `(3,4,19)`, `(3,3,p)`, and `arXiv:2611.25183` $`X_{\mathrm{ns}}^+(121)`$).
 
 ### The Exact Three Final Doors Remaining to Close $`\mathbb{Z}`$ Completely
-1. **Door A (Next Unconditional Signature — `(3, 4, 13)`):** Prove modularity and level lowering for our zero-wall Rank-3 Eisenstein hypergeometric motive $`H(0, \frac{1}{4}, \frac{3}{4}; \frac{1}{3}, \frac{1}{3}, \frac{1}{3} \mid -A^3/B^4)`$ over $`\mathbb{Q}(\sqrt{-3})`$ to eliminate the final 3 $`N = 1728`$ twists ($`864\text{a}1^{(+2)}`$, $`864\text{b}1^{(-6)}`$, $`864\text{c}1^{(+2)}`$) — since $`X_{\mathrm{ns}}^+(13)`$ is already sealed (*Annals* 2019)!
-2. **Door B (Global Gate 1 — Effective Polynomial Modified Szpiro):** Break Pasten's 2024 subexponential Shimura-curve wall ($`\exp(\mathrm{rad}^\varepsilon)`$) to prove ANY polynomial bound $`\lvert \Delta_{\min}\rvert \le C_0 N_E^8`$ on pure-power Frey curves with $`C_0 \le 10^{21.15}`$ (Tier 3) or $`C_0 \le 10^{27.14}`$ (post-2026 `(3,4,13)` frontier!) — instantly triggering Proof-Collision Inversion across every remaining signature simultaneously!
+1. **Door A (Next Unconditional Signature — `(3, 4, 13)`):** Prove modularity and level lowering for our zero-wall Rank-3 Eisenstein hypergeometric motive $`H(0, \frac{1}{4}, \frac{3}{4}; \frac{1}{3}, \frac{1}{3}, \frac{1}{3} \mid -A^3/B^4)`$ over $`\mathbb{Q}(\sqrt{-3})`$ to eliminate the final 3 $`N = 1728`$ twists ($`864\text{a}1^{(+2)}`$, $`864\text{b}1^{(-6)}`$, $`864\text{c}1^{(+2)}`$) — since $`X_{\mathrm{ns}}^+(13)`$ is already sealed (*Annals* 2019).
+2. **Door B (Global Gate 1 — Effective Polynomial Modified Szpiro):** Break Pasten's 2024 subexponential Shimura-curve wall ($`\exp(\mathrm{rad}^\varepsilon)`$) to prove ANY polynomial bound $`\lvert \Delta_{\min}\rvert \le C_0 N_E^8`$ on pure-power Frey curves with $`C_0 \le 10^{21.15}`$ (Tier 3) or $`C_0 \le 10^{27.14}`$ (post-2026 `(3,4,13)` frontier) — instantly triggering Proof-Collision Inversion across every remaining signature simultaneously.
 3. **Door C (Mathlib4 End-to-End Formalization):** Build the **5 missing arithmetic-geometry pillars** in Mathlib4 (starting with Tate's algorithm, `DivisionPolynomial` Ferrari resolvents, and finite-field BCM hypergeometric sums over `ZMod q`, then connecting to Imperial's 2029 FLT modularity stack) so the integer proof can join `Polynomial.flt_catalan` inside the Lean 4 kernel.
