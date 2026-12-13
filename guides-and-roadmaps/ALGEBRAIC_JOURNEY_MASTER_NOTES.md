@@ -96,7 +96,7 @@ $$(A + B) + \omega(A + \omega B) + \omega^2(A + \omega^2 B) = 0.$$
 5. **The Wall We Hit Next:** What happens when the exponents are **different** ($A^3 + B^4 = C^{11}$ or $A^3 + B^5 = C^7$)? You can no longer factor $A^3 + B^4$ linearly in $\mathbb{Z}[\omega]$! That forced Stage 2 and Stage 3.
 
 ### 4. Verified Artifacts
-- **SVH Series I** (`papers/series1_beal_eisenstein_descent/main.tex`)
+- **SVH Series I** (`arxiv-papers/01-eisenstein-descent-and-cubic-slice/main.tex`)
 - **Lean 4 (`SeriesI_Eisenstein.lean`, 7 verified theorems):** `norm_mul`, `norm_nonneg`, `norm_eq_zero_iff`, `omega_identities`, `lambda_ramification`, `cubic_factorization`, `beal_parity_and_k_ge_3`.
 - *(Spin-off: The exact $1+\omega+\omega^2=0$ three-way cancellation & $\lambda$-descent became the `SVH-E3` Hexagonal Ternary Semiconductor RTL/SPICE architecture in Series VI!)*
 
@@ -122,7 +122,7 @@ Before attempting a theoretical proof of an open signature like $(3, 5, 7)$ or $
 5. **The Wall We Hit Next:** Computation alone can never check up to $\infty$—*unless* we can mathematically connect a finite floor $M_{\mathrm{floor}} = 10^{38.5}\text{--}10^{54}$ to an analytic upper bound! That insight planted the seed for Stage 6 (Proof-Collision Inversion).
 
 ### 4. Verified Artifacts
-- `engines/cpp/fractal_crt_neon_u256.cpp`, `engines/cpp/svh_gen8_adaptive_mesh.cpp` (`309.10T` new checks in Gen-8, `0` hits), `engines/results/sweep_174_results.json`.
+- `computational-engines/cpp-neon-sieves/fractal_crt_neon_u256.cpp`, `computational-engines/cpp-neon-sieves/svh_gen8_adaptive_mesh.cpp` (`309.10T` new checks in Gen-8, `0` hits), `computational-engines/verified-benchmark-results/sweep_174_results.json`.
 
 ---
 
@@ -151,7 +151,7 @@ Before attempting a theoretical proof of an open signature like $(3, 5, 7)$ or $
    - Peak 3: `(3,4,13)` ($S = 103/156 = 0.66026$)
 
 ### 3. Verified Artifacts
-- **SVH Series II-A & II-B** (`papers/series2a_*/main.tex`, `papers/series2b_*/main.tex`), `attack-testing-db/svh_attack_lab.db` (`220` signatures verified).
+- **SVH Series II-A & II-B** (`arxiv-papers/02a-abc-hall-fermat-catalan-frontier/main.tex`, `arxiv-papers/02b-10b-abc-and-cayley-gauss-hall/main.tex`), `attack-testing-db/svh_attack_lab.db` (`220` signatures verified).
 
 ---
 
@@ -178,7 +178,7 @@ Before attempting a theoretical proof of an open signature like $(3, 5, 7)$ or $
 - **Conclusion (No-Free-Lunch Wall):** To prove Beal over $\mathbb{Z}$, you **MUST** cross from elementary ring algebra into **Arithmetic Geometry (Elliptic Curves & Modularity)**!
 
 ### 3. Verified Artifacts
-- **SVH Series III** (`papers/series3_integer_wronskians/main.tex`)
+- **SVH Series III** (`arxiv-papers/03-integer-wronskians-no-free-lunch-wall/main.tex`)
 - **Lean 4:** `ProofA_Valleys.lean` (7 theorems) + **`ProofF_MathlibFLT_Hypergeometric.lean`** (`beal_polynomial_unconditional`, calling Mathlib's `Polynomial.flt_catalan` directly!).
 
 ---
@@ -206,7 +206,7 @@ Before attempting a theoretical proof of an open signature like $(3, 5, 7)$ or $
 2. Verified empirically that across all `10/10` known Fermat–Catalan solutions, the empirical Modified Szpiro exponent never exceeds **`6.8475`**—far below `8.00`!
 
 ### 3. Verified Artifacts
-- **SVH Series IV, V & VII** (`papers/series4_*`, `series5_*`, `series7_*`).
+- **SVH Series IV, V & VII** (`arxiv-papers/04-frey-szpiro-faltings-bridge/`, `05-modular-degree-bsd-and-frey-conjecture/`, `07-effective-szpiro-and-beal-cascade/`).
 
 ---
 
@@ -233,7 +233,7 @@ Think of this as a **vise grip crushing counterexamples from both sides**:
   - At Post-2026 `(3,4,13)` (floor $10^{40.0}$, $S = 103/156$, $6 - 8S = 28/39$, Szpiro threshold `936/103 > 9.087`): **$C_0 \le 10^{27.14}$** closes ALL remaining signatures!
 
 ### 3. Verified Artifacts
-- **SVH Series VII, VIII & X**; **Lean 4 (`ProofD_Collision.lean`, 8 theorems + `ProofE.gen8_tier3_and_post33p_collision_bounds`)**; 3D Proof-Collision Vise Visualizer (`visualizers/beal_proof_collision_3d.html`).
+- **SVH Series VII, VIII & X**; **Lean 4 (`ProofD_Collision.lean`, 8 theorems + `ProofE.gen8_tier3_and_post33p_collision_bounds`)**; 3D Proof-Collision Vise Visualizer (`interactive-3d-visualizers/beal_proof_collision_3d.html`).
 
 ---
 
@@ -286,7 +286,7 @@ Think of this as a **vise grip crushing counterexamples from both sides**:
 4. **Result:** ALL level-$864$ twists are dead! Only **3** twists survive at $N = 1728$ (`864a1^(+2)`, `864b1^(-6)`, `864c1^(+2)`), with Window 2 locked to $C \equiv 9 \pmod{16}$ (for both $p = 11$ and $p = 13$!). Cohomological completeness at $p = 2, 3$ proved these final 3 twists are locally indistinguishable from $E_1$ at every prime on a single elliptic Frey curve!
 
 ### 3. Verified Artifacts
-- `engines/beal_20_approaches/a03_symplectic_root_killer.py`; **Lean 4 (`ProofE_A03_EisensteinPicard.lean` + `ProofF.beal_3413_symplectic_and_window2_transfer`)**.
+- `computational-engines/20-approach-strategy-and-motives/a03_symplectic_root_killer.py`; **Lean 4 (`ProofE_A03_EisensteinPicard.lean` + `ProofF.beal_3413_symplectic_and_window2_transfer`)**.
 
 ---
 
@@ -338,7 +338,7 @@ Think of this as a **vise grip crushing counterexamples from both sides**:
 Look at what happened: in **Stage 1**, we left $\mathbb{Z}$ for the Eisenstein integers $\mathbb{Z}[\omega]$ to factor $A^3 + B^3$. Ten stages later, at the cutting edge of 2026 arithmetic geometry, the exact motive that smashes both elliptic Kraus saturation and the $A_2$ cusp wall on `(3, 4, 13)` lives over **$\mathbb{Q}(\sqrt{-3})$** with Frobenius traces landing right back in **$\mathbb{Z}[\omega]$**!
 
 ### 3. Verified Artifacts
-- `engines/beal_20_approaches/eisenstein_picard_breakdown.py`, `beal_theorem_discovery_sieve.db`; **Lean 4 (`ProofE` + `ProofF.hypergeometric_zero_wall_monodromy_criterion` & `post2026_frontier_szpiro_thresholds`)**.
+- `computational-engines/20-approach-strategy-and-motives/eisenstein_picard_breakdown.py`, `beal_theorem_discovery_sieve.db`; **Lean 4 (`ProofE` + `ProofF.hypergeometric_zero_wall_monodromy_criterion` & `post2026_frontier_szpiro_thresholds`)**.
 
 ---
 

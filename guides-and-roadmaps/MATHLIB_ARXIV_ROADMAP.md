@@ -5,6 +5,7 @@
 **Date:** December 13, 2026
 **Live Verified Repository:** `https://github.com/svh-silverhorses/svh-beal-conjecture` (`65/65` CI-passing Lean 4 theorems)
 **Permanent Zenodo Archive:** `DOI: 10.5281/zenodo.25140123` (`https://doi.org/10.5281/zenodo.25140123`, Release `v1.0.0`)
+**Official RFC 3161 Timestamp:** `Dec 13 17:11:11 2026 GMT` (DigiCert TSA Serial `0xCE794BB472225EC78C7B287426F8A7E3`, `OFFICIAL_TIMESTAMP.tsr`)
 **MSC 2020:** Primary 11D41, 68V15; Secondary 11F80, 11G05, 11G30, 11D75, 33C20
 **Keywords:** Beal Conjecture, Generalized Fermat Equation, Lean 4, Mathlib4, `Polynomial.flt_catalan`, Mason–Stothers Theorem, Frey Curves, Modularity, Hypergeometric Motives, Effective Szpiro, Signature (3,4,13)
 
@@ -24,7 +25,7 @@ To maintain complete mathematical integrity, every discussion of the Beal Conjec
 
 ### 1.1 Unconditionally Closed in Lean 4 Today: The Polynomial Beal Conjecture (`k[X]`)
 
-In our live repository (`lean4/SvhBeal/ProofF_MathlibFLT_Hypergeometric.lean`, verified by GitHub Actions Run `#2` in `2m 10s`), we prove without a single external hypothesis:
+In our live repository (`lean4-formal-proofs/SvhBeal/ProofF_MathlibFLT_Hypergeometric.lean`, verified by GitHub Actions Run `#2` in `2m 10s`), we prove without a single external hypothesis:
 
 > **Theorem 1.1 (`SvhBeal.ProofF.beal_polynomial_unconditional`, Lean 4 + Mathlib `v4.37.0-rc2`):**
 > Let $k$ be any field of characteristic $0$, let $x, y, z \ge 3$ be natural numbers, and let $A, B, C \in k[X]$ be nonzero polynomials with $\gcd(A, B) = 1$ satisfying
@@ -41,7 +42,7 @@ In our live repository (`lean4/SvhBeal/ProofF_MathlibFLT_Hypergeometric.lean`, v
 
 Why doesn't the same 20-line Wronskian proof close $A^x + B^y = C^z$ over the integers $\mathbb{Z}$?
 
-As proved and empirically verified in **SVH Monograph Series III** (*Integer Wronskians and the No-Free-Lunch Wall of the abc Conjecture*, `papers/series3_integer_wronskians/main.tex`), the polynomial proof depends essentially on a **global, additive, Leibniz derivation** $D : R \to R$ satisfying both $D(f + g) = D(f) + D(g)$ and $D(f g) = f D(g) + g D(f)$ with an **Archimedean degree bound** $\deg(D f) < \deg f$:
+As proved and empirically verified in **SVH Monograph Series III** (*Integer Wronskians and the No-Free-Lunch Wall of the abc Conjecture*, `arxiv-papers/03-integer-wronskians-no-free-lunch-wall/main.tex`), the polynomial proof depends essentially on a **global, additive, Leibniz derivation** $D : R \to R$ satisfying both $D(f + g) = D(f) + D(g)$ and $D(f g) = f D(g) + g D(f)$ with an **Archimedean degree bound** $\deg(D f) < \deg f$:
 - Over $k[X]$, formal differentiation $d/dX$ satisfies all three properties simultaneously.
 - Over $\mathbb{Z}$, the **arithmetic derivative** $n'$ obeys the Leibniz rule and kills prime powers cleanly ($p^e \mid n \implies p^{e-1} \mid n'$), but **breaks additivity** ($(a + b)' \ne a' + b'$).
 - Conversely, **Buium's $p$-derivation** $\delta_p(x) = (x - x^p)/p$ respects base-$p$ structure at one prime $p$ at a time, but **breaks the Archimedean height bound** via carry collapse ($D_{\mathrm{sum}}$ fracture).
@@ -54,7 +55,7 @@ As proved and empirically verified in **SVH Monograph Series III** (*Integer Wro
 
 ## 2. The Problem for Mathlib4: The Five-Pillar Formalization Chasm
 
-To evaluate exactly what Mathlib4 can and cannot prove today, we performed an automated audit of all **8,762 compiled `.olean` modules** in **Mathlib `v4.37.0-rc2`** (`engines/audit/beal_theorem_discovery_sieve.json`).
+To evaluate exactly what Mathlib4 can and cannot prove today, we performed an automated audit of all **8,762 compiled `.olean` modules** in **Mathlib `v4.37.0-rc2`** (`computational-engines/closure-audit-and-discovery/beal_theorem_discovery_sieve.json`).
 
 ### 2.1 What Mathlib4 Already Has (Ready to Leverage Immediately)
 
@@ -136,8 +137,10 @@ Every claim in this problem statement is backed by open, reproducible, privacy-s
 
 - **Live GitHub Repository (Green CI):** `https://github.com/svh-silverhorses/svh-beal-conjecture`
 - **Green GitHub Actions Verification Run:** `https://github.com/svh-silverhorses/svh-beal-conjecture/actions/runs/49050713473` (`65/65` Lean 4 theorems, `9165/9165` Mathlib cache, `0 sorryAx`, standard axioms only)
-- **Key Formal Proof Closing Polynomial Beal:** `lean4/SvhBeal/ProofF_MathlibFLT_Hypergeometric.lean` (`SvhBeal.ProofF.beal_polynomial_unconditional`, calling Mathlib's `Polynomial.flt_catalan`)
-- **Complete 11-Paper arXiv Suite:** `papers/series1..series11/main.tex` (100% ASCII, `0` broken refs/cites/braces, `0` private info)
-- **Audit & Discovery Databases:** `engines/audit/svh_closure_audit_results.json` (`629` SQL rows / `1,283` invariants / `0` anomalies) and `engines/audit/beal_theorem_discovery_sieve.json` (`77` zero-wall hypergeometric motives, Mathlib v4.37.0-rc2 gap map, and 2026 arXiv audit)
+- **Key Formal Proof Closing Polynomial Beal:** `lean4-formal-proofs/SvhBeal/ProofF_MathlibFLT_Hypergeometric.lean` (`SvhBeal.ProofF.beal_polynomial_unconditional`, calling Mathlib's `Polynomial.flt_catalan`)
+- **Complete 11-Paper arXiv Suite:** `arxiv-papers/01-..11-/main.tex` (11 sequentially numbered manuscripts, Series I–XI) (100% ASCII, `0` broken refs/cites/braces, `0` private info)
+- **Companion Study Guides & 3D Visualizers:** `guides-and-roadmaps/ALGEBRAIC_JOURNEY_MASTER_NOTES.md`, `guides-and-roadmaps/ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md`, and `interactive-3d-visualizers/beal_proof_collision_3d.html`
+- **Cryptographic Priority Timestamp:** `OFFICIAL_TIMESTAMP.txt` & DigiCert RFC 3161 TSA token `OFFICIAL_TIMESTAMP.tsr` (`Dec 13 17:11:11 2026 GMT`)
+- **Audit & Discovery Databases:** `computational-engines/closure-audit-and-discovery/svh_closure_audit_results.json` (`629` SQL rows / `1,283` invariants / `0` anomalies) and `computational-engines/closure-audit-and-discovery/beal_theorem_discovery_sieve.json` (`77` zero-wall hypergeometric motives, Mathlib v4.37.0-rc2 gap map, and 2026 arXiv audit)
 
 **Bottom Line:** In Mathlib4 and GitHub, **Beal over `k[X]` is closed today via `Polynomial.flt_catalan` (`65/65` theorems passing CI)** — and the exact path to closing **Beal over $\mathbb{Z}$** is no longer vague: it reduces cleanly to (1) **formalizing the 5 missing arithmetic-geometry pillars in Mathlib4** (starting with Tate's algorithm, `DivisionPolynomial`, and finite-field hypergeometric sums), (2) **peer-verifying the late-2026 arXiv preprints and deploying zero-wall Eisenstein hypergeometric motives on `(3, 4, 13)`**, and (3) **converting Pasten's subexponential Shimura-curve `abc` machinery into a polynomial restricted Szpiro bound with $C_0 \le 10^{21.15}$ (or $10^{27.14}$ post-`(3,4,13)`)**.
