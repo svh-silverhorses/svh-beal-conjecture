@@ -542,7 +542,7 @@ A^5 F_5\left(\frac{2B^2 + At}{A}\right) = 16(3A^3 + 2B^5) C^7 + 80 A B^3 C^7\, t
 {}_d F_{d-1}\left(\begin{matrix}\alpha_1, \dots, \alpha_d \\ \beta_1, \dots, \beta_{d-1}\end{matrix};\; t\right) = \sum_{n=0}^\infty \frac{(\alpha_1)_n \cdots (\alpha_d)_n}{(\beta_1)_n \cdots (\beta_{d-1})_n} \frac{t^n}{n!}
 ```
 
-     solves an ordinary differential equation with singular points ONLY at **$`t = 0`$, $`t = 1`$, and $`t = \infty`$**!
+solves an ordinary differential equation with singular points ONLY at **$`t = 0`$, $`t = 1`$, and $`t = \infty`$**!
    - Plug in $`t = -\frac{A^3}{B^4}`$ so $`1 - t = \frac{A^3 + B^4}{B^4} = \frac{C^p}{B^4}`$!
    - Near $`t = 1`$, Calculus (Frobenius's method for ODEs!) tells you the solution behaves like $`(1 - t)^\gamma`$, where the exponent is literally just a fraction sum:
 

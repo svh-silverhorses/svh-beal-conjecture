@@ -372,7 +372,7 @@ Think of this as a **vise grip crushing counterexamples from both sides**:
 \bar{\rho}_{E, 11} \;\cong\; \bar{\rho}_{f, 11}
 ```
 
-    for a weight-2 newform $`f`$ of tiny conductor $`N \in \{27, 32, 54, 96, 108, 288, 864, 1728\}`$!
+for a weight-2 newform $`f`$ of tiny conductor $`N \in \{27, 32, 54, 96, 108, 288, 864, 1728\}`$!
 - **Kraus Local-Trace Criterion:** At any good prime $`q \nmid 6 \cdot 11 \cdot C`$, $`\bar{\rho}_{E, 11} \cong \bar{\rho}_{f, 11}`$ forces
 
 ```math
@@ -483,8 +483,8 @@ E_{(+B^2, 4k)}^{(-2)} : y^2 + y = x^3 + 3k x + m(m + 1), \qquad \Delta_{\mathrm{
 \mathcal{P}_{3,4,11}(A, B) : y^3 = x^4 + 4Bx - 3A, \qquad \mathrm{disc}_x = -6912(A^3 + B^4) = -2^8 \cdot 3^3 \cdot C^{11}!
 ```
 
-     - Good reduction at EVERY prime $`q \ge 5`$ dividing $`A`$ or $`B`$!
-     - Degree-6 Weil polynomials factor cleanly over $`\mathbb{Z}[\omega]`$ with **ultra-sparse** mod-11 traces (`13/121 = 10.7%` at $`q = 67`$ — smashing elliptic saturation!).
+- Good reduction at EVERY prime $`q \ge 5`$ dividing $`A`$ or $`B`$!
+  - Degree-6 Weil polynomials factor cleanly over $`\mathbb{Z}[\omega]`$ with **ultra-sparse** mod-11 traces (`13/121 = 10.7%` at $`q = 67`$ — smashing elliptic saturation!).
      - **The Subtle Wall We Caught Honestly (`picard_3411_a2_cusp_monodromy_wall`):** Shifting to $`x = (A + Bt)/B`$ gives the single local $`A_2`$-cusp $`y^3 = u t^2 + c q^{11m}`$, which acquires good reduction over $`\mathbb{Q}_q(q^{11m/6})`$. Because $`\mathrm{lcm}(2,3) = 6`$ and $`6 \mid 11m \iff 6 \mid m`$, $`\mathcal{P}_{3,4,11}`$ retains tame $`C_6`$ inertia at $`q \mid C`$ whenever $`6 \nmid v_q(C)`$!
   2. Gate 3 Trinomial Curve $`H_{3,5,7}`$:
 
@@ -492,7 +492,7 @@ E_{(+B^2, 4k)}^{(-2)} : y^2 + y = x^3 + 3k x + m(m + 1), \qquad \Delta_{\mathrm{
 H_{3,5,7}(A, B) : y^2 = x^5 + 20 B x^2 + 48 A, \qquad \mathrm{disc}_x = 2^{16} \cdot 3^4 \cdot 5^5 \cdot A C^7.
 ```
 
-     Shifting to $`x = (2B^2 + At)/A`$ proved an exact single $`A_1`$-node of thickness $`7 v_q(C)`$ at all $`q \ge 7`$ dividing $`C`$ (unramified mod 7!), good at all $`q \mid B`$, isolating only the thickness $`v_q(A)`$ node at $`x = 0`$.
+Shifting to $`x = (2B^2 + At)/A`$ proved an exact single $`A_1`$-node of thickness $`7 v_q(C)`$ at all $`q \ge 7`$ dividing $`C`$ (unramified mod 7!), good at all $`q \mid B`$, isolating only the thickness $`v_q(A)`$ node at $`x = 0`$.
 - SHATTERING THE $`A_2`$ CUSP WALL — Hypergeometric Motives $`H(\alpha; \beta \mid t)`$:
   - Attach a hypergeometric motive at $`t = -A^x/B^y`$ so $`1 - t = C^p/B^y`$:
     - $`x \beta_j \in \mathbb{Z} \implies`$ controlled/unramified at $`q \mid A`$;
@@ -506,7 +506,7 @@ H_{3,5,7}(A, B) : y^2 = x^5 + 20 B x^2 + 48 A, \qquad \mathrm{disc}_x = 2^{16} \
 H\left(0, \tfrac{1}{4}, \tfrac{3}{4};\, \tfrac{1}{3}, \tfrac{1}{3}, \tfrac{1}{3} \;\mid\; t = -\frac{A^3}{B^4}\right), \qquad \gamma = 1 - 1 = 0 \in \mathbb{Z}!!
 ```
 
-    - **Discovered Brand-New SVH Rank-4 Eisenstein `(3, 5, p)` Motive:** $`H(\frac{1}{5},\frac{2}{5},\frac{3}{5},\frac{4}{5}; 0,\frac{2}{3},\frac{2}{3},\frac{2}{3})`$ ($`\gamma = 0`$).
+- **Discovered Brand-New SVH Rank-4 Eisenstein `(3, 5, p)` Motive:** $`H(\frac{1}{5},\frac{2}{5},\frac{3}{5},\frac{4}{5}; 0,\frac{2}{3},\frac{2}{3},\frac{2}{3})`$ ($`\gamma = 0`$).
   - **Beukers–Cohen–Mellit Gauss-Sum & Pigeonhole Proof:**
     - Exact finite-field Gauss-sum evaluation confirmed Frobenius traces lie strictly in $`\mathbb{Z}[\omega]`$ (`max_err = 1.14e-12`)!
     - On **`(3, 4, 13)` at $`q = 157`$**: only **`96 / 169` (`56.8%`)** of $`\mathbb{Z}[\omega]/(13)`$ traces are realized (`73` forbidden traces!).
