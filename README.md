@@ -1,6 +1,7 @@
 # SVH Beal Conjecture Program — Lean 4 Proofs, C++20/Python Engines & Papers
 
 [![Lean 4 Formal Verification](https://github.com/svh-silverhorses/svh-beal-conjecture/actions/workflows/lean_ci.yml/badge.svg)](https://github.com/svh-silverhorses/svh-beal-conjecture/actions/workflows/lean_ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25140123.svg)](https://doi.org/10.5281/zenodo.25140123)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Formal **Lean 4 + Mathlib** verification modules, reproducible **C++20 / ARM64 NEON** and **Python** computational engines, **11 arXiv-ready LaTeX** manuscripts (SVH Monograph Series I–XI), and an offline **9-chamber 3D Proof-Collision & Gate-Breaker interactive visualizer** for the Beal Conjecture:
@@ -96,10 +97,14 @@ Open `visualizers/beal_proof_collision_3d.html` directly in any modern browser (
 If you reference these formal proofs, engines, or manuscripts, please cite:
 
 ```bibtex
-@misc{pyles2026svhbeal,
+@software{pyles2026svhbeal,
   author       = {Pyles, Jonathan},
   title        = {The SVH Beal Conjecture Program: Lean 4 Formalizations (65 Theorems), Tier-4/Gen-8 256-Bit NEON CRT Engines, and Monograph Series I--XI},
-  year         = {2026},
-  howpublished = {\url{https://github.com/svh-silverhorses/svh-beal-conjecture}}
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25140123},
+  url          = {https://doi.org/10.5281/zenodo.25140123}
 }
 ```
