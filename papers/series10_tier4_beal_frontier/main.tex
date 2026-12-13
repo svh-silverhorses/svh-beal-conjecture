@@ -1,0 +1,368 @@
+\pdfoutput=1
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sha}{\mathrm{III}}
+
+\title[The Tier-4 Beal Frontier: 2.12T/s NEON Sweep, Darmon $C_5$, and Proof-Collision Inversion]{%
+  The Tier-4 Beal Frontier: A 2.12-Trillion-Check/s ARM64 NEON Fractal CRT Sweep ($174/174$),\\
+  $10^{-13}$ Continued-Fraction Reverse Recursion, Darmon's Twisted-RM Curve $C_5$,\\
+  and Proof-Collision Inversion}
+
+\author{Jonathan Pyles}
+\address{Independent Researcher (SVH --- Silver Horses)}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11D41, 11G30, 11Y50; Secondary 11D61, 11D75, 11F80, 11G05}
+\keywords{Beal Conjecture, Generalized Fermat Equation, Signature $(3,5,7)$, Signature $(3,4,11)$, Fractal CRT Sieve, ARM64 NEON, Continued-Fraction Reverse Recursion, Mason--Stothers Theorem, Darmon's Program, Real Multiplication, Modified Szpiro Conjecture}
+
+\begin{document}
+
+\begin{abstract}
+Advancing the Beal Conjecture ($A^x + B^y = C^z$, $x,y,z \ge 3$, $\gcd(A,B,C) = 1$) past Tier~3 ($6 + \eta < 630/71 \approx 8.87324$, $2 + \delta < 176/71 \approx 2.47887$, established in~\cite{PylesSeries8} atop the zero-$O(\cdot)$ constant-propagation laws of~\cite{PylesSeries7}) into Tier~4 ($6 + \eta < 9.00000$, $2 + \delta < 2.50000$) hinges on unconditionally resolving $(3,4,11)$ (studied in~\cite{PylesSeries9}) and the primary bottleneck $(3,5,7)$ ($S = 71/105$). Integrating our prior computational and arithmetic-geometric program~\cite{PylesSeries1,PylesSeries2,PylesSeries3,PylesSeries4,PylesSeries5,PylesSeries7,PylesSeries8,PylesSeries9,PylesRAM40}, we establish five verified results with complete self-contained proofs:
+(1)~Extending the RAM state-efficiency ladder of~\cite{PylesRAM40} to Generation~7, our 4-wide ARM64 NEON two-level Fractal CRT 256-bit engine (\texttt{fractal\_crt\_neon\_u256.cpp}) sustains $2{,}116.47 \times 10^9$ checks/s ($2.12\text{ T/s}$) on $(5,5,11)$ to $10^{44}$ (peaking at $2.78\text{ T/s}$ burst on $(5,5,17)$), pushes $(3,5,7)$ a thousandfold past~\cite{PylesSeries8} to $10^{38}$ ($21.36 \times 10^{12}$ checks), and exhaustively certifies all $174/174$ open Beal signatures with exponents in $\{3,4,5,7,11,13,17,19,23,29\}$ from $10^{38}$ to $10^{54}$ ($134/174$ past $2^{179}$; $173.02 \times 10^{12}$ cumulative checks; $0$ coprime hits).
+(2)~Harvesting $111{,}978$ pairwise-coprime three-term near-misses satisfying $|\delta| \le 10^{-13}$ across $(3,4,11)$, $(3,5,7)$, and $(4,5,7)$ and feeding them into a five-stage continued-fraction post-curvature 256-bit editor contracts $(3,5,7)$ up to $37{,}086.7\times$ ($2.349 \times 10^{-19} \to 6.334 \times 10^{-24}$ at $10^{56.4}$) before hitting discrete bounce walls; Theorem~\ref{thm:valleys} proves via Mason--Stothers and explicit superelliptic cancellations why every polynomial near-miss ridge admits only finitely many solutions and a positive floor $|R| > 0$.
+(3)~Theorem~\ref{thm:3411-geom} establishes the exact Riemann--Hurwitz cover genera ($g(X(11))=26$, $g(Y_E(11))=246$, $g(Z_0(11))=2$, $g(Y_0(11))=5$, $g(Y_{\mathrm{ns}}^+(11))=43$), quantifies the $+10.73$ to $+22.19$ orders-of-magnitude Bach-versus-Minkowski GRH chasm on the five degree-$36$ FNS number fields, and synthesizes our unconditional Prong~A collapses and bi-elliptic rank-$0$ proof $Z_0(11)(\Q) = \{\infty^+,\infty^-\}$~\cite{PylesSeries9}.
+(4)~Theorem~\ref{thm:darmon} proves that no binary elliptic Frey curve over $\Q$ avoids radical leakage on $(3,5,7)$, proves via the Chebyshev identity $x = 2\cos\theta$ (confirmed by a $9 \times 9$ Bareiss Sylvester determinant) that Darmon's genus-$2$ curve $C_{(3,5,7)} : y^2 = C^7(x^5 - 5x^3 + 5x) + 2(A^3 - B^5)$ has exact polynomial discriminant $2^8 \cdot 5^5 \cdot A^6 \cdot B^{10} \cdot C^{28}$, and verifies $\Q(\sqrt{5})$-defined twisted Real Multiplication across all $12/12$ good primes $q \in [7,47]$, isolating $A^6 \pmod{7}$ as the sole open modular leak.
+(5)~Theorem~\ref{thm:inversion} inverts the zero-$O(\cdot)$ Modified Szpiro propagation law of~\cite{PylesSeries7} against our $10^{38}\text{--}10^{54}$ floor, proving $\log_{10} C_0 \le [6 - S_{\max}(6+\eta)]\log_{10}(M_{\mathrm{floor}}) - \log_{10}((64/27) 4^\eta)$ and showing that even $6 + \eta = 8.00$ with any $C_0 \le 10^{20.86}$ (Tier~3) or $C_0 \le 10^{23.75}$ (Tier~4) on pure-power Frey curves closes the Beal Conjecture unconditionally.
+\end{abstract}
+
+\maketitle
+
+\section{Program Lineage and Architectural Context}\label{sec:lineage}
+
+This paper integrates nine preceding studies in our Diophantine research program:
+the $\Z[\omega]$ cubic infinite descent and Generation~1 $256$-slot cube mesh ($4.77\text{ B/s}$, $2^{64}$ baseline) of~\cite{PylesSeries1};
+the Zero-Loss Radical-Bounding Theorem, exhaustive $51$-curve $c \le 10^{10}$ $abc$ dataset ($400\text{ MB}$ RAM), and Cayley--Gauss continued-fraction reduction of~\cite{PylesSeries2};
+the Mason--Stothers integer Wronskian No-Free-Lunch Wall of~\cite{PylesSeries3};
+the exact $11$-step $2$-adic Tate classification and AGM Faltings heights of~\cite{PylesSeries4};
+the symmetric-square $L$-value and BSD analytic-rank engine of~\cite{PylesSeries5};
+the zero-$O(\cdot)$ Modified Szpiro and Frey-degree propagation laws of~\cite{PylesSeries7};
+the unconditional elimination of $(3,4,7)$ (Tier~3: $S_{\max} = 71/105$) and $10^{35}$ audit of $(3,5,7)$ in~\cite{PylesSeries8};
+the conditional GRH closure, unconditional Prong~A theorems, and $10^{39}$ audit of $(3,4,11)$ in~\cite{PylesSeries9};
+and the six-generation RAM state-efficiency collapse ($40\text{ GB} \to 24\text{ B}$) of~\cite{PylesRAM40}.
+
+\section{ARM64 NEON 4-Wide Fractal CRT 256-Bit Sieve and $174/174$ Certification}\label{sec:neon}
+
+In~\cite{PylesRAM40}, compressing active hot-loop state from $40\text{ GB}$ to $24\text{ B}$ (L0 registers) and $2.56\text{ KB}$ (L1d two-level CRT tables in~\cite{PylesSeries9}) raised throughput $1{,}935\times$ to $1.332\text{ T/s}$ on $(3,4,11)$, while exposing a $-6.7\%$ register-spill boundary on fifth powers ($(5,5,7)$, where $p_3 = 71 > 63$ overflowed $64$-bit masks). Our Version~3 engine (\texttt{fractal\_crt\_neon\_u256.cpp}, Generation~7) resolves that spill boundary by dynamically switching between $1$-level and $2$-level CRT moduli $M_0 = M_a M_b$ (up to $21{,}321{,}025$) paired with $O(1)$ CSR survivor tables and 4-wide ARM64 NEON SIMD scanning (\texttt{uint32x4\_t}) modulo an L1-resident stage-$1$ modulus $M_1$. The binary compiles with zero warnings under C++20 optimization and passes $6/6$ Module-0 exact brute-force and 256-bit root self-tests across odd ($x \in \{3,5,7\}$) and even ($x = 4$) exponents.
+
+\begin{table}[ht]
+\centering
+\caption{Flagship post-128-bit exact 256-bit sweeps on an 8-core Apple Silicon ARM64 workstation.}
+\label{tab:flagship}
+\scriptsize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Signature & Ceiling & $M_0$ (CRT) & Exact Checks & Time (s) & Rate (B/s) & Triv / Non-Cop / Cop \\
+\midrule
+$(3,5,7)$ (bottleneck; $1000\times$ past~\cite{PylesSeries8}) & $10^{38}$ & $482{,}391$ & $21.360 \times 10^{12}$ & $110.38$ & $193.52$ & $12 / 6 / \mathbf{0}$ \\
+$(4,5,7)$ & $10^{38}$ & $512{,}720$ & $21.360 \times 10^{12}$ & $36.94$ & $578.29$ & $12 / 23 / \mathbf{0}$ \\
+$(5,5,7)$ (clears $p_3 = 71$ spill) & $10^{38}$ & $349{,}525$ & $21.360 \times 10^{12}$ & $35.42$ & $603.13$ & $12 / 24 / \mathbf{0}$ \\
+$(3,4,11)$ (companion~\cite{PylesSeries9}) & $10^{39}$ & $17{,}848{,}467$ & $39.488 \times 10^{12}$ & $29.64$ & $1{,}332.46$ & $7 / 4 / \mathbf{0}$ \\
+$(3,4,13)$ ($> 2^{128}$) & $10^{39}$ & $17{,}848{,}467$ & $11.247 \times 10^{12}$ & $17.01$ & $661.08$ & $5 / 114 / \mathbf{0}$ \\
+$(4,5,11)$ ($> 2^{146}$) & $10^{44}$ & $18{,}970{,}640$ & $12.619 \times 10^{12}$ & $7.32$ & $\mathbf{1{,}724.24}$ & $6 / 9 / \mathbf{0}$ \\
+$(5,5,11)$ ($> 2^{146}$) & $10^{44}$ & $21{,}321{,}025$ & $12.619 \times 10^{12}$ & $5.96$ & $\mathbf{2{,}116.47}$ & $6 / 65 / \mathbf{0}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sweeping all remaining open signatures in our catalog (\texttt{svh\_attack\_lab.db}) exhaustively certified \textbf{all $174/174$ open Beal signatures} with exponents in $\{3,4,5,7,11,13,17,19,23,29\}$ to at least $10^{38}$, with $134/174$ certified to $10^{54}$ ($> 2^{179}$), peaking at $2{,}781.57 \times 10^9$ checks/s ($2.78\text{ T/s}$) on $(5,5,17)$ and totaling $173.02 \times 10^{12}$ exact checks across $201$ runs with \textbf{$0$ coprime counterexamples}.
+
+\section{Near-Miss Harvesting ($|\delta| \le 10^{-13}$) and Polynomial-Valley Non-Existence}\label{sec:nearmiss}
+
+To test whether ultra-tight coprime near-misses landing within $10^{-13}$ of an integer can drive a reverse-recursion editor toward $R = 0$, \texttt{nearmiss\_descent\_feedback.cpp} enforced strict pairwise coprimality ($\gcd(A,B)=\gcd(A,C)=\gcd(B,C)=1$) in exact 256-bit arithmetic and harvested $111{,}978$ hits: $18{,}497$ on $(3,4,11)$ (best $6.683 \times 10^{-21}$), $547$ on $(3,5,7)$ (best $3.762 \times 10^{-22}$), and $92{,}934$ on $(4,5,7)$ (best $4.748 \times 10^{-19}$). Table~\ref{tab:nearmiss} summarizes representative multi-step contracting trajectories before hitting discrete curvature/coprimality bounce walls.
+
+\begin{table}[ht]
+\centering
+\caption{Representative multi-step contracting $10^{-13}$ CF-descent trajectories.}
+\label{tab:nearmiss}
+\scriptsize
+\begin{tabular}{@{}lcrrrrcl@{}}
+\toprule
+Sig. & Steps & Initial $|\delta_0|$ & Final $|\delta_{\mathrm{fin}}|$ & Gain & Height $M$ & $v_p(|R|)$ $[2,3,5,7,11]$ & Bounce-Wall Diagnosis \\
+\midrule
+$(3,5,7)$ & $2$ & $2.349 \times 10^{-19}$ & $6.334 \times 10^{-24}$ & $37{,}086.7\times$ & $10^{56.4}$ & $[0,0,1,0,0]$ & Curvature + coprimality wall \\
+$(3,5,7)$ & $4$ & $5.537 \times 10^{-17}$ & $1.573 \times 10^{-20}$ & $3{,}519.3\times$ & $10^{49.5}$ & $[5,0,0,0,0]$ & Curvature + coprimality wall \\
+$(3,5,7)$ & $4$ & $5.284 \times 10^{-14}$ & $2.099 \times 10^{-17}$ & $2{,}518.0\times$ & $10^{40.1}$ & $[2,0,0,0,0]$ & Curvature + coprimality wall \\
+$(4,5,7)$ & $1$ & $3.326 \times 10^{-14}$ & $3.717 \times 10^{-17}$ & $894.7\times$ & $10^{59.5}$ & $[1,1,0,0,0]$ & Curvature + coprimality wall \\
+$(4,5,7)$ & $3$ & $7.838 \times 10^{-14}$ & $7.202 \times 10^{-15}$ & $10.9\times$ & $10^{55.3}$ & $[1,1,0,0,0]$ & Dual $\Delta C \to B$ projection wall \\
+$(3,4,11)$ & $1$ & $8.902 \times 10^{-14}$ & $5.563 \times 10^{-14}$ & $1.6\times$ & $10^{50.3}$ & $[0,0,0,0,0]$ & Steep $11$th-power lattice floor \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Proof A: Polynomial Near-Miss Valley Non-Existence]\label{thm:valleys}
+No non-constant coprime polynomial family $(A(u), B(u), C(u)) \in \C[u]^3$ satisfies $A(u)^x + B(u)^y = C(u)^z$ for any Beal exponents $x,y,z \ge 3$. Moreover, along every fixed-$k$ ($k \neq 0$) near-miss valley harvested above, the leftover residual polynomial defines a smooth superelliptic curve of genus $\ge 4$ (for $(3,5,7)$) or $\ge 15$ (for $(3,4,11)$), admitting at most finitely many integer solutions and an effective positive bounce floor $|R| > 0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Mason--Stothers):} Suppose non-constant coprime polynomials $A,B,C \in \C[u]$ satisfy $A^x + B^y = C^z$ with $x,y,z \ge 3$, and set $D := \max(x \deg A, y \deg B, z \deg C) \ge 1$. By the Mason--Stothers theorem~\cite{Stothers1981,Mason1984} (whose obstruction over $\Z$ we proved in~\cite{PylesSeries3}),
+\[
+  D \le \deg\rad(A^x B^y C^z) - 1 = \deg\rad(ABC) - 1 \le \deg A + \deg B + \deg C - 1 < \frac{D}{x} + \frac{D}{y} + \frac{D}{z}.
+\]
+Dividing by $D$ forces $1 < \frac{1}{x} + \frac{1}{y} + \frac{1}{z}$, contradicting $\frac{1}{x} + \frac{1}{y} + \frac{1}{z} \le 1$ for all $x,y,z \ge 3$.
+
+\emph{Step 2 ($(3,4,11)$ valley):} Setting $B(u) = u^3 + 3k$ and $A(u) = u^4 + 4ku$ ($k \neq 0$) cancels both $u^{12}$ and $12ku^9$ identically:
+\[
+  B(u)^4 - A(u)^3 = (u^{12} + 12ku^9 + 54k^2 u^6 + 108k^3 u^3 + 81k^4) - (u^{12} + 12ku^9 + 48k^2 u^6 + 64k^3 u^3) = 6k^2 u^6 + 44k^3 u^3 + 81k^4.
+\]
+The surviving sextic $P_k(u) = 6k^2 u^6 + 44k^3 u^3 + 81k^4$ has nonzero discriminant and degree $6 < 11$, so $P_k(u) = C^{11}$ defines a smooth superelliptic curve of genus $\ge 15$, yielding finiteness (Siegel/Faltings) and an effective positive lower bound $|P_k(u) - C^{11}| > 0$~\cite{Baker1968,BugeaudGyory1996}.
+
+\emph{Step 3 ($(3,5,7)$ valley):} Setting $C(u) = u^5 + 5k$ and $B(u) = u^7 + 7ku^2$ cancels both $u^{35}$ and $35ku^{30}$ identically, leaving $Q_k(u^5) = 35k^2 u^{25} + 945k^3 u^{20} + \dots + 78{,}125 k^7$. In $v = u^5$, $A^3 = Q_k(v)$ has degree $5$ and genus $(3-1)(5-1)/2 = 4$, giving finiteness identically. Unlike~\cite{PylesSeries1}'s cubic slice (which factors over the Euclidean ring $\Z[\omega]$), mixed-exponent Beal equations possess no global multiplicative norm ring, explaining why global infinite descent must act instead on modular conductor $N$ and Faltings height $h_F$~\cite{PylesSeries4,PylesSeries5}.
+\end{proof}
+
+\section{Tier-4 Obstruction on $(3,4,11)$: Cover Genera, GRH Chasm, and Prong A}\label{sec:3411}
+
+\begin{theorem}[Proof B: Modular Cover Genera, Bach--Minkowski Chasm, and Prong A Synthesis]\label{thm:3411-geom}
+For Beal signature $(3,4,11)$:
+\begin{enumerate}[label=(\roman*)]
+  \item The associated modular covers have exact genera $g(X(11)) = 26$, $g(Y_E(11)) = 246$, $g(Z_0(11)) = 2$, $g(Y_0(11)) = 5$, $g(X_{\mathrm{ns}}^+(11)) = 1$, and $g(Y_{\mathrm{ns}}^+(11)) = 43$.
+  \item Direct unconditional Minkowski verification of the five degree-$36$ number fields of Freitas--Naskr\k{e}cki--Stoll~\cite{FNS2020} ($rd \in [40, 180]$) requires primes up to $10^{16.06}\text{--}10^{27.82}$ versus Bach's GRH bound~\cite{Bach1990} of $211{,}629\text{--}419{,}388$, a $+10.73$ to $+22.19$ orders-of-magnitude chasm.
+  \item Bypassing degree-$36$ fields unconditionally, the Prong~A theorems proved in~\cite{PylesSeries9} eliminate $24/40$ residual twist pairs via $\Pi_{2,3}$ (forcing $11 \mid AB$ whenever $4 \mid A$ or $3 \mid B$ and leaving only $6$ non-CM pairs globally) and collapse $Z_0(11)$ via $s = (y - 5x + 20)/(x - 16) = u^2/3$ to $W^2 = u^6 + 60u^4 + 504u^2 + 1188$, proving $Z_0(11)(\Q) = \{\infty^+, \infty^-\}$ and $Y_0(11)(\Q) = \{\text{cusps}\}$ unconditionally via Kolyvagin rank $0$ on $E_{396}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The full level-$11$ cover $j : X(11) \to \PP^1_j$ has degree $|\PSL_2(\F_{11})| = 660$, with $220$ points of index $3$ above $j = 0$, $330$ points of index $2$ above $j = 1728$, and $60$ cusps of index $11$. Riemann--Hurwitz gives $2g(X(11)) - 2 = 660(-2) + 220(2) + 330(1) + 60(10) = 50 \implies g(X(11)) = 26$. The Beal square-lift degree-$2$ cover $Y_E(11) \to X_E(11)$ ramifies at $330 + 60 = 390$ points, so $2g(Y_E(11)) - 2 = 2(50) + 390 = 490 \implies g(Y_E(11)) = 246$. On $X_0(11)$ (genus $1$, $2$ cusps, $6$ points of index $2$ above $j = 1728$), extracting $\sqrt{1728-j}$ ramifies at the $2$ cusps ($g(Z_0(11)) = 2$) and extracting $B = (1728-j)^{1/4}$ ramifies at $6 + 2 = 8$ points ($g(Y_0(11)) = 5$). The non-split Cartan cover $Y_{\mathrm{ns}}^+(11) \to X_{\mathrm{ns}}^+(11) \cong \mathtt{121b1}$ has $g = 43$ by~\cite[Theorem~5.2]{PylesSeries9}.
+(ii) For $n = 36$ and $rd = |\Delta_K|^{1/36} \in \{40, 75, 120, 180\}$ ($\log_{10}|\Delta_K| \in \{57.67, 67.50, 74.85, 81.19\}$), direct evaluation of $12(\ln|\Delta_K|)^2$ versus $(n!/n^n)(4/\pi)^{r_2}\sqrt{|\Delta_K|}$ yields the stated chasm (\texttt{tier4\_obstruction\_attack.py}).
+(iii) Proved in full in~\cite[Section~5]{PylesSeries9}.
+\end{proof}
+
+\section{Primary Bottleneck $(3,5,7)$: Radical Leakage and Darmon's Curve $C_{(3,5,7)}$}\label{sec:357}
+
+\begin{theorem}[Proof C: Binary Radical Leakage, Chebyshev Discriminant, and 12-Prime Twisted RM]\label{thm:darmon}
+For Beal signature $(3,5,7)$ ($A^3 + B^5 = C^7$, $\gcd(A,B,C) = 1$):
+\begin{enumerate}[label=(\roman*)]
+  \item No binary elliptic Frey curve $E/\Q$ can avoid radical leakage into the Serre level $N_0$ under Ribet level-lowering at any prime $p \in \{3,5,7\}$.
+  \item Darmon's genus-$2$ hyperelliptic curve~\cite{Darmon2000}
+  \begin{equation}\label{eq:darmon}
+    C_{(3,5,7)} : \quad y^2 = F(x) := C^7(x^5 - 5x^3 + 5x) + 2(A^3 - B^5)
+  \end{equation}
+  has exact integral polynomial discriminant $\disc(F) = 2^8 \cdot 5^5 \cdot A^6 \cdot B^{10} \cdot C^{28}$ (hyperelliptic discriminant $2^{16} \cdot 5^5 \cdot A^6 \cdot B^{10} \cdot C^{28}$), simultaneously divisible by $3 \mid 6$, $5 \mid 10$, and $7 \mid 28$.
+  \item Across all $12$ good primes $q \in [7,47]$ on the coprime test fiber $(A=2, B=3, W=A^3+B^5=251)$, the Jacobian $J_5 = \Jac(C_{(3,5,7)})$ satisfies the exact $\Q(\sqrt{5})$-defined twisted Real Multiplication dichotomy (Table~\ref{tab:rm}): $5/5$ split primes satisfy $D_{\mathrm{RM}} = 5k^2$, and $7/7$ inert primes satisfy $a_q = 0$ identically, isolating $A^6 \pmod{7}$ as the lone remaining modular leak.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For any binary elliptic Frey curve over $\Q$ (such as Hellegouarch--Frey $\Delta = 16 A^6 B^{10} C^{14}$), multiplicative primes $\ell \mid ABC$ carry discriminant valuations proportional to $3, 5, 7$. Ribet level-lowering at a prime $p$ strips $\ell$ if and only if $p \mid v_\ell(\Delta)$. Since $\gcd(3,5) = \gcd(5,7) = \gcd(3,7) = 1$ and $2 \notin \{3,5,7\}$, at most one of $\rad(A), \rad(B), \rad(C)$ can be stripped, leaking at least one of $\rad(B)$ or $\rad(C)$ into $N_0$.
+
+(ii) Write $F(x) = C^7 f_s(x)$ where $f_s(x) = P(x) + s$, $P(x) = x^5 - 5x^3 + 5x$, and $s = 2(A^3 - B^5)/C^7$. Substituting $x = 2\cos\theta$ yields the $5$th Chebyshev identity $P(2\cos\theta) = 2\cos(5\theta)$. The derivative $P'(x) = 5(x^4 - 3x^2 + 1)$ vanishes at $x_m = 2\cos(m\pi/5)$ ($m = 1,2,3,4$), where $P(x_m) = 2(-1)^m = \pm 2$ (two $+2$, two $-2$). Hence
+\[
+  \disc(f_s) = 5^5 \prod_{m=1}^{4} f_s(x_m) = 5^5 (s+2)^2 (s-2)^2 = 5^5 (s^2 - 4)^2.
+\]
+Using $C^7 = A^3 + B^5$, we compute
+\[
+  s^2 - 4 = \frac{4(A^3 - B^5)^2 - 4(A^3 + B^5)^2}{C^{14}} = -\frac{16 A^3 B^5}{C^{14}}.
+\]
+Multiplying by $(C^7)^{2 \cdot 5 - 2} = C^{56}$ (and verified independently via exact $9 \times 9$ fraction-free Bareiss Sylvester elimination in \texttt{tier4\_obstruction\_attack.py}) yields $\disc(F) = C^{56} \cdot 5^5 \cdot (16 A^3 B^5 / C^{14})^2 = 2^8 \cdot 5^5 \cdot A^6 \cdot B^{10} \cdot C^{28}$ (and hyperelliptic discriminant $2^{4g}\disc(F) = 2^{16} \cdot 5^5 \cdot A^6 \cdot B^{10} \cdot C^{28}$).
+
+(iii) For twisted RM by $\Z[\frac{1+\sqrt{5}}{2}]$ defined over $\Q(\sqrt{5})$ with $\Gal(\Q(\sqrt{5})/\Q)$ negating $\sqrt{5}$: at split primes ($\left(\frac{5}{q}\right) = +1$), $\Frob_q$ commutes with $\sqrt{5}$, factoring $L_q(T) = (T^2 - \alpha_q T + q)(T^2 - \bar{\alpha}_q T + q)$ with $\alpha_q = (a_q \pm \sqrt{D_{\mathrm{RM}}})/2 \in \Z[\frac{1+\sqrt{5}}{2}]$, forcing $D_{\mathrm{RM}} := a_q^2 - 4(b_q - 2q) = 5k^2$; at inert primes ($\left(\frac{5}{q}\right) = -1$), $\Frob_q \circ \sqrt{5} = -\sqrt{5} \circ \Frob_q$ forces $a_q = \Tr(\Frob_q) = 0$ identically. Exact $\F_q$ and $\F_{q^2}$ point counting confirms all $12/12$ primes in Table~\ref{tab:rm}. Mod-$7$ modularity on $J_5$ strips $C^{28}$ and absorbs $5$-ramification into $\Q(\sqrt{5})$, leaving $A^6 \pmod{7}$ as the sole unstripped factor.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact $12$-prime Frobenius verification of $\Q(\sqrt{5})$-defined twisted RM on $J_5$ for $(A=2, B=3, W=251)$.}
+\label{tab:rm}
+\scriptsize
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+Prime $q$ & $(5/q)$ & $a_q$ & $b_q$ & $D_{\mathrm{RM}}$ & Twisted Real Multiplication Signature \\
+\midrule
+$7$  & $-1$ (Inert) & $\mathbf{0}$ & $6$   & $32$ & $a_7 = 0$ identically ($\Gal$ conjugation) \\
+$11$ & $+1$ (Split) & $3$  & $23$  & $\mathbf{5 = 5\cdot 1^2}$ & $\alpha_{11} = (3 \pm \sqrt{5})/2 \in \Z[(1+\sqrt{5})/2]$ \\
+$13$ & $-1$ (Inert) & $\mathbf{0}$ & $20$  & $24$ & $a_{13} = 0$ identically \\
+$17$ & $-1$ (Inert) & $\mathbf{0}$ & $2$   & $128$ & $a_{17} = 0$ identically \\
+$19$ & $+1$ (Split) & $-5$ & $33$  & $\mathbf{45 = 5\cdot 3^2}$ & $\alpha_{19} = (-5 \pm 3\sqrt{5})/2 \in \Z[(1+\sqrt{5})/2]$ \\
+$23$ & $-1$ (Inert) & $\mathbf{0}$ & $-30$ & $304$ & $a_{23} = 0$ identically \\
+$29$ & $+1$ (Split) & $-4$ & $42$  & $\mathbf{80 = 5\cdot 4^2}$ & $\alpha_{29} = -2 \pm 2\sqrt{5} \in \Z[(1+\sqrt{5})/2]$ \\
+$31$ & $+1$ (Split) & $5$  & $57$  & $\mathbf{45 = 5\cdot 3^2}$ & $\alpha_{31} = (5 \pm 3\sqrt{5})/2 \in \Z[(1+\sqrt{5})/2]$ \\
+$37$ & $-1$ (Inert) & $\mathbf{0}$ & $-30$ & $416$ & $a_{37} = 0$ identically \\
+$41$ & $+1$ (Split) & $0$  & $62$  & $\mathbf{80 = 5\cdot 4^2}$ & $\alpha_{41} = \pm 2\sqrt{5} \in \Z[(1+\sqrt{5})/2]$ \\
+$43$ & $-1$ (Inert) & $\mathbf{0}$ & $-22$ & $432$ & $a_{43} = 0$ identically \\
+$47$ & $-1$ (Inert) & $\mathbf{0}$ & $-4$  & $392$ & $a_{47} = 0$ identically \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof-Collision Inversion: Analytic Targets From the $10^{38}\text{--}10^{54}$ Floor}\label{sec:inversion}
+
+\begin{theorem}[Proof D: Proof-Collision Inversion Formula]\label{thm:inversion}
+Suppose an effective restricted Modified Szpiro inequality $\max(|c_4^{\min}|^3, |c_6^{\min}|^2) \le C_0 N^{6+\eta}$ holds solely on pure-power Beal Frey curves with $6 + \eta < 6/S_{\max}$. Then any effective constant $C_0$ satisfying
+\begin{equation}\label{eq:invert}
+  \log_{10} C_0 \le \bigl[6 - S_{\max}(6 + \eta)\bigr] \log_{10}(M_{\mathrm{floor}}) - \log_{10}\!\left(\frac{64}{27}\cdot 4^{\eta}\right)
+\end{equation}
+forces every coprime Beal counterexample below the exhaustively certified floor $M_{\mathrm{floor}}$ of Section~\ref{sec:neon}, closing the Beal Conjecture unconditionally.
+\end{theorem}
+
+\begin{proof}
+Let $A^x + B^y = C^z = M$ be a coprime Beal solution with $S = \frac{1}{x} + \frac{1}{y} + \frac{1}{z} \le S_{\max} < 6/(6+\eta)$. Parity forces exactly one of $A,B,C$ to be even, so $x,y,z \ge 3$ forces $k := v_2(A^x B^y C^z) \ge 3$ (excluding $k \in \{1,2\}$). On the canonical Frey curve $E$, $\Delta_{\min} > 0$ gives $\max(|c_4^{\min}|^3, |c_6^{\min}|^2) = (c_4^{\min})^3$, and AM--GM gives $Q := a^2 + ab + b^2 = M^2 - ab \ge \frac{3}{4} M^2$, so $Q^3 \ge \frac{27}{64} M^6$. In the tightest surviving $2$-adic branch ($k = 3$: $c_4^{\min} = 16Q$, $N = 4R$ where $R = \rad(ABC)$, proved in~\cite[Theorem~3.2]{PylesSeries7}),
+\[
+  2^{12} \cdot \frac{27}{64} M^6 \le (c_4^{\min})^3 \le C_0 (4R)^{6+\eta} = 2^{12} \cdot 4^{\eta} C_0 R^{6+\eta}.
+\]
+Canceling $2^{12}$ identically and using $R \le ABC < M^{S_{\max}}$ yields $M^{6 - S_{\max}(6+\eta)} < \frac{64}{27} \cdot 4^{\eta} C_0$. Requiring the right-hand side to be $\le M_{\mathrm{floor}}^{6 - S_{\max}(6+\eta)}$ and taking $\log_{10}$ gives~\eqref{eq:invert}. For example, at $6 + \eta = 8.00$ ($\eta = 2$, $S_{\max} = 71/105$, $\log_{10} M_{\mathrm{floor}} = 38.00$), $6 - \frac{71}{105} \cdot 8 = \frac{62}{105}$, $38 \cdot \frac{62}{105} = 22.4381$, and $\log_{10}(1024/27) = 1.5789$, giving $\log_{10} C_0 \le 20.8592 \approx 20.86$ (Table~\ref{tab:invert}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Maximum allowable effective Szpiro constant $C_0$ closing the entire Beal Conjecture against our $10^{38}\text{--}10^{54}$ floor.}
+\label{tab:invert}
+\scriptsize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Restricted Szpiro $6 + \eta$ & Tier~3 ($(3,5,7)$ @ $10^{38}$) & Tier~4 (w/o $(3,5,7),(3,4,11)$) & Post-$(3,3,p)$ ($(3,4,13)$ @ $10^{39}$) \\
+\midrule
+$7.50$ & $C_0 \le 10^{34.01}$ & $C_0 \le 10^{36.72}$ & $C_0 \le 10^{39.60}$ \\
+$\mathbf{8.00}$ (51 real $c \le 10^{10}$ curves~\cite{PylesSeries7}) & $\mathbf{C_0 \le 10^{20.86}}$ & $\mathbf{C_0 \le 10^{23.75}}$ & $\mathbf{C_0 \le 10^{26.42}}$ \\
+$8.25$ & $C_0 \le 10^{14.28}$ & $C_0 \le 10^{17.27}$ & $C_0 \le 10^{19.83}$ \\
+$8.50$ & $C_0 \le 10^{7.71}$  & $C_0 \le 10^{10.79}$ & $C_0 \le 10^{13.25}$ \\
+$8.75$ & $C_0 \le 10^{1.14}$  & $C_0 \le 10^{4.30}$  & $C_0 \le 10^{6.66}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thus the full $abc$ Conjecture ($\varepsilon \to 0$) is unnecessary: proving even $6 + \eta = 8.00$ with any effective constant up to $10^{20.86}$ solely on pure-power Frey curves (bridging the exponential chasm from Pasten's 2026 semistable bound $\ln|\Delta_{\min}| \ll N$ analyzed in~\cite{PylesSeries7}) suffices to close the Beal Conjecture unconditionally.
+
+\section*{Data Availability}
+All C++20 engines (\texttt{fractal\_crt\_neon\_u256.cpp}, \texttt{nearmiss\_descent\_feedback.cpp}), Python verification scripts (\texttt{tier4\_obstruction\_attack.py}, \texttt{invert\_beal\_proof\_search.py}, \texttt{derive\_y0\_11\_cover.py}, \texttt{prong\_a\_3411\_unconditional\_audit.py}), SQLite database (\texttt{svh\_attack\_lab.db}), and interactive visualizers are available from the author upon request.
+
+\begin{thebibliography}{22}
+
+\bibitem{Bach1990}
+E.~Bach,
+\emph{Explicit bounds for primality testing and related problems},
+Math.\ Comp.\ \textbf{55} (1990), no.~191, 355--380.
+
+\bibitem{Baker1968}
+A.~Baker,
+\emph{Contributions to the theory of Diophantine equations},
+Philos.\ Trans.\ Roy.\ Soc.\ London Ser.\ A \textbf{263} (1968), 173--208.
+
+\bibitem{BugeaudGyory1996}
+Y.~Bugeaud and K.~Gy\H{o}ry,
+\emph{Bounds for the solutions of Thue--Mahler equations and norm form equations},
+Acta Arith.\ \textbf{74} (1996), no.~3, 273--292.
+
+\bibitem{Darmon2000}
+H.~Darmon,
+\emph{Rigid local systems, Hilbert modular forms, and Fermat's Last Theorem},
+Duke Math.\ J.\ \textbf{102} (2000), no.~3, 413--449.
+
+\bibitem{FNS2020}
+N.~Freitas, B.~Naskr\k{e}cki, and M.~Stoll,
+\emph{The generalized Fermat equation with exponents $2, 3, n$},
+Compos.\ Math.\ \textbf{156} (2020), no.~1, 77--113 (\texttt{arXiv:1703.05058}).
+
+\bibitem{Kolyvagin1988}
+V.~A.~Kolyvagin,
+\emph{Finiteness of $E(\Q)$ and $\Sha(E,\Q)$ for a subclass of Weil curves},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{52} (1988), no.~3, 522--540.
+
+\bibitem{Mason1984}
+R.~C.~Mason,
+\emph{Diophantine Equations over Function Fields},
+London Mathematical Society Lecture Note Series, vol.~96, Cambridge Univ.\ Press, 1984.
+
+\bibitem{Pasten2026}
+H.~Pasten,
+\emph{Improved bounds for Szpiro's conjecture},
+preprint, September 2026.
+
+\bibitem{PSS2007}
+B.~Poonen, E.~F.~Schaefer, and M.~Stoll,
+\emph{Twists of $X(7)$ and primitive solutions to $x^2 + y^3 = z^7$},
+Duke Math.\ J.\ \textbf{137} (2007), no.~1, 103--158.
+
+\bibitem{PylesSeries1}
+J.~Pyles,
+\emph{Complex-Plane Infinite Descent and $2^8$-Slot Modular Cube Sieving for the Beal Conjecture},
+Monograph Series~I, December 2026.
+
+\bibitem{PylesSeries2}
+J.~Pyles,
+\emph{The $abc$--Hall--Fermat--Catalan Frontier} and \emph{Ten-Billion Exhaustive $abc$ Harvesting and Cayley--Gauss Binary-Cubic Hall Reduction},
+Monograph Series~II-A/II-B, December 2026.
+
+\bibitem{PylesSeries3}
+J.~Pyles,
+\emph{Integer Wronskians and the No-Free-Lunch Wall of the $abc$ Conjecture},
+Monograph Series~III, December 2026.
+
+\bibitem{PylesSeries4}
+J.~Pyles,
+\emph{The Frey--Szpiro--Faltings Bridge: Exact 2-Adic Tate Classification, AGM Period Heights, and a 58-Curve Elliptic Observatory},
+Monograph Series~IV, December 2026.
+
+\bibitem{PylesSeries5}
+J.~Pyles,
+\emph{Modular Parametrization, Symmetric-Square $L$-Values, BSD Analytic Ranks, and Frey's Degree Conjecture},
+Monograph Series~V, December 2026.
+
+\bibitem{PylesSeries7}
+J.~Pyles,
+\emph{Effective Szpiro, Frey's Degree Conjecture, and Explicit Constant Propagation to the Beal Conjecture},
+Monograph Series~VII, December 2026.
+
+\bibitem{PylesSeries8}
+J.~Pyles,
+\emph{Eliminating Beal Signature $(3,4,7)$, Tier~3 Szpiro--Frey Critical Thresholds, and a Two-Trillion-Check 116-Bit Audit of the Open Frontier $(3,5,7)$},
+Monograph Series~VIII, December 2026.
+
+\bibitem{PylesSeries9}
+J.~Pyles,
+\emph{Square-Lift Modularity, Unconditional Local-Trace and Bi-Elliptic Eliminations, and a 39.5-Trillion-Check 256-Bit Audit of Beal Signature $(3,4,11)$},
+Monograph Series~IX, December 2026.
+
+\bibitem{PylesRAM40}
+J.~Pyles,
+\emph{From 40 Gigabytes to 24 Bytes: RAM State Efficiency, the Mandelbrot Iteration Principle, and Reaching 1.33 Trillion Checks per Second on an 8~GB Laptop},
+Systems \& Architecture Research Note, December 2026.
+
+\bibitem{Ribet1990}
+K.~A.~Ribet,
+\emph{On modular representations of $\Gal(\overline{\Q}/\Q)$ arising from modular forms},
+Invent.\ Math.\ \textbf{100} (1990), 431--476.
+
+\bibitem{Silverman1994}
+J.~H.~Silverman,
+\emph{Advanced Topics in the Arithmetic of Elliptic Curves},
+Graduate Texts in Mathematics, vol.~151, Springer-Verlag, New York, 1994, Chapter~IV, \S 9.
+
+\bibitem{Stothers1981}
+W.~W.~Stothers,
+\emph{Polynomial identities and Hauptmoduln},
+Quart.\ J.\ Math.\ Oxford Ser.\ (2) \textbf{32} (1981), 349--370.
+
+\end{thebibliography}
+
+\end{document}

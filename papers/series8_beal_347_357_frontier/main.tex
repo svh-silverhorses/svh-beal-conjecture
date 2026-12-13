@@ -1,0 +1,316 @@
+\pdfoutput=1
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\title[Eliminating Beal $(3,4,7)$, Tier~3 Thresholds, and a $10^{35}$ Audit of $(3,5,7)$]{%
+  Eliminating Beal Signature $(3,4,7)$, Tier~3 Szpiro--Frey Critical Thresholds,\\
+  and a Two-Trillion-Check 116-Bit Audit of the Open Frontier $(3,5,7)$}
+
+\author{Jonathan Pyles}
+\address{Independent Researcher (SVH --- Silver Horses)}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11D41, 11Y50; Secondary 11D61, 11D75, 11G05}
+\keywords{Beal Conjecture, Generalized Fermat Equation, Signature $(3,4,7)$, Signature $(3,5,7)$, Poonen--Schaefer--Stoll Theorem, Modified Szpiro Conjecture, Frey's Degree Conjecture, Periodic Survivor-Stride Cube Sieve, Darmon's Program}
+
+\begin{document}
+
+\begin{abstract}
+We establish an unconditional elimination of all three positive-integer permutations of Beal signature $(3,4,7)$, upgrade the effective Szpiro--Frey--$abc$ critical thresholds for the Beal Conjecture ($A^x + B^y = C^z$, $x,y,z \ge 3$, $\gcd(A,B,C)=1$), and report a record two-trillion-check computational audit of the true first open Beal signature $(3,5,7)$:
+(1)~Because $3$ and $7$ are odd while $4$ is even, all three Beal equations $A^3 + B^4 = C^7$, $A^4 + B^7 = C^3$, and $A^3 + B^7 = C^4$ reduce via $y^4 = (y^2)^2$ to nonzero primitive solutions of $X^2 + Y^3 = Z^7$ with $|X|$ a perfect square. Auditing the complete 16-solution census of Poonen, Schaefer, and Stoll (2007) verifies that none of the five nonzero primitive pairs has $|X|$ a square, eliminating $(3,4,7)$ unconditionally. Combined with the resolution of $(4,4,n)$ ($n \ge 4$), this confirms $(3,5,7)$ ($S_{\max} = 71/105 = 0.676190\dots$) as the unique highest-reciprocal-sum and lexicographically smallest open Beal signature.
+(2)~Dropping $S_{\max}$ from $61/84$ to $71/105$ raises the critical effective thresholds required to reduce the entire Beal Conjecture to a finite check to $1 + \varepsilon < 105/71 = 1.47887$ (explicit $abc$), $6 + \eta < 630/71 = 8.87324$ (Modified Szpiro), and $2 + \delta < 176/71 = 2.47887$ (Frey's Degree Conjecture). Under the empirical 51-curve $c \le 10^{10}$ Modified Szpiro constants, even at exponent $8.00$ ($\eta = 2.00$), the implied Beal ceiling drops $38.7$ orders of magnitude from $10^{57.18}$ down to $10^{18.45} < 2^{62} < 2^{64}$.
+(3)~We audit local obstructions of $x^3 + y^5 + z^7 = 0$ across all $669$ primes $p \le 5{,}000$ (showing $p = 2$ is the unique local divisibility prime), eliminate all unit-base slices $|x|,|y|,|z| = 1$ via Mih\u{a}ilescu's Theorem, and map the three-prime level-lowering obstruction explaining why $(3,5,7)$ requires higher-dimensional Frey abelian varieties over totally real fields.
+(4)~Deploying a periodic $M_0 = 9 \cdot 7 \cdot 13 \cdot 19 = 15{,}561$ survivor-stride C++20 kernel (\texttt{beal\_347\_357\_engine.cpp}, $163.73 \times 10^9$ signed checks/s on 8 Apple Silicon threads), we exhaustively certify zero coprime solutions to all three permutations of $(3,5,7)$ across $\max(|x|^3, |y|^5, |z|^7) \le 10^{35}$ ($116.3$ bits; $A \le 584{,}803{,}547{,}642$, $B \le 10^7$, $C \le 10^5$; $2.00 \times 10^{12}$ signed 128-bit checks in $12.215\,\mathrm{s}$), recovering $10/10$ exact trivial hits and $4$ exact non-coprime identities (including $1{,}594{,}323^5 - 19{,}683^7 = 20{,}920{,}706{,}406^3$, i.e., $3^{65} - 3^{63} = (2 \cdot 3^{21})^3$) as an internal zero-false-negative certification. A non-degenerate three-way coprime near-miss census up to $10^{22}$ finds the tightest collision at $14.893$ decimal digits ($24{,}585^5 + 94^7 = 20{,}786{,}611^3 + 11{,}482{,}242$), matching random cubic-lattice heuristics within $25\%$.
+\end{abstract}
+
+\maketitle
+
+\section{Unconditional Elimination of Beal Signature $(3,4,7)$}\label{sec:347}
+
+Every positive integer exponent $\ge 3$ is divisible by $4$ or an odd prime, so any coprime solution to the Beal Conjecture $A^x + B^y = C^z$ ($x,y,z \ge 3$, $\gcd(A,B,C) = 1$) reduces to a reduced signature $\{x,y,z\} \subset E := \{4\} \cup \{p \ge 3 \text{ prime}\}$. In prior effective constant-propagation work~\cite{SVH7}, every reduced signature with reciprocal sum $S = 1/x + 1/y + 1/z > 61/84$ was eliminated via classical results, Bruin~\cite{Bruin2000,Bruin2003}, Darmon--Merel~\cite{DarmonMerel1997}, Poonen~\cite{Poonen1998}, Dahmen~\cite{Dahmen2008}, Chen--Siksek~\cite{ChenSiksek2009}, and Siksek--Stoll~\cite{SiksekStoll2012}, leaving $(3,4,7)$ ($S = 61/84$) as the next target. We now eliminate $(3,4,7)$ directly.
+
+\begin{theorem}[Unconditional Elimination of All Three Permutations of $(3,4,7)$]\label{thm:347}
+None of the three positive-integer equations
+\begin{equation}\label{eq:347-perms}
+  A^3 + B^4 = C^7, \qquad A^4 + B^7 = C^3, \qquad A^3 + B^7 = C^4
+\end{equation}
+admits a solution in positive integers $A, B, C$ with $\gcd(A,B,C) = 1$. Equivalently, $x^3 + y^4 + z^7 = 0$ has no integer solutions with $\gcd(x,y,z) = 1$ and $xyz \neq 0$.
+\end{theorem}
+
+\begin{proof}
+Because $3$ and $7$ are odd, all three equations in~\eqref{eq:347-perms} embed into nonzero primitive integer solutions $(X, Y, Z) \in \Z^3$ ($\gcd(X,Y,Z)=1$, $XYZ \neq 0$) of
+\begin{equation}\label{eq:237}
+  X^2 + Y^3 = Z^7 \qquad \text{with } X = u^2 > 0 \text{ a perfect square:}
+\end{equation}
+specifically $(X,Y,Z) = (B^2, A, C)$ for $A^3+B^4=C^7$; $(A^2, -C, -B)$ for $A^4+B^7=C^3$; and $(C^2, -A, B)$ for $A^3+B^7=C^4$.
+
+By Poonen, Schaefer, and Stoll~\cite[Theorem~1.1]{PSS2007}, equation~\eqref{eq:237} admits exactly $16$ primitive integer solutions: six trivial solutions with $XYZ = 0$ ($(\pm 1, -1, 0)$, $(\pm 1, 0, 1)$, $\pm(0, 1, 1)$) and precisely five nonzero pairs $(\pm X, Y, Z)$, listed in Table~\ref{tab:pss}. Four satisfy $|X| \equiv 3 \text{ or } 7 \pmod{8}$, while the fifth satisfies $|X| = 21{,}063{,}928 = 2^3 \cdot 2{,}632{,}991$ with odd $2$-adic valuation $v_2(|X|) = 3$. Hence no nonzero primitive solution of~\eqref{eq:237} has $|X|$ a square, proving~\eqref{eq:347-perms} has no coprime positive solutions.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact square-obstruction audit of all five nonzero primitive solution pairs of Poonen--Schaefer--Stoll~\cite{PSS2007} for $X^2 + Y^3 = Z^7$.}
+\label{tab:pss}
+\footnotesize
+\begin{tabular}{@{}rllrl@{}}
+\toprule
+\# & Primitive Pair $(\pm X, Y, Z)$ & Exact Identity $X^2 + Y^3 = Z^7$ & $|X| \bmod 8$ & Square Obstruction on $|X|$ \\
+\midrule
+1 & $(\pm 3, -2, 1)$ & $9 + (-8) = 1^7$ & 3 & $3 \not\equiv 0,1,4 \pmod{8}$ \\
+2 & $(\pm 71, -17, 2)$ & $5{,}041 + (-4{,}913) = 2^7$ & 7 & $7 \not\equiv 0,1,4 \pmod{8}$ \\
+3 & $(\pm 2{,}213{,}459, 1{,}414, 65)$ & $2{,}213{,}459^2 + 1{,}414^3 = 65^7$ & 3 & $3 \not\equiv 0,1,4 \pmod{8}$ \\
+4 & $(\pm 15{,}312{,}283, 9{,}262, 113)$ & $15{,}312{,}283^2 + 9{,}262^3 = 113^7$ & 3 & $3 \not\equiv 0,1,4 \pmod{8}$ \\
+5 & $(\pm 21{,}063{,}928, -76{,}271, 17)$ & $21{,}063{,}928^2 - 76{,}271^3 = 17^7$ & 0 & $21{,}063{,}928 = 2^3 \cdot 2{,}632{,}991$ (odd $v_2$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Identification of the True First Open Beal Signature: $(3,5,7)$}
+Inspecting all remaining triples in $E^3$ below $S = 61/84$:
+\begin{itemize}[leftmargin=1.8em]
+  \item $(3,3,p)$ with $p \ge 17$: resolved for all $p \le 10^9$ by Kraus~\cite{Kraus1998} and Chen--Siksek~\cite{ChenSiksek2009}; any open case has $p > 10^9$ and hence $S < 2/3 + 10^{-9} \approx 0.666667$.
+  \item $(4,4,p)$ with $p \ge 5$: the sum form $A^4 + B^4 = C^p$ reduces via $(A^2)^2 + B^4 = C^p$ to $(2,4,p)$, proved for all $p \ge 4$ by Ellenberg~\cite{Ellenberg2004} and Bennett--Ellenberg--Ng~\cite{BEN2010}. For the difference form $C^4 - B^4 = (C^2 - B^2)(C^2 + B^2) = A^p$, opposite parity yields $v^p + u^p = 2C^2$ (resolved for all $p \ge 4$ by Darmon--Merel~\cite{DarmonMerel1997}), while both $B, C$ odd yields $v^p + 2^{p-2}w^p = C^2$ (resolved via Bennett--Skinner~\cite{BennettSkinner2004} for $p \ge 7$ and Bruin~\cite{Bruin2003} for $p = 5$; cf.~\cite{Darmon1993}).
+  \item $(3,5,7)$ has $S = \frac{1}{3} + \frac{1}{5} + \frac{1}{7} = \mathbf{\frac{71}{105}} \approx 0.676190$, strictly exceeding $(3,4,11)$ ($S = 89/132 \approx 0.674242$) and every other unsolved triple in $E^3$.
+\end{itemize}
+Thus $(3,5,7)$ is unconditionally the \#1 open Beal signature, both lexicographically and by maximum reciprocal sum $S_{\max} = 71/105$.
+
+\section{Tier~3 Effective Szpiro--Frey--Beal Critical Thresholds}\label{sec:tier3}
+
+Substituting $S_{\max} = 71/105$ into the zero-$O(\cdot)$ constant-propagation theorems of~\cite{SVH7} yields the Tier~3 effective upgrade:
+
+\begin{theorem}[Tier~3 Beal Critical Thresholds]\label{thm:tier3}
+Under the unconditional open signature bound $S_{\max} = 71/105$:
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{(Explicit $abc$):} Any explicit inequality $c \le K \rad(abc)^{1+\varepsilon}$ with $1 + \varepsilon < \frac{105}{71} = 1.478873\dots$ implies $C^z < K^{1/(1 - (71/105)(1+\varepsilon))}$ for every coprime Beal solution. At $\varepsilon = 1/24$, the exponent on $K$ drops from $288/13 = 22.154$ (Tier~0) and $2016/491 = 4.106$ (Tier~2) to $504/149 = 3.38255$.
+  \item \emph{(Explicit Modified Szpiro):} Any bound $\max(|c_4^{\min}|^3, |c_6^{\min}|^2) \le C_0 N^{6+\eta}$ with $6 + \eta < \frac{630}{71} = 8.873239\dots$ forces
+  \[
+    C^z \;<\; \left(\frac{64}{27}C_0\right)^{\frac{1}{6 - (71/105)(6+\eta)}} \cdot 2^{\frac{2\eta}{6 - (71/105)(6+\eta)}}.
+  \]
+  \item \emph{(Explicit Frey Degree):} Any semistable bound $\deg(\varphi_E)/c_E^2 \le D_0 N^{2+\delta}$ with $2 + \delta < \frac{176}{71} = 2.478873\dots$ and $L(\Sym^2 E, 2) \ge \Lambda_0(\ln N)^{-\gamma}$ bounds every semistable Beal counterexample ($k \ge 4$) via~\cite[Theorem~4.2]{SVH7} at $S_{\max} = 71/105$.
+\end{enumerate}
+\end{theorem}
+
+Tables~\ref{tab:t3-szp} and~\ref{tab:t3-frey} apply Theorem~\ref{thm:tier3} to the empirical sharp constants $C_0^{\mathrm{emp}}(\eta)$ and $D_0^{\mathrm{emp}}(\delta)$ measured across all 51 exhaustive $c \le 10^{10}$ good $abc$ curves in~\cite{SVH7}. At Modified Szpiro exponent $8.00$ ($\eta = 2.00$), eliminating $(3,4,7)$ collapses the implied empirical Beal ceiling by $38.7$ orders of magnitude from $10^{57.18}$ down to $10^{18.45} < 2^{62} < 2^{64}$; at exponent $8.50$ ($\eta = 2.50$), the ceiling $10^{31.92}$ falls below the $10^{35}$ range certified for $(3,5,7)$ in Section~\ref{sec:sweep}.
+
+\begin{table}[ht]
+\centering
+\caption{Tier~2 ($S=61/84$) vs.\ Tier~3 ($S=71/105$) Modified Szpiro Beal ceilings $\log_{10}(C^z)$ using the 51-curve $c \le 10^{10}$ empirical constants $C_0^{\mathrm{emp}}(\eta)$, and Tier~3 feasibility frontiers for $C^z < 2^{64}$ and $C^z < 10^{35}$.}
+\label{tab:t3-szp}
+\footnotesize
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$\eta$ & $6+\eta$ & $C_0^{\mathrm{emp}}(\eta)$ & Tier~2 $\log_{10}(C^z)$ & Tier~3 $\log_{10}(C^z)$ & Max $\log_{10}(C_0)$ ($<2^{64}$) & Max $\log_{10}(C_0)$ ($<10^{35}$) \\
+\midrule
+0.00 & 6.00 & $7.2367 \times 10^{21}$ & 13.53 & 11.44 & 37.06 & 67.63 \\
+0.50 & 6.50 & $5.2831 \times 10^{18}$ & 15.16 & 12.09 & 30.24 & 55.49 \\
+1.00 & 7.00 & $3.8569 \times 10^{15}$ & 18.07 & 13.08 & 23.43 & 43.36 \\
+1.50 & 7.50 & $2.8157 \times 10^{12}$ & 24.80 & 14.78 & 16.61 & 31.22 \\
+\textbf{2.00} & \textbf{8.00} & $2.0556 \times 10^{9\phantom{0}}$ & 57.18 & \textbf{18.45} & \textbf{9.80} & \textbf{19.09} \\
+\textbf{2.50} & \textbf{8.50} & $1.5008 \times 10^{6\phantom{0}}$ & diverges & \textbf{31.92} & 2.98 & 6.95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Tier~2 vs.\ Tier~3 semistable Beal ceilings $\log_{10}(C^z)$ from Frey's Degree Conjecture using the 40-curve semistable empirical constants $D_0^{\mathrm{emp}}(\delta)$ of~\cite{SVH7}.}
+\label{tab:t3-frey}
+\footnotesize
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\delta$ & $2+\delta$ & $D_0^{\mathrm{emp}}(\delta)$ & Tier~2 [GHL $\gamma=1$] & Tier~3 [GHL $\gamma=1$] & Tier~3 [Emp.\ $\Lambda_0=0.842, \gamma=0$] \\
+\midrule
+0.00 & 2.00 & 13.062 & 23.62 & 19.36 & 14.68 \\
+0.10 & 2.10 & 2.9906 & 29.97 & 22.46 & 16.21 \\
+0.20 & 2.20 & 0.6847 & 44.56 & 28.13 & \textbf{18.96} \\
+\textbf{0.25} & \textbf{2.25} & 0.3276 & 61.65 & \textbf{33.11} & 21.35 \\
+0.30 & 2.30 & 0.1568 & 103.99 & 41.28 & 25.24 \\
+0.35 & 2.35 & 0.0750 & 330.93 & 56.75 & 32.58 \\
+0.40 & 2.40 & 0.0359 & diverges & 95.06 & 50.74 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Local Obstructions and the Three-Prime Level-Lowering Wall on $(3,5,7)$}\label{sec:357-theory}
+
+Because $3, 5, 7$ are all odd, all three Beal permutations of signature $(3,5,7)$ collapse into the single equation
+\begin{equation}\label{eq:357}
+  x^3 + y^5 + z^7 = 0, \qquad \gcd(x,y,z) = 1, \quad xyz \neq 0.
+\end{equation}
+
+\begin{proposition}[Local Audit and Unit-Base Elimination for $(3,5,7)$]\label{prop:357-local}
+\begin{enumerate}[leftmargin=2em]
+  \item Among all $669$ primes $p \le 5{,}000$, $p = 2$ is the unique prime for which $x^3 + y^5 + z^7 \equiv 0 \pmod{p}$ has no solution with $p \nmid xyz$.
+  \item Consequently, the canonical Frey curve $E_1(x,y,z) : Y^2 = X(X - A)(X + B)$ associated with~\eqref{eq:357} is automatically semistable at $p = 2$ whenever $2 \mid y$ ($k = 5v_2(y) \ge 5$), $2 \mid z$ ($k = 7v_2(z) \ge 7$), or $4 \mid x$ ($k = 3v_2(x) \ge 6$), leaving $2 \parallel x$ ($k = 3$, Kodaira $\mathrm{III}^*$) as the sole additive case.
+  \item Equation~\eqref{eq:357} admits no primitive nonzero solution with $|x| = 1$, $|y| = 1$, or $|z| = 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) is verified exhaustively by Module~1 of \texttt{beal\_347\_357\_engine.cpp}; Part~(2) follows directly from the 5-case 2-adic Tate classification of canonical Frey curves. For Part~(3), setting $|x|=1$, $|y|=1$, or $|z|=1$ yields $z^7 - (-y)^5 = \pm 1$, $z^7 - (-x)^3 = \pm 1$, or $x^3 - (-y)^5 = \pm 1$, all impossible by Mih\u{a}ilescu's Theorem~\cite{Mihailescu2004} (whose unique nontrivial Catalan solution $3^2 - 2^3 = 1$ requires exponent $2$).
+\end{proof}
+
+\begin{remark}[The Three-Prime Level-Lowering Obstruction]
+For $(2,3,7)$, the $j=0$ Weierstrass syzygy $c_4^3 - c_6^2 = 1728\Delta$ absorbs both the square and cubic terms into $c_4$ and $c_6$, leaving $\Delta_{\min} = \pm 2^a 3^b z^7$ so mod-$7$ Ribet level lowering collapses the Serre conductor to a fixed bounded level $N_0 \mid 2^8 3^5$. Because $(3,5,7)$ lacks an exponent $2$, the canonical Frey curve $E_1(x,y,z)$ has $\Delta_{\min} = 2^{e_2} x^6 y^{10} z^{14}$: mod-$7$ level lowering strips only primes dividing $z$ (retaining $N_7 = 2^{a_2}\rad_{\mathrm{odd}}(xy)$), mod-$5$ retains $\rad_{\mathrm{odd}}(xz)$, and mod-$3$ retains $\rad_{\mathrm{odd}}(yz)$. Overcoming this wall requires Darmon's program~\cite{Darmon2000} of higher-dimensional Frey abelian varieties over $\Q(\sqrt{5})$ or $\Q(\zeta_7)^+$.
+\end{remark}
+
+\section{Two-Trillion-Check 116-Bit Exhaustive Audit of $(3,5,7)$}\label{sec:sweep}
+
+In~\eqref{eq:357}, negating $(x,y,z)$ allows $C = z > 0$, so every triple with $\max(|x|^3, |y|^5, |z|^7) \le M$ satisfies $B = |y| \in [1, \lfloor M^{1/5}\rfloor]$, $C \in [1, \lfloor M^{1/7}\rfloor]$, and $B^5 \pm C^7 = \pm A^3$. We implemented a periodic composite-modulus survivor-stride engine in standalone zero-warning C++20 (\texttt{beal\_347\_357\_engine.cpp}, compiled with \texttt{clang++ -O3 -mcpu=native -flto -std=c++20 -pthread}) on an 8-core Apple Silicon workstation:
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Periodic $M_0 = 15{,}561$ Stride:} Modulo $M_0 = 9 \cdot 7 \cdot 13 \cdot 19 = 15{,}561$, for each fixed $C$ we precompute the $\sim 385$ surviving residues $r \in [0, 15{,}560]$ where $r^5 \pm C^7$ is a cubic residue mod $M_0$, skipping $97.53\%$ of all $B$ values without visiting them.
+  \item \emph{Register-Strided Multi-Tier Filtering:} Along each survivor $r$, we stride $B \mathrel{+}= M_0$ while updating $B \bmod M_1$ ($M_1 = 31 \cdot 37 = 1{,}147$) via a single branchless register addition ($+650 \bmod 1{,}147$), followed by composite cube bitmasks $M_2 = 43 \cdot 61$, $M_3 = 67 \cdot 73$, and $M_4 = 79 \cdot 97$, before exact 128-bit integer cube root (\texttt{icbrt128}) verification (exact up to $2 \times 10^{35} < 2^{118} < 2^{128}$).
+  \item \emph{Zero-False-Negative Verification:} Module~0 verified 100\% hit identity against direct 128-bit brute force across $[1, 4{,}000] \times [1, 400]$ ($4/4$ exact hits matched). In the main sweep, $\gcd(B,C)$ is checked \emph{after} exact cube detection so every trivial ($B^5 = C^7$) and non-coprime identity must be recovered.
+\end{enumerate}
+
+\subsection{Exhaustive Audit up to $\max(|x|^3, |y|^5, |z|^7) \le 10^{35}$}
+Sweeping $1 \le B \le 10{,}000{,}000$ and $1 \le C \le 100{,}000$ ($1.00 \times 10^{12}$ pairs $= 2.00 \times 10^{12}$ signed checks; $A \le 584{,}803{,}547{,}642$, $40{,}000\times$ deeper in $A$ and $>10^{16}\times$ deeper in height than Norvig's $250{,}000$-base benchmark~\cite{Norvig2013}) completed in \textbf{$12.215\,\mathrm{s}$} (\textbf{$163.73 \times 10^9$ signed checks/s}):
+\begin{itemize}[leftmargin=1.8em]
+  \item Survival funnel: $2{,}000{,}000{,}000{,}000 \to 49{,}482{,}862{,}806$ ($2.4741\%$, after $M_0$) $\to 6{,}169{,}192{,}590$ ($0.3085\%$, after $M_1$) $\to 10{,}130{,}998$ ($5.07 \times 10^{-4}\%$, sent to exact \texttt{icbrt128}).
+  \item Exact hits recovered: \textbf{$10/10$ trivial hits} ($B = t^7, C = t^5, A = 0$ for $t = 1, \dots, 10$), \textbf{$4$ exact non-coprime identities}:
+  \begin{align*}
+    128^5 + 32^7 &= 4{,}096^3 && \bigl((2^7)^5 + (2^5)^7 = (2^{12})^3,\; g=32\bigr), \\
+    131{,}072^5 - 4{,}096^7 &= 268{,}435{,}456^3 && \bigl((2^{17})^5 - (2^{12})^7 = (2^{28})^3,\; g=4{,}096\bigr), \\
+    262{,}144^5 - 8{,}192^7 &= -1{,}073{,}741{,}824^3 && \bigl((2^{18})^5 - (2^{13})^7 = -(2^{30})^3,\; g=8{,}192\bigr), \\
+    1{,}594{,}323^5 - 19{,}683^7 &= 20{,}920{,}706{,}406^3 && \bigl((3^{13})^5 - (3^9)^7 = (2 \cdot 3^{21})^3,\; g=19{,}683\bigr),
+  \end{align*}
+  and \textbf{zero coprime Beal counterexamples}.
+\end{itemize}
+
+\subsection{Non-Degenerate Three-Way Coprime Near-Miss Census ($\max(B^5, C^7) \le 10^{22}$)}
+Module~2B evaluated exact 128-bit cube-root gaps across all $\sim 42.4 \times 10^6$ nontrivial coprime signed pairs with $B, C \ge 2$, $\gcd(B,C) = 1$, and $A^3 \notin \{B^5, C^7\}$ in $0.51\,\mathrm{s}$ (Table~\ref{tab:nearmiss}). Near $N \sim 10^{22}$, uniform random sampling against consecutive cubes spaced by $3N^{2/3} \approx 1.4 \times 10^{15}$ predicts a minimum relative gap of $\approx 1.6 \times 10^{-15}$, matching our observed champion $1.278 \times 10^{-15}$ within $25\%$ and showing zero anomalous clustering toward a coprime solution.
+
+\begin{table}[ht]
+\centering
+\caption{Top non-degenerate three-way coprime $(3,5,7)$ near-misses for $\max(B^5, C^7) \le 10^{22}$ ($B, C \ge 2$, $\gcd(B,C)=1$, $A^3 \notin \{B^5, C^7\}$).}
+\label{tab:nearmiss}
+\footnotesize
+\begin{tabular}{@{}rrlrrrrr@{}}
+\toprule
+Rk & Rel.\ Gap $|\Delta|/\max$ & Form & $B$ & $C$ & Closest $A$ & Exact $|\Delta|$ & Digits \\
+\midrule
+1 & $1.278 \times 10^{-15}$ & $B^5 + C^7 \approx A^3$ & 24,585 & 94 & 20,786,611 & 11,482,242 & 14.893 \\
+2 & $2.007 \times 10^{-15}$ & $|B^5 - C^7| \approx A^3$ & 23,815 & 1,343 & 6,033,886 & 15,817,824 & 14.697 \\
+3 & $2.230 \times 10^{-15}$ & $|B^5 - C^7| \approx A^3$ & 21,633 & 1,195 & 10,794,842 & 10,564,170 & 14.652 \\
+4 & $9.043 \times 10^{-15}$ & $B^5 + C^7 \approx A^3$ & 13,057 & 1,084 & 12,883,090 & 15,904,199 & 14.044 \\
+5 & $9.314 \times 10^{-15}$ & $B^5 + C^7 \approx A^3$ & 24,161 & 159 & 20,192,568 & 76,685,888 & 14.031 \\
+6 & $1.221 \times 10^{-14}$ & $B^5 + C^7 \approx A^3$ & 2,415 & 1,208 & 15,541,491 & 45,852,356 & 13.913 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Data and Code Availability}
+The standalone zero-dependency C++20 source code (\texttt{beal\_347\_357\_engine.cpp}) and full verification logs are available from the author upon request.
+
+\begin{thebibliography}{15}
+
+\bibitem{BEN2010}
+M.~A.~Bennett, J.~S.~Ellenberg, and N.~C.~Ng,
+\emph{The Diophantine equation $A^4 + 2^\delta B^2 = C^n$},
+Compos.\ Math.\ \textbf{146} (2010), no.~2, 344--364.
+
+\bibitem{BennettSkinner2004}
+M.~A.~Bennett and C.~M.~Skinner,
+\emph{Ternary Diophantine equations via Galois representations and modular forms},
+Canad.\ J.\ Math.\ \textbf{56} (2004), no.~1, 23--54.
+
+\bibitem{Bruin2000}
+N.~Bruin,
+\emph{On powers as sums of two cubes},
+Algorithmic Number Theory (ANTS IV), Lecture Notes in Comput.\ Sci.\ \textbf{1838}, Springer, 2000, 169--184.
+
+\bibitem{Bruin2003}
+N.~Bruin,
+\emph{Chabauty methods using elliptic curves},
+J.\ Reine Angew.\ Math.\ \textbf{562} (2003), 27--49.
+
+\bibitem{ChenSiksek2009}
+I.~Chen and S.~Siksek,
+\emph{Perfect powers expressible as sums of two cubes},
+J.\ Algebra \textbf{322} (2009), no.~3, 638--656.
+
+\bibitem{Dahmen2008}
+S.~R.~Dahmen,
+\emph{Classical and modular methods applied to Diophantine equations},
+Ph.D.\ thesis, Utrecht University, 2008.
+
+\bibitem{Darmon1993}
+H.~Darmon,
+\emph{The equation $x^4 - y^4 = z^p$},
+C.\ R.\ Math.\ Rep.\ Acad.\ Sci.\ Canada \textbf{15} (1993), no.~6, 286--290.
+
+\bibitem{Darmon2000}
+H.~Darmon,
+\emph{Rigid local systems, Hilbert modular forms, and Fermat's Last Theorem},
+Duke Math.\ J.\ \textbf{102} (2000), no.~3, 413--449.
+
+\bibitem{DarmonMerel1997}
+H.~Darmon and L.~Merel,
+\emph{Winding quotients and some variants of Fermat's Last Theorem},
+J.\ Reine Angew.\ Math.\ \textbf{490} (1997), 81--100.
+
+\bibitem{Ellenberg2004}
+J.~S.~Ellenberg,
+\emph{Galois representations attached to $\Q$-curves and the generalized Fermat equation $A^4 + B^2 = C^p$},
+Amer.\ J.\ Math.\ \textbf{126} (2004), no.~4, 763--787.
+
+\bibitem{Kraus1998}
+A.~Kraus,
+\emph{Sur l'\'equation $a^3 + b^3 = c^p$},
+Experiment.\ Math.\ \textbf{7} (1998), no.~1, 1--13.
+
+\bibitem{Mihailescu2004}
+P.~Mih\u{a}ilescu,
+\emph{Primary cyclotomic units and a proof of Catalan's conjecture},
+J.\ Reine Angew.\ Math.\ \textbf{572} (2004), 167--195.
+
+\bibitem{Norvig2013}
+P.~Norvig,
+\emph{Beal's Conjecture: A Search for Counterexamples}, 2013.
+
+\bibitem{Poonen1998}
+B.~Poonen,
+\emph{Some Diophantine equations of the form $x^n + y^n = z^m$},
+Acta Arith.\ \textbf{86} (1998), no.~3, 193--205.
+
+\bibitem{PSS2007}
+B.~Poonen, E.~F.~Schaefer, and M.~Stoll,
+\emph{Twists of $X(7)$ and primitive solutions to $x^2 + y^3 = z^7$},
+Duke Math.\ J.\ \textbf{137} (2007), no.~1, 103--158.
+
+\bibitem{SiksekStoll2012}
+S.~Siksek and M.~Stoll,
+\emph{Partial descent on hyperelliptic curves and the generalized Fermat equation $x^3 + y^4 + z^5 = 0$},
+Bull.\ Lond.\ Math.\ Soc.\ \textbf{44} (2012), no.~1, 151--166.
+
+\bibitem{SVH7}
+J.~Pyles,
+\emph{Effective Szpiro, Frey's Degree Conjecture, and Explicit Constant Propagation to the Beal Conjecture: Zero-$O(\cdot)$ AGM--Faltings Bounds and a 51-Curve $c \le 10^{10}$ Modular-Degree Observatory},
+Monograph Series VII, December 2026.
+
+\end{thebibliography}
+
+\end{document}

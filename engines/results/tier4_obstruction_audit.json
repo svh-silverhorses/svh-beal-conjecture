@@ -1,0 +1,208 @@
+{
+  "part_a_3411": {
+    "g_X11": 26,
+    "g_Y11": 246,
+    "g_Y0_11": 5,
+    "residual_5": [
+      {
+        "curve": "27a1",
+        "regime": "Regime I  (11|AB)",
+        "branch": "4|A & 3 nmid B",
+        "t3_mod3": "-1",
+        "kod2": "I0",
+        "v2": 0,
+        "kod3": "IV*",
+        "v3": 9,
+        "surviving_twists": "d in {-2, +6}"
+      },
+      {
+        "curve": "288a1",
+        "regime": "Regime I  (11|AB)",
+        "branch": "(2|B or 2||A)",
+        "t3_mod3": "-1",
+        "kod2": "III",
+        "v2": 6,
+        "kod3": "III",
+        "v3": 3,
+        "surviving_twists": "all 8 twists (sole survivor if 3|B)"
+      },
+      {
+        "curve": "864a1",
+        "regime": "Regime II (11 nmid)",
+        "branch": "(2|B or 2||A), 3nmidB",
+        "t3_mod3": "+1",
+        "kod2": "I0*",
+        "v2": 9,
+        "kod3": "II",
+        "v3": 3,
+        "surviving_twists": "d in {-3,-2,2,3} [exact: {-3,2}]"
+      },
+      {
+        "curve": "864b1",
+        "regime": "Regime II (11 nmid)",
+        "branch": "(2|B or 2||A), 3nmidB",
+        "t3_mod3": "-1",
+        "kod2": "III*",
+        "v2": 12,
+        "kod3": "II",
+        "v3": 3,
+        "surviving_twists": "all 8 cons [exact: {-6,2}]"
+      },
+      {
+        "curve": "864c1",
+        "regime": "Regime II (11 nmid)",
+        "branch": "(2|B or 2||A), 3nmidB",
+        "t3_mod3": "-1",
+        "kod2": "III*",
+        "v2": 12,
+        "kod3": "IV",
+        "v3": 5,
+        "surviving_twists": "d in {+1,+2} (6/8 twists killed!)"
+      }
+    ],
+    "grh_barrier": [
+      {
+        "rd": 40.0,
+        "log10_D": 57.67,
+        "bach_grh": 211629,
+        "log10_mink": 16.06,
+        "chasm_oom": 10.73
+      },
+      {
+        "rd": 75.0,
+        "log10_D": 67.5,
+        "bach_grh": 289900,
+        "log10_mink": 20.97,
+        "chasm_oom": 15.51
+      },
+      {
+        "rd": 120.0,
+        "log10_D": 74.85,
+        "bach_grh": 356453,
+        "log10_mink": 24.65,
+        "chasm_oom": 19.1
+      },
+      {
+        "rd": 180.0,
+        "log10_D": 81.19,
+        "bach_grh": 419388,
+        "log10_mink": 27.82,
+        "chasm_oom": 22.19
+      }
+    ]
+  },
+  "part_b_357": {
+    "disc_identity_verified": true,
+    "rm_primes_verified": 12,
+    "rm_euler_factors": [
+      {
+        "q": 7,
+        "leg5": -1,
+        "aq": 0,
+        "bq": 6,
+        "D_RM": 32,
+        "rm_status": "a_q = 0 IDENTICALLY -> L_q(T) = T^4 + 6T^2 + 7^2 (inert Q(sqrt(5))-RM!)",
+        "rm_verified": true
+      },
+      {
+        "q": 11,
+        "leg5": 1,
+        "aq": 3,
+        "bq": 23,
+        "D_RM": 5,
+        "rm_status": "5*1^2 -> alpha_q = (3 +- 1*sqrt(5))/2 in Z[(1+sqrt(5))/2]!",
+        "rm_verified": true
+      },
+      {
+        "q": 13,
+        "leg5": -1,
+        "aq": 0,
+        "bq": 20,
+        "D_RM": 24,
+        "rm_status": "a_q = 0 IDENTICALLY -> L_q(T) = T^4 + 20T^2 + 13^2 (inert Q(sqrt(5))-RM!)",
+        "rm_verified": true
+      },
+      {
+        "q": 17,
+        "leg5": -1,
+        "aq": 0,
+        "bq": 2,
+        "D_RM": 128,
+        "rm_status": "a_q = 0 IDENTICALLY -> L_q(T) = T^4 + 2T^2 + 17^2 (inert Q(sqrt(5))-RM!)",
+        "rm_verified": true
+      },
+      {
+        "q": 19,
+        "leg5": 1,
+        "aq": -5,
+        "bq": 33,
+        "D_RM": 45,
+        "rm_status": "5*3^2 -> alpha_q = (-5 +- 3*sqrt(5))/2 in Z[(1+sqrt(5))/2]!",
+        "rm_verified": true
+      },
+      {
+        "q": 23,
+        "leg5": -1,
+        "aq": 0,
+        "bq": -30,
+        "D_RM": 304,
+        "rm_status": "a_q = 0 IDENTICALLY -> L_q(T) = T^4 + -30T^2 + 23^2 (inert Q(sqrt(5))-RM!)",
+        "rm_verified": true
+      },
+      {
+        "q": 29,
+        "leg5": 1,
+        "aq": -4,
+        "bq": 42,
+        "D_RM": 80,
+        "rm_status": "5*4^2 -> alpha_q = (-4 +- 4*sqrt(5))/2 in Z[(1+sqrt(5))/2]!",
+        "rm_verified": true
+      },
+      {
+        "q": 31,
+        "leg5": 1,
+        "aq": 5,
+        "bq": 57,
+        "D_RM": 45,
+        "rm_status": "5*3^2 -> alpha_q = (5 +- 3*sqrt(5))/2 in Z[(1+sqrt(5))/2]!",
+        "rm_verified": true
+      },
+      {
+        "q": 37,
+        "leg5": -1,
+        "aq": 0,
+        "bq": -30,
+        "D_RM": 416,
+        "rm_status": "a_q = 0 IDENTICALLY -> L_q(T) = T^4 + -30T^2 + 37^2 (inert Q(sqrt(5))-RM!)",
+        "rm_verified": true
+      },
+      {
+        "q": 41,
+        "leg5": 1,
+        "aq": 0,
+        "bq": 62,
+        "D_RM": 80,
+        "rm_status": "5*4^2 -> alpha_q = (0 +- 4*sqrt(5))/2 in Z[(1+sqrt(5))/2]!",
+        "rm_verified": true
+      },
+      {
+        "q": 43,
+        "leg5": -1,
+        "aq": 0,
+        "bq": -22,
+        "D_RM": 432,
+        "rm_status": "a_q = 0 IDENTICALLY -> L_q(T) = T^4 + -22T^2 + 43^2 (inert Q(sqrt(5))-RM!)",
+        "rm_verified": true
+      },
+      {
+        "q": 47,
+        "leg5": -1,
+        "aq": 0,
+        "bq": -4,
+        "D_RM": 392,
+        "rm_status": "a_q = 0 IDENTICALLY -> L_q(T) = T^4 + -4T^2 + 47^2 (inert Q(sqrt(5))-RM!)",
+        "rm_verified": true
+      }
+    ]
+  }
+}

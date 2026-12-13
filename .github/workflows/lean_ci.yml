@@ -1,0 +1,37 @@
+name: Lean 4 Formal Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-lean4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and verify Lean 4 proofs (with Mathlib cache)
+        uses: leanprover/lean-action@v1
+        with:
+          lean-package-path: lean4
+
+      - name: Kernel axiom audit (zero sorryAx, standard Lean axioms only)
+        working-directory: lean4
+        run: |
+          lake env lean AuditAxioms.lean > /tmp/axioms.txt
+          cat /tmp/axioms.txt
+          python3 - <<'PY'
+          import re, sys
+          txt = open("/tmp/axioms.txt", encoding="utf-8").read()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          entries = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", txt, re.S)
+          assert len(entries) >= 65, f"Expected >= 65 audited theorems, found {len(entries)}"
+          for name, raw in entries:
+              axs = {a.strip() for a in raw.split(",") if a.strip()}
+              bad = axs - allowed
+              if bad:
+                  print(f"ERROR: {name} uses non-standard axioms: {sorted(bad)}")
+                  sys.exit(1)
+          print(f"Verified {len(entries)} theorems: 0 sorryAx, standard Lean axioms only.")
+          PY

@@ -1,0 +1,344 @@
+\pdfoutput=1
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sha}{\mathrm{III}}
+
+\title[Square-Lift Modularity and Unconditional Audit of Beal $(3,4,11)$]{%
+  Square-Lift Modularity, Unconditional Local-Trace and Bi-Elliptic Eliminations,\\
+  and a 39.5-Trillion-Check 256-Bit Audit of Beal Signature $(3,4,11)$}
+
+\author{Jonathan Pyles}
+\address{Independent Researcher (SVH --- Silver Horses)}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11D41, 11G05, 11F80; Secondary 11D61, 11G30, 11Y50}
+\keywords{Beal Conjecture, Generalized Fermat Equation, Signature $(3,4,11)$, Frey--Hellegouarch Curve, Ribet Level Lowering, Tate's Algorithm, Modular Curves, Bi-Elliptic Cover, Kolyvagin's Theorem, Two-Level CRT Sieving}
+
+\begin{document}
+
+\begin{abstract}
+Following our unconditional elimination of Beal signature $(3,4,7)$~\cite{PylesSeries8}, which advanced the effective Szpiro--Frey constant-propagation framework~\cite{PylesSeries7} from Tier~2 to Tier~3, we study Beal signature $(3,4,11)$ ($S = \frac{1}{3} + \frac{1}{4} + \frac{1}{11} = \frac{89}{132} \approx 0.674242$, second only to the three-prime bottleneck $(3,5,7)$ at $S = \frac{71}{105}$). Because $4$ is even while $3$ and $11$ are odd, all three positive Beal equations $A^3 + B^4 = C^{11}$, $A^3 + C^{11} = B^4$, and $B^4 + C^{11} = A^3$ ($\gcd(A,B,C) = 1$) embed injectively onto $a^2 + b^3 = c^{11}$ with the locked positive-square constraint $a = +B^2 > 0$. We establish conditional, unconditional, geometric, and post-128-bit computational results:
+(1)~Combining the square-lift embedding with Freitas, Naskr\k{e}cki, and Stoll~\cite{FNS2020} closes all three permutations of Beal $(3,4,11)$ under the Generalized Riemann Hypothesis (Theorem~\ref{thm:grh}).
+(2)~Without assuming GRH, exploiting the locked sign $a = +B^2$ on the untwisted Kraus--Frey curve $E_{(+B^2,b)} : Y^2 = X^3 + 3bX - 2B^2$ proves unconditional mod-$11$ irreducibility (Theorem~\ref{thm:irred}), eliminates $2 \mid C$ via a 49-case trace obstruction over $\F_7^2$ (Theorem~\ref{thm:2divC}), eliminates $3 \mid C$ via a mod-$9$ congruence lock and 289-case trace obstruction over $\F_{17}^2$ (Theorem~\ref{thm:3divC}), eliminates $11 \mid C$ and simultaneous $(4 \mid A, 3 \mid B)$ via Tate uniformization and empty cusp-form spaces (Theorem~\ref{thm:11divC}), establishing $\gcd(C,66) = 1$ unconditionally and splitting solutions into disjoint $11$-adic Regimes~I ($11 \mid AB$) and~II ($11 \nmid ABC$).
+(3)~Enforcing simultaneous $8$-twist conductor profile invariance $\Pi_{2,3}$ unconditionally eliminates $24$ of the $40$ residual ghost twist pairs (Theorem~\ref{thm:8twist}), forces unconditional CM collapses whenever $4 \mid A$ (to $\mathtt{27a1}^{(-2,+6)}$ only) or $3 \mid B$ (to $\mathtt{288a1}$ only) lifting onto the $\Q$-defined non-split Cartan cover $Y_{\mathrm{ns}}^+(11) \to X_{\mathrm{ns}}^+(11) \cong \mathtt{121b1}$ of genus $43$ (Theorem~\ref{thm:cm-collapse}), eliminates $\mathtt{864a1}^{(-3)}$ and $\mathtt{864c1}^{(+1)}$ whenever $2 \parallel A$ leaving at most $6$ non-CM twist pairs globally (Theorem~\ref{thm:signs}), and collapses the genus-$2$ square-root cover of $X_0(11)$ via the tangent coordinate $s = (y - 5x + 20)/(x - 16) = u^2/3$ to the explicit bi-elliptic curve $Z_0(11) : W^2 = u^6 + 60u^4 + 504u^2 + 1188$ with $\Jac(Z_0(11)) \sim_{\Q} E_{\mathtt{11a1}} \times E_{396}$, Kolyvagin rank $0$, and torsion at $X = -8 < 0$, proving $Z_0(11)(\Q) = \{\infty^+, \infty^-\}$ and $Y_0(11)(\Q) = \{\text{cusps}\}$ unconditionally (Theorem~\ref{thm:z011}).
+(4)~Using a zero-warning two-level register-CRT 256-bit C++20 engine (\texttt{beal\_3411\_u256\_engine.cpp}, $235.93\text{ KB}$ total table RAM), we exhaustively certify $39.49 \times 10^{12}$ signed checks up to $\max(|A|^3, |B|^4, |C|^{11}) \le 10^{39} \approx 2^{129.6}$ in $29.635\text{ s}$ at $1.332 \times 10^{12}$ checks/s, recovering $7/7$ trivial hits, $4$ non-coprime identities, and $0$ coprime counterexamples (Theorem~\ref{thm:compute}).
+\end{abstract}
+
+\maketitle
+
+\section{Square-Lift Embedding and Archimedean Partition}\label{sec:embed}
+
+Extending the square-lift reduction used to eliminate Beal signature $(3,4,7)$ in~\cite{PylesSeries8}, let $(A,B,C)$ be a pairwise coprime positive integer solution to any of the three positive Beal equations of signature $(3,4,11)$:
+\begin{equation}\label{eq:perms}
+  \mathrm{(P1)} \quad A^3 + B^4 = C^{11}, \qquad
+  \mathrm{(P2)} \quad A^3 + C^{11} = B^4, \qquad
+  \mathrm{(P3)} \quad B^4 + C^{11} = A^3.
+\end{equation}
+Set $a = +B^2 > 0$ and assign $(b,c) = (+A, +C)$ for (P1), $(-A, +C)$ for (P2), and $(-A, -C)$ for (P3). All three equations map injectively onto primitive integer solutions of
+\begin{equation}\label{eq:gfe2311}
+  a^2 + b^3 = c^{11}, \qquad \gcd(a,b,c) = 1, \qquad a = B^2 \ge 1, \quad b \neq 0, \quad c \neq 0.
+\end{equation}
+To each triple we attach the untwisted Kraus--Frey--Hellegouarch elliptic curve over $\Q$:
+\begin{equation}\label{eq:frey}
+  E_{(+B^2, b)} : \quad Y^2 = X^3 + 3bX - 2B^2.
+\end{equation}
+By the standard short-Weierstrass invariant formulas ($c_4 = -48 a_4$, $c_6 = -864 a_6$, $\Delta = -16(4a_4^3 + 27a_6^2)$, $j = c_4^3/\Delta$), we obtain exact polynomial invariants:
+\begin{equation}\label{eq:invs}
+  c_4 = -2^4 \cdot 3^2 b, \qquad c_6 = 2^6 \cdot 3^3 B^2, \qquad \Delta = -2^6 \cdot 3^3 c^{11}, \qquad j(E) = \frac{1728 b^3}{c^{11}},
+\end{equation}
+and crucially $1728 - j(E) = 1728 B^4 / c^{11}$.
+
+\begin{proposition}[Archimedean Partition]\label{prop:arch}
+The three positive permutations in~\eqref{eq:perms} occupy pairwise disjoint open intervals of $\PP^1(\R) \setminus \{0, 1728, \infty\}$:
+\begin{enumerate}[label=(\roman*)]
+  \item \textup{(P1)} ($b = +A > 0$, $c = +C > 0$): $0 < j(E) = 1728 A^3 / C^{11} < 1728$ ($\Delta < 0$, one real component);
+  \item \textup{(P2)} ($b = -A < 0$, $c = +C > 0$): $j(E) = -1728 A^3 / C^{11} < 0$ ($\Delta < 0$, one real component);
+  \item \textup{(P3)} ($b = -A < 0$, $c = -C < 0$): $j(E) = +1728 A^3 / C^{11} > 1728$ ($\Delta > 0$, two real components).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Immediate from~\eqref{eq:invs} and the inequalities $0 < A^3 < A^3 + B^4 = C^{11}$ in (P1), $b^3 < 0 < c^{11}$ in (P2), and $A^3 = B^4 + C^{11} > C^{11}$ in (P3).
+\end{proof}
+
+\section{GRH Closure and Unconditional Mod-11 Irreducibility}\label{sec:grh-irred}
+
+\begin{theorem}[Conditional Closure of Beal $(3,4,11)$ Under GRH]\label{thm:grh}
+Assuming the Generalized Riemann Hypothesis, none of the three equations in~\eqref{eq:perms} admits a pairwise coprime positive integer solution.
+\end{theorem}
+
+\begin{proof}
+By Freitas, Naskr\k{e}cki, and Stoll~\cite{FNS2020} (where GRH is invoked solely to certify class groups of five degree-$36$ number fields inside Selmer-group Chabauty over degree-$12$ extensions of $X_0(11)$; see~\cite{PylesSeries10} for the exact $+10.73$ to $+22.19$ orders-of-magnitude Bach-versus-Minkowski gap), the complete set of primitive integer solutions to $a^2 + b^3 = c^{11}$ is $\{(\pm 1, 0, 1), (0, 1, 1), (\pm 3, -2, 1)\}$. Enforcing~\eqref{eq:gfe2311} ($a = B^2 \ge 1$ and $b \neq 0$) excludes $(\pm 1, 0, 1)$ since $b = 0$, excludes $(0, 1, 1)$ since $a = 0$, and excludes $(\pm 3, -2, 1)$ since $|a| = 3$ is not a square.
+\end{proof}
+
+\begin{theorem}[Unconditional Irreducibility of $\bar{\rho}_{E,11}$]\label{thm:irred}
+For every primitive integer solution to $B^4 + b^3 = c^{11}$ with $B \neq 0$ and $b \neq 0$, the mod-$11$ Galois representation $\bar{\rho}_{E,11} : \Gal(\overline{\Q}/\Q) \to \GL_2(\F_{11})$ attached to $E_{(+B^2,b)}$ is unconditionally irreducible.
+\end{theorem}
+
+\begin{proof}
+If $\bar{\rho}_{E,11}$ were reducible, then $E$ would possess a $\Q$-rational cyclic $11$-isogeny, defining a non-cuspidal point on $X_0(11) \cong \mathtt{11a1}$ ($y^2 + y = x^3 - x^2 - 10x - 20$). The Mordell--Weil group $X_0(11)(\Q)$ has rank $0$ and order $5$: two cusps and three non-cuspidal points with exact integer $j$-invariants $\{-11 \cdot 131^3 = -24{,}729{,}001,\; -11^2 = -121,\; -2^{15} = -32{,}768\}$ (verified explicitly in Theorem~\ref{thm:z011}). Setting $j(E) = 1728 b^3 / c^{11} \in \Z$ with $\gcd(b,c) = 1$ forces $c^{11} \mid 1728 = 2^6 \cdot 3^3$, hence $|c| = 1$. Then $27 \mid j(E) = \pm 1728 b^3$, contradicting the fact that none of the three non-cuspidal $j$-invariants is divisible by $3$.
+\end{proof}
+
+\section{Exact Tate Audit of the Seven FNS Ghost Curves}\label{sec:tate}
+
+By modularity of elliptic curves over $\Q$, Ribet's level-lowering theorem~\cite{Ribet1990}, and~\cite{FNS2020}, any primitive solution of~\eqref{eq:gfe2311} admits a quadratic twist $E^{(d)}$ with $d \in \{\pm 1, \pm 2, \pm 3, \pm 6\}$ whose mod-$11$ Galois representation matches one of seven Cremona curves, verified directly by our arbitrary-precision Silverman--Tate engine (\texttt{beal\_3411\_tate\_audit.py}, extending~\cite{PylesSeries4}) in Table~\ref{tab:fns}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact Tate reduction invariants~\cite{Silverman1994,Kraus1990} and Frobenius traces of the seven FNS ghost curves.}
+\label{tab:fns}
+\scriptsize
+\begin{tabular}{@{}lllclll@{}}
+\toprule
+Label & Minimal Weierstrass Model & $N$ & $p=2$ (Kod., $f_2$, $v_2$) & $p=3$ (Kod., $f_3$, $v_3$) & $j$-Invariant & $(a_5, a_7, a_{11}, a_{17})$ \\
+\midrule
+\texttt{27a1}  & $y^2 + y = x^3 - 7$ & 27 & $\mathrm{I}_0$, $0$, $0$ & $\mathrm{IV}^*$, $3$, $9$ & $0$ (CM) & $(0, -1, 0, 0)$ \\
+\texttt{54a1}  & $y^2 + xy = x^3 - x^2 + 12x + 8$ & 54 & $\mathrm{I}_3$ (ns), $1$, $3$ & $\mathrm{IV}^*$, $3$, $9$ & $9261/8$ & $(3, -1, -3, 0)$ \\
+\texttt{96a1}  & $y^2 = x^3 + x^2 - 2x$ & 96 & $\mathrm{III}$ ($Q_8$), $5$, $6$ & $\mathrm{I}_2$ (sp), $1$, $2$ & $21952/9$ & $(2, -4, 4, -6)$ \\
+\texttt{288a1} & $y^2 = x^3 + 3x$ & 288 & $\mathrm{III}$ ($Q_8$), $5$, $6$ & $\mathrm{III}$ ($C_4$), $2$, $3$ & $1728$ (CM) & $(-4, 0, 0, 2)$ \\
+\texttt{864a1} & $y^2 = x^3 - 3x + 6$ & 864 & $\mathrm{I}_0^*$ ($Q_8$), $5$, $9$ & $\mathrm{II}$ ($\mathrm{Dic}_{12}$), $3$, $3$ & $-216$ & $(-1, -3, 3, -6)$ \\
+\texttt{864b1} & $y^2 = x^3 - 24x + 48$ & 864 & $\mathrm{III}^*$ ($Q_8$), $5$, $12$ & $\mathrm{II}$ ($\mathrm{Dic}_{12}$), $3$, $3$ & $-13824$ & $(2, -3, -6, 6)$ \\
+\texttt{864c1} & $y^2 = x^3 + 24x - 16$ & 864 & $\mathrm{III}^*$ ($Q_8$), $5$, $12$ & $\mathrm{IV}$ ($\mathrm{Dic}_{12}$), $3$, $5$ & $1536$ & $(-2, 1, -2, 6)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+From Shimura's genus formula: $\dim S_2(\Gamma_0(N)) = 0$ for all $N \in \{1,2,3,4,6,8,9,12,16,18\}$; $\dim S_2^{\mathrm{new}}(\Gamma_0(27)) = 1$ ($\mathtt{27a1}$); $\dim S_2^{\mathrm{new}}(\Gamma_0(54)) = 2$ ($\mathtt{54a1}, \mathtt{54b1}$); $\dim S_2^{\mathrm{new}}(\Gamma_0(96)) = 2$ ($\mathtt{96a1}, \mathtt{96b1}$); $\dim S_2^{\mathrm{new}}(\Gamma_0(288)) = 5$ (all rational); and $\dim S_2^{\mathrm{new}}(\Gamma_0(864)) = 16$ ($12$ rational twists of $\mathtt{864a1,b1,c1}$ plus $4$ quadratic $\Q(\sqrt{13})$ dimensions eliminated unconditionally in~\cite{FNS2020}).
+
+\section{Unconditional Local-Trace Eliminations ($\gcd(C,66) = 1$)}\label{sec:local}
+
+In generic $a^2 + b^3 = c^{11}$, negating $a$ acts as a free quadratic twist by $-1$. Locking $a = +B^2 > 0$ fixes the quadratic character of $E_{(+B^2,b)}$ at $p = 2, 3, 7, 17$ and yields unconditional GRH-free eliminations.
+
+\begin{theorem}[Unconditional Elimination of $2 \mid C$ and $\mathtt{54a1}/\mathtt{54b1}$]\label{thm:2divC}
+No pairwise coprime positive integer solution to~\eqref{eq:perms} satisfies $2 \mid C$.
+\end{theorem}
+
+\begin{proof}
+Assume $2 \mid C$, so $B, b$ are odd and $v_2(c^{11}) = 11 v_2(C) \ge 11$. Writing $B^2 = 1 + 8u$ yields $B^4 \equiv 1 + 16u \pmod{64}$, forcing $b = -1 + 16v$ with $u + 3v \equiv 0 \pmod{4}$. The $\Q$-isomorphism $X = 4x - 1$, $Y = 8y + 4x$ yields the integral $2$-adic minimal model
+\begin{equation}\label{eq:2min}
+  E_{\min} : \quad y^2 + xy = x^3 - x^2 + \frac{3(b+1)}{16}x + \frac{-2B^2 - 3b - 1}{64},
+\end{equation}
+with $b_2 = -3 \equiv 1 \pmod{2}$, $c_4 = -9b$, $c_6 = 27 B^2$, and $\Delta_{\min} = -27 c^{11}/64$. Since $b_2$ is odd and $T^2 + T + 1$ is irreducible over $\F_2$, $E$ has non-split multiplicative reduction at $2$ ($f_2 = 1$) with $v_2(\Delta_{\min}) = 11 v_2(C) - 6 \equiv 5 \not\equiv 0 \pmod{11}$. Exhaustive Tate minimization at $p = 3$ shows either $d = +1$ or $d = -3$ yields Serre level $N_0(E^{(d)}) \mid 54$. Since $S_2(\Gamma_0(N)) = \{0\}$ for all $N \mid 18$, only $\mathtt{27a1}$, $\mathtt{54a1}$, and $\mathtt{54b1}$ survive, all three having $a_7 = -1 \equiv 10 \pmod{11}$.
+
+Both $d = +1$ and $d = -3$ satisfy $\left(\frac{d}{7}\right) = +1$, so $a_7(E^{(d)}) = +a_7(E_{(+B^2,b)})$. Evaluating $a_7(E_{(+B^2,b)})$ exhaustively over all $(B^2 \bmod 7, b \bmod 7) \in \{0,1,2,4\} \times \F_7$ gives Table~\ref{tab:mod7}. For good reduction ($7 \nmid C$), $a_7(E) \in \{-5,-3,0,1,2,4\} \equiv \{0,1,2,4,6,8\} \pmod{11}$; for multiplicative reduction ($7 \mid C$), Ribet's condition allows $\pm(7+1) \equiv \{3,8\} \pmod{11}$. Neither set contains $10 \equiv -1 \pmod{11}$, a contradiction.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Complete mod-$7$ Frobenius trace table $a_7(E_{(+B^2,b)})$ over $\{0,1,2,4\} \times \F_7$; value $10 \equiv -1 \pmod{11}$ never occurs.}
+\label{tab:mod7}
+\footnotesize
+\begin{tabular}{@{}c|ccccccc@{}}
+\toprule
+$B^2 \bmod 7 \;\backslash\; b \bmod 7$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ \\
+\midrule
+$0$ & $(0,0)$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ \\
+$1$ & $+1$ & $+1$ & $+1$ & mult ($+8$) & $+1$ & mult ($+8$) & mult ($+8$) \\
+$2$ & $-5$ & $+2$ & $+2$ & $+2$ & $+2$ & $+2$ & $+2$ \\
+$4$ & $+4$ & $+4$ & $+4$ & $-3$ & $+4$ & $-3$ & $-3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Unconditional Elimination of $3 \mid C$ and $\mathtt{96a1}/\mathtt{96b1}$]\label{thm:3divC}
+No pairwise coprime positive integer solution to~\eqref{eq:perms} satisfies $3 \mid C$.
+\end{theorem}
+
+\begin{proof}
+Assume $3 \mid C$, so $3 \nmid B$, $3 \nmid b$, and $3^{11} \mid (B^4 + b^3)$. Modulo $9$, cubes of units lie in $\{1,8\}$ and fourth powers in $\{1,4,7\}$, forcing $B \equiv \pm 1 \pmod{9}$ and $b \equiv -1 \pmod{3}$. For every $d \in \{\pm 3, \pm 6\}$, Tate's algorithm yields multiplicative reduction at $3$ ($f_3 = 1$) with $v_3(\Delta_{\min}) = 11 v_3(C) - 3 \equiv 8 \not\equiv 0 \pmod{11}$, locking $3 \parallel N_0$. At $p = 2$: $2 \mid C$ is excluded by Theorem~\ref{thm:2divC}; $4 \mid A$ lowers via $d = +6$ to $N_0 = 3$ (empty); and whenever $2 \mid B$ or $2 \parallel A$, exhaustive verification mod $64$ shows $\min_{d \in \{\pm 3, \pm 6\}} f_2(E^{(d)}) = 5$ with finite inertia dividing $24$ (coprime to $11$), locking $N_0 = 2^5 \cdot 3 = 96$. Both newforms spanning $S_2^{\mathrm{new}}(\Gamma_0(96))$ ($\mathtt{96a1}$ and $\mathtt{96b1}$) satisfy $a_{17} = -6$. Since $17 \equiv 1 \pmod{8}$ and $\left(\frac{3}{17}\right) = -1$, every $d \in \{\pm 3, \pm 6\}$ has $\left(\frac{d}{17}\right) = -1$, demanding $a_{17}(E_{(+B^2,b)}) \equiv (-1)(-6) = +6 \pmod{11}$. Direct enumeration over all $289$ pairs in $\F_{17}^2$ yields good traces in $\{0,2,3,4,5,7,8,9,10\} \pmod{11}$ and multiplicative traces in $\{4,7\} \pmod{11}$, omitting $\{1,6\}$. Contradiction.
+\end{proof}
+
+\begin{theorem}[Unconditional $\gcd(C,66) = 1$, Exclusion of $(4 \mid A, 3 \mid B)$, and $11$-Adic Dichotomy]\label{thm:11divC}
+Every pairwise coprime positive solution to~\eqref{eq:perms} satisfies:
+\begin{enumerate}[label=(\roman*)]
+  \item $11 \nmid C$, hence $\gcd(C, 66) = 1$ unconditionally;
+  \item $4 \mid A$ and $3 \mid B$ cannot hold simultaneously;
+  \item $E_{(+B^2,b)}$ is supersingular at $11$ if and only if $11 \mid AB$, partitioning solutions into strictly disjoint regimes: \emph{Regime~I} ($11 \mid AB \implies \mathtt{27a1}, \mathtt{288a1}$ only) and \emph{Regime~II} ($11 \nmid ABC \implies \mathtt{864a1}, \mathtt{864b1}, \mathtt{864c1}$ only, with $4 \nmid A$ and $3 \nmid B$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $11 \mid C$, Tate uniformization at $11$ forces an unramified Frobenius eigenvalue $\pm 1 \pmod{11}$, requiring $a_{11}(E_0) \equiv \pm 1 \pmod{11}$; none of the seven curves in Table~\ref{tab:fns} satisfies this ($a_{11} \in \{0,-3,4,0,3,-6,-2\}$). Combining with Theorems~\ref{thm:2divC} and~\ref{thm:3divC} gives $\gcd(C,66) = 1$.
+(ii) If $4 \mid A$ and $3 \mid B$, then $v_3(c_4) = 2$, $v_3(c_6) \ge 5$ give tame reduction $f_3 = 2$, while $d \in \{-2,+6\}$ gives good reduction at $2$ ($f_2 = 0$), lowering to $N_0 \mid 9$ where $S_2(\Gamma_0(9)) = \{0\}$.
+(iii) Over $\overline{\F}_{11}$, the supersingular locus is $j(j-1728) = j(j-1) = 0$, occurring precisely when $11 \mid A$ or $11 \mid B$; supersingular and ordinary inertia representations on $\Gal(\overline{\Q}_{11}/\Q_{11})$ cannot be isomorphic.
+\end{proof}
+
+\section{Prong A Unconditional Theorems: 8-Twist Collapses and Bi-Elliptic Cover $Z_0(11)$}\label{sec:pronga}
+
+Applying the exact Silverman--Tate engine of~\cite{PylesSeries4} and modular $L$-value machinery of~\cite{PylesSeries5} jointly with~\cite{PylesSeries10} yields four additional unconditional theorems without GRH.
+
+\begin{theorem}[Simultaneous $8$-Twist Conductor Profile Invariance and $24/40$ Twist Elimination]\label{thm:8twist}
+Because $\gcd(C,66) = 1$, an isomorphism $\bar{\rho}_{E,11} \cong \bar{\rho}_{E_0^{(d)},11}$ forces the $16$-tuple of twisted conductor exponents
+\[
+  \Pi_{2,3}(E) := \bigl(f_2(E^{(u)}),\, f_3(E^{(u)})\bigr)_{u \in \{\pm 1, \pm 2, \pm 3, \pm 6\}}
+\]
+to match $\Pi_{2,3}(E_0^{(d)})$ identically. Intersecting $\Pi_{2,3}$ with exact Kraus mod-$11$ traces for all $q \le 397$ and $11$-adic ordinary traces unconditionally eliminates $24$ of the $40$ residual twist pairs (including newly eliminated $\mathtt{27a1}^{(-1)}$ and $\mathtt{27a1}^{(+3)}$), leaving $10$ CM pairs and exactly $6$ non-CM pairs: $\mathtt{864a1}^{(+2)}$, $\mathtt{864a1}^{(-3)}$, $\mathtt{864b1}^{(+2)}$, $\mathtt{864b1}^{(-6)}$, $\mathtt{864c1}^{(+1)}$, and $\mathtt{864c1}^{(+2)}$.
+\end{theorem}
+
+\begin{proof}
+Since $2 \nmid C$ and $3 \nmid C$, both $E$ and every residual candidate $E_0^{(d)}$ have potentially good reduction at $p \in \{2,3\}$, so inertia acts through a finite quotient $\Phi_p$ of order dividing $24$ (coprime to $11$). Reducing modulo $11$ preserves $f_p(E^{(u)})$ without loss for every twist $u \in \{\pm 1, \pm 2, \pm 3, \pm 6\}$. Exact computation across all achievable local congruence classes of $(B^2, b)$ with $\gcd(C,66) = 1$ (\texttt{invert\_beal\_proof\_search.py}, \texttt{prong\_a\_3411\_unconditional\_audit.py}) eliminates $24/40$ pairs, isolating the $10$ CM and $6$ non-CM survivors above.
+\end{proof}
+
+\begin{theorem}[Unconditional $4 \mid A$ and $3 \mid B$ CM Collapses and $\Q$-Defined Cover $Y_{\mathrm{ns}}^+(11)$]\label{thm:cm-collapse}
+For any pairwise coprime positive solution $(A,B,C)$ to~\eqref{eq:perms}:
+\begin{enumerate}[label=(\roman*)]
+  \item If $4 \mid A$, then $\Pi_2(E) = (6,6,4,0,6,6,0,4)$ (abelian inertia $\Phi_2 \cong C_2$), eliminating $\mathtt{288a1}$ and $\mathtt{864a1,b1,c1}$ (all non-abelian $\Phi_2 \cong Q_8$). Hence $11 \mid AB$ is forced, $3 \nmid B$, only $\mathtt{27a1}^{(-2,+6)}$ survive, every prime $q \mid C$ satisfies $q \equiv 1 \pmod{3}$ or $q \equiv -1 \pmod{11}$, and $\bar{\rho}_{E,11}(G_{\Q}) \subseteq N_{\mathrm{ns}}(11)$.
+  \item If $3 \mid B$, then $\Pi_3(E) = (2,2,2,2,2,2,2,2)$ (tame inertia $\Phi_3 \cong C_4$), eliminating $\mathtt{27a1}$ and $\mathtt{864a1,b1,c1}$ (all wild inertia $\Phi_3 \cong \mathrm{Dic}_{12}$). Hence $4 \nmid A$, $11 \mid AB$ is forced, only $\mathtt{288a1}$ survives, every prime $q \mid C$ satisfies $q \equiv 1 \pmod{4}$ or $q \equiv -1 \pmod{11}$, and $\bar{\rho}_{E,11}(G_{\Q}) \subseteq N_{\mathrm{ns}}(11)$.
+  \item Every Regime~I solution ($11 \mid AB$) yields a $\Q$-rational point on the Beal cover $Y_{\mathrm{ns}}^+(11) \to X_{\mathrm{ns}}^+(11) \cong \mathtt{121b1}$ ($y^2 + y = x^3 - x^2 - 7x + 10$, rank $1$, generator $P_0 = (4,5)$; degree $55$ over $\PP^1_j$, genus $7$ for $(2,3,11)$, genus $43$ for Beal $a = B^2$), defined directly over $\Q$ without degree-$36$ number fields.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) When $4 \mid A$, twisting by $u \in \{-2, +6\}$ gives good reduction at $2$ ($f_2 = 0$), forcing abelian $\Phi_2 \cong C_2$ and matching only $\mathtt{27a1}^{(-2,+6)}$ (CM by $\Q(\sqrt{-3})$). Since $11 \equiv 2 \pmod{3}$ is inert in $\Q(\sqrt{-3})$, the image lies in $N_{\mathrm{ns}}(11)$, and $a_q(\mathtt{27a1}) = 0$ for $q \equiv 2 \pmod{3}$ forces $q \equiv -1 \pmod{11}$ whenever $q \mid C$ and $q \equiv 2 \pmod{3}$.
+(ii) When $3 \mid B$, Kodaira type $\mathrm{III}$ gives tame $\Phi_3 \cong C_4$ and constant $\Pi_3 = (2,\dots,2)$, matching only $\mathtt{288a1}$ (CM by $\Q(i)$, $11 \equiv 3 \pmod{4}$ inert), giving the analogous congruence and $N_{\mathrm{ns}}(11)$ containment.
+(iii) Since $|\PSL_2(\F_{11})| = 660$ and $|N_{\mathrm{ns}}(11)/\{\pm 1\}| = 12$, the map $j : X_{\mathrm{ns}}^+(11) \to \PP^1_j$ has degree $55$, $5$ cusps of width $11$, $18$ points of index $3$ above $j = 0$, and $7$ points ($e=1$) plus $24$ points ($e=2$) above $j = 1728$ ($-110 + 36 + 24 + 50 = 0 \implies g = 1$). Extracting $\sqrt{1728 - j}$ ramifies at $7 + 5 = 12$ points ($g = 7$); extracting $B = (1728 - j)^{1/4}$ ramifies at $2 \cdot 24 + 7 + 5 = 60$ points above the genus-$7$ cover ($2g - 2 = 2(12) + 60 = 84 \implies g = 43$), defined over $\Q$.
+\end{proof}
+
+\begin{theorem}[Forced Local Discriminant Signs and $2 \parallel A$ Narrowing]\label{thm:signs}
+For every remaining non-CM case ($11 \nmid ABC$, $4 \nmid A$, $3 \nmid B$, $\gcd(C,66) = 1$): (i) $3 \mid A \implies c \equiv +1 \pmod{3} \implies t_3(E) = -1$; (ii) $3 \nmid ABC \implies b \equiv +1$ and $c \equiv -1 \pmod{3} \implies t_3(E) = +1$; and (iii) $2 \parallel A \implies c \equiv +1 \pmod{8} \implies \Pi_2(E) = (6,6,5,5,6,6,5,5)$ with $\Delta / 2^6 \equiv 5 \pmod{8}$, unconditionally eliminating $\mathtt{864a1}^{(-3)}$ and $\mathtt{864c1}^{(+1)}$ whenever $2 \parallel A$.
+\end{theorem}
+
+\begin{proof}
+(i) If $3 \mid A$, then $B^4 \equiv +1 \pmod{3}$ and $b^3 \equiv 0 \pmod{3}$, so $c \equiv +1 \pmod{3}$ and $\Delta / 3^3 = -2^6 c^{11} \equiv -1 \pmod{3}$ ($t_3 = -1$).
+(ii) If $3 \nmid ABC$, then $B^4 \equiv +1 \pmod{3}$ and $b \equiv +1 \pmod{3}$ (since $b \equiv -1$ yields $3 \mid c$), forcing $c \equiv -1 \pmod{3}$ and $t_3 = +1$.
+(iii) If $2 \parallel A$, then $B^4 \equiv 1 \pmod{16}$ and $b^3 \equiv 8 \pmod{16}$ force $c^{11} \equiv 9 \pmod{16} \implies c \equiv +1 \pmod{8}$, hence $\Delta / 2^6 = -27 c^{11} \equiv 5 \pmod{8}$ and $f_2(E) = 6$, eliminating $\mathtt{864a1}^{(-3)}$ and $\mathtt{864c1}^{(+1)}$ (which have $f_2 = 5$).
+\end{proof}
+
+\begin{theorem}[Exact $j$-Map on $X_0(11)$, Bi-Elliptic Cover $Z_0(11)$, and Kolyvagin Rank-$0$ Proof]\label{thm:z011}
+The genus-$2$ square-root cover $u^2 = (1728 - j(x,y))/1728$ of $X_0(11) \cong \mathtt{11a1}$ collapses algebraically to the explicit bi-elliptic curve
+\begin{equation}\label{eq:z011}
+  Z_0(11) : \quad W^2 = u^6 + 60u^4 + 504u^2 + 1188.
+\end{equation}
+Its Jacobian decomposes over $\Q$ as $\Jac(Z_0(11)) \sim_{\Q} E_{\mathtt{11a1}} \times E_{396}$, where $E_{396} : W^2 = X^3 + 60X^2 + 504X + 1188$ has Kolyvagin rank $0$ and $E_{396}(\Q) \cong \Z/3\Z = \{\OO, (-8, +22), (-8, -22)\}$. Consequently, $Z_0(11)(\Q) = \{\infty^+, \infty^-\}$ (cusps only) and the genus-$5$ Beal cover $Y_0(11)(\Q)$ contains only cusps unconditionally.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 ($j$-map):} On $X_0(11) \cong \mathtt{11a1} : y^2 + y = x^3 - x^2 - 10x - 20$, the five rational $5$-torsion points are $\OO = \infty$ (cusp $\infty$, width $1$), $P_0 = (16,-61)$ (cusp $0$, width $11$), $-P_0 = (16,60)$, $Q = (5,5)$, and $-Q = (5,-6)$. Exact rational RREF on $q$-expansions over $L(13\OO) \times L(12\OO)$ (\texttt{derive\_y0\_11\_cover.py}) uniquely determines $j(x,y) = N(x,y)/D(x,y)$, verified identically through $O(q^{38})$ and evaluating to $j(5,5) = -32{,}768$, $j(5,-6) = -24{,}729{,}001$, $j(16,60) = -121$, and cusp $0$ at $P_0 = (16,-61)$.
+
+\emph{Step 2 (Tangent coordinate $s$):} At $Q = (5,5)$, $dy/dx = (3 \cdot 25 - 10 - 10)/11 = 5$, giving tangent line $y - 5x + 20 = 0$. Substituting $y = 5x - 20$ into $\mathtt{11a1}$ gives $-(x-5)^2(x-16) = 0$, so $\operatorname{div}(y - 5x + 20) = 2Q + (-P_0) - 3\OO$. Dividing by $x - 16$ ($\operatorname{div}(x - 16) = P_0 + (-P_0) - 2\OO$) produces $s := (y - 5x + 20)/(x - 16)$ with divisor $2Q - P_0 - \OO$.
+
+\emph{Step 3 (Exact scaling $s = u^2/3$):} Because $(1728 - j)/1728$ has even order $2$ at all six points above $j = 1728$ and odd poles of orders $11$ and $1$ at $P_0$ and $\OO$, its divisor equals $\operatorname{div}(s)$ modulo even divisors. Evaluating at $(5,-6)$ gives $1728 - j(5,-6) = 24{,}730{,}729 = 4973^2$, $1728 = 24^2 \cdot 3$, and $s(5,-6) = (-11)/(-11) = +1$, so $(1728 - j)/1728 = (4973/24)^2 (s/3)$ modulo $(\Q^\times)^2$. Hence $(1728 - j)/1728 = \square$ is equivalent to $s = u^2/3$.
+
+\emph{Step 4 (Algebraic collapse):} Substituting $y = 5x - 20 + s(x-16)$ into $\mathtt{11a1}$ and dividing out $-(x-16)$ yields the quadratic $x^2 - (s^2 + 10s + 10)x + (16s^2 + 39s + 25) = 0$, whose discriminant is $\Delta_x(s) = s(s^3 + 20s^2 + 56s + 44)$. Setting $s = u^2/3$ and $W = 9\sqrt{\Delta_x}/u$ yields~\eqref{eq:z011} identically.
+
+\emph{Step 5 (Kolyvagin rank $0$ and sign contradiction):} Setting $X = u^2 \ge 0$ maps $Z_0(11)(\Q)$ into $E_{396} : W^2 = X^3 + 60X^2 + 504X + 1188$ (conductor $396 = 2^2 \cdot 3^2 \cdot 11$, root number $w = +1$). Evaluating the modular $L$-series (\texttt{prong\_a\_3411\_unconditional\_audit.py}, using~\cite{PylesSeries5}) gives $L(E_{396}, 1) = 1.763267975506 \neq 0$ (functional equation check residual $4.44 \times 10^{-16}$), so $\operatorname{rank} E_{396}(\Q) = 0$ unconditionally by Kolyvagin~\cite{Kolyvagin1988}. Good-prime point counts $p \in [5,47]$ give $\gcd(\#E_{396}(\F_p)) = 3$, and direct verification confirms $(-8)^3 + 60(-8)^2 + 504(-8) + 1188 = 22^2$ with $2(-8,22) = (-8,-22)$, proving $E_{396}(\Q) = \{\OO, (-8,\pm 22)\}$. Since $X = u^2 \ge 0$ cannot equal $-8$ and $1188 = 2^2 \cdot 3^3 \cdot 11$ is not a rational square (ruling out $u = 0$), $Z_0(11)(\Q) = \{\infty^+, \infty^-\}$ and hence $Y_0(11)(\Q)$ contains only cusps unconditionally.
+\end{proof}
+
+\section{Exhaustive 39.49-Trillion-Check 256-Bit Certification to $10^{39}$}\label{sec:compute}
+
+\begin{theorem}[256-Bit Computational Audit to $10^{39}$]\label{thm:compute}
+There exist no pairwise coprime positive integer solutions to any permutation of Beal $(3,4,11)$ with $\max(A^3, B^4, C^{11}) \le 10^{39} \approx 2^{129.6}$.
+\end{theorem}
+
+\begin{proof}[Computational Certification]
+Our zero-warning two-level register-CRT 256-bit C++20 engine (\texttt{beal\_3411\_u256\_engine.cpp}, Generation~5 of the RAM state-efficiency ladder analyzed in~\cite{PylesRAM40}) combines $M_a = 9 \cdot 7 \cdot 13 \cdot 19 = 15{,}561$ ($315$ cubic residues) and $M_b = 31 \cdot 37 = 1{,}147$ ($143$ cubic residues) in registers to form $M_0 = 17{,}848{,}467$ ($45{,}045$ survivors, rejecting $99.7476\%$ of pairs using $235.93\text{ KB}$ total 8-thread table memory) followed by an L1-resident filter $M_1 = 43 \cdot 61 = 2{,}623$ and composite filters $M_2 = 4{,}891$, $M_3 = 7{,}663$. Across $B \le 5{,}623{,}413{,}251$ and $C \le 3{,}511$, the engine completed $39{,}487{,}616{,}354{,}722$ exact signed 256-bit checks in $29.635\text{ s}$ ($1{,}332.46 \times 10^9$ checks/s on 8 Apple Silicon cores), recovering all $7/7$ trivial zero-difference identities ($B = k^{11}, C = k^4, A = 0$ for $k = 1,\dots,7$) and all $4$ non-coprime identities ($2048^4 + 16^{11} = 32768^3$; $129140163^4 - 729^{11} = 62762119218^3$; $33554432^4 - 512^{11} = 8589934592^3$; and $2048^{11} - 1073741824^4 = 1099511627776^3$), with $0$ coprime hits. This engine is scaled further with ARM64 NEON across all $174$ open Beal signatures in~\cite{PylesSeries10}.
+\end{proof}
+
+\section*{Data Availability}
+All standalone Python and C++20 verification scripts (\texttt{beal\_3411\_tate\_audit.py}, \texttt{beal\_3411\_full\_modular\_audit.py}, \texttt{beal\_3411\_u256\_engine.cpp}, \texttt{invert\_beal\_proof\_search.py}, \texttt{derive\_y0\_11\_cover.py}, \texttt{prong\_a\_3411\_unconditional\_audit.py}) and JSON audit logs are available from the author upon request.
+
+\begin{thebibliography}{16}
+
+\bibitem{Dokchitser2008}
+T.~Dokchitser and V.~Dokchitser,
+\emph{Root numbers of elliptic curves in residue characteristic $2$},
+Bull.\ Lond.\ Math.\ Soc.\ \textbf{40} (2008), no.~3, 516--524.
+
+\bibitem{FreitasKraus2022}
+N.~Freitas and A.~Kraus,
+\emph{On the symplectic type of isomorphisms of the $p$-torsion of elliptic curves},
+Mem.\ Amer.\ Math.\ Soc.\ \textbf{277} (2022), no.~1361.
+
+\bibitem{FNS2020}
+N.~Freitas, B.~Naskr\k{e}cki, and M.~Stoll,
+\emph{The generalized Fermat equation with exponents $2, 3, n$},
+Compos.\ Math.\ \textbf{156} (2020), no.~1, 77--113 (\texttt{arXiv:1703.05058}).
+
+\bibitem{Kolyvagin1988}
+V.~A.~Kolyvagin,
+\emph{Finiteness of $E(\Q)$ and $\Sha(E,\Q)$ for a subclass of Weil curves},
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{52} (1988), no.~3, 522--540.
+
+\bibitem{Kraus1990}
+A.~Kraus,
+\emph{Sur le d\'efaut de semi-stabilit\'e des courbes elliptiques \`a r\'eduction additive},
+Manuscripta Math.\ \textbf{69} (1990), 353--385.
+
+\bibitem{PSS2007}
+B.~Poonen, E.~F.~Schaefer, and M.~Stoll,
+\emph{Twists of $X(7)$ and primitive solutions to $x^2 + y^3 = z^7$},
+Duke Math.\ J.\ \textbf{137} (2007), no.~1, 103--158.
+
+\bibitem{PylesSeries4}
+J.~Pyles,
+\emph{The Frey--Szpiro--Faltings Bridge: Exact 2-Adic Tate Classification, AGM Period Heights, and a 58-Curve Elliptic Observatory},
+Monograph Series~IV, December 2026.
+
+\bibitem{PylesSeries5}
+J.~Pyles,
+\emph{Modular Parametrization, Symmetric-Square $L$-Values, BSD Analytic Ranks, and Frey's Degree Conjecture},
+Monograph Series~V, December 2026.
+
+\bibitem{PylesSeries7}
+J.~Pyles,
+\emph{Effective Szpiro, Frey's Degree Conjecture, and Explicit Constant Propagation to the Beal Conjecture},
+Monograph Series~VII, December 2026.
+
+\bibitem{PylesSeries8}
+J.~Pyles,
+\emph{Eliminating Beal Signature $(3,4,7)$, Tier~3 Szpiro--Frey Critical Thresholds, and a Two-Trillion-Check 116-Bit Audit of the Open Frontier $(3,5,7)$},
+Monograph Series~VIII, December 2026.
+
+\bibitem{PylesRAM40}
+J.~Pyles,
+\emph{From 40 Gigabytes to 24 Bytes: RAM State Efficiency, the Mandelbrot Iteration Principle, and Reaching 1.33 Trillion Checks per Second on an 8~GB Laptop},
+Systems \& Architecture Research Note, December 2026.
+
+\bibitem{PylesSeries10}
+J.~Pyles,
+\emph{The Tier-4 Beal Frontier: A 2.12-Trillion-Check/s ARM64 NEON Fractal CRT Sweep (174/174 Open Signatures), $10^{-13}$ Continued-Fraction Reverse Recursion, Darmon's Twisted-RM Curve $C_5$, and Proof-Collision Inversion},
+Monograph Series~X, December 2026.
+
+\bibitem{Ribet1990}
+K.~A.~Ribet,
+\emph{On modular representations of $\Gal(\overline{\Q}/\Q)$ arising from modular forms},
+Invent.\ Math.\ \textbf{100} (1990), 431--476.
+
+\bibitem{Silverman1994}
+J.~H.~Silverman,
+\emph{Advanced Topics in the Arithmetic of Elliptic Curves},
+Graduate Texts in Mathematics, vol.~151, Springer-Verlag, New York, 1994, Chapter~IV, \S 9.
+
+\end{thebibliography}
+
+\end{document}

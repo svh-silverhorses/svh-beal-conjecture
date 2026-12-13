@@ -1,0 +1,27 @@
+{
+  "engine": "beal_3411_u256_crt",
+  "threads": 8,
+  "self_tests_passed": true,
+  "runs": [
+    {
+      "sig_id": "(3,4,11)",
+      "x": 3, "y": 4, "z": 11,
+      "certified_log10_M": 36.0000,
+      "M_ceil": "10^36.00",
+      "B_max": 1000000000, "C_max": 1873,
+      "m0": 17848467, "m0_factors": "9*7*13*19*31*37",
+      "m0_survival": 0.002524,
+      "total_checks": 3746000000000,
+      "stage0_survivors": 11553588350,
+      "stage1_survivors": 1384628007,
+      "empirical_survival": 0.003084,
+      "wall_seconds": 4.027175,
+      "throughput_checks_s": 930180605048.25,
+      "throughput_b_s": 930.181,
+      "trivial_hits": 6,
+      "noncoprime_hits": 3,
+      "coprime_hits": 0,
+      "assertions_passed": 1
+    }
+  ]
+}

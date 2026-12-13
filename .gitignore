@@ -1,0 +1,43 @@
+# Lean 4 / Lake build artifacts
+lean4/.lake/
+lean4/build/
+*.olean
+*.ilean
+*.trace
+
+# C++ compiled binaries and build objects
+engines/cpp/fractal_crt_neon_u256
+engines/cpp/beal_3411_u256_engine
+engines/cpp/nearmiss_descent_feedback
+engines/cpp/attack_bench_runner
+engines/cpp/attack_bench_runner_v2
+engines/cpp/gate2_kraus_deep
+engines/cpp/svh_gen8_adaptive_mesh
+*.o
+*.dSYM/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+
+# LaTeX build intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Large media & local databases (attach MP4/PDF to GitHub Releases instead)
+*.mp4
+*.mov
+*.db
+*.sqlite
+*.sqlite3
+
+# macOS / editor clutter
+.DS_Store
+.vscode/
+.idea/

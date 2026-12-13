@@ -1,0 +1,296 @@
+{
+  "version": "v2",
+  "critical_high_open": 0,
+  "medium_open": 0,
+  "numerical_sieve_pass": "13/13",
+  "deep_db_rows_sieved": 629,
+  "deep_db_invariants_checked": 1283,
+  "deep_db_anomalies": 0,
+  "arxiv_bundles_synced": 11,
+  "lean4_theorems_verified": 65,
+  "summary": [
+    {
+      "severity": "LOW",
+      "domain": "LEAN4_MATHLIB",
+      "code": "MATHLIB_MODULE_WARNING",
+      "count": 6
+    },
+    {
+      "severity": "INFO",
+      "domain": "ARXIV_TARBALL",
+      "code": "ARCHIVAL_TIER3_C0",
+      "count": 3
+    },
+    {
+      "severity": "INFO",
+      "domain": "ARXIV_TEX",
+      "code": "ARCHIVAL_TIER3_C0",
+      "count": 3
+    },
+    {
+      "severity": "INFO",
+      "domain": "ARXIV_TARBALL",
+      "code": "ARCHIVAL_PEAK_SPEED",
+      "count": 1
+    },
+    {
+      "severity": "INFO",
+      "domain": "ARXIV_TEX",
+      "code": "ARCHIVAL_PEAK_SPEED",
+      "count": 1
+    }
+  ],
+  "deep_db_sieve": [
+    {
+      "id": 1,
+      "db": "svh_attack_lab.db",
+      "table": "beal_signatures",
+      "rows": 220,
+      "invariants": 440,
+      "anomalies": 0,
+      "verdict": "PASS",
+      "summary": "Verified exact 1/x+1/y+1/z & Euler chi across all 220 Beal signatures"
+    },
+    {
+      "id": 2,
+      "db": "svh_attack_lab.db",
+      "table": "elliptic_observatory",
+      "rows": 51,
+      "invariants": 204,
+      "anomalies": 0,
+      "verdict": "PASS",
+      "summary": "Verified exact a+b=c, coprimality, rad(abc) quality q, and L-function FE error across 51 curves"
+    },
+    {
+      "id": 3,
+      "db": "svh_attack_lab.db",
+      "table": "benchmark_runs",
+      "rows": 201,
+      "invariants": 402,
+      "anomalies": 0,
+      "verdict": "PASS",
+      "summary": "Verified 0 coprime hits and 100% assertions passed across 201 runs (173.02T logged checks)"
+    },
+    {
+      "id": 4,
+      "db": "svh_attack_lab.db",
+      "table": "nearmiss_descent_runs",
+      "rows": 18,
+      "invariants": 18,
+      "anomalies": 0,
+      "verdict": "PASS",
+      "summary": "Verified 0 exact zero hits across all 18 CF-descent trajectories"
+    },
+    {
+      "id": 5,
+      "db": "svh_attack_lab.db",
+      "table": "effective_thresholds",
+      "rows": 35,
+      "invariants": 35,
+      "anomalies": 0,
+      "verdict": "PASS",
+      "summary": "Verified exact 6+eta = szpiro_exp across all 35 threshold rows"
+    },
+    {
+      "id": 6,
+      "db": "beal_20_approaches.db",
+      "table": "mesh_runs",
+      "rows": 15,
+      "invariants": 45,
+      "anomalies": 0,
+      "verdict": "PASS",
+      "summary": "Verified exact 1/x+1/y+1/z, Proof-Collision C_0, and 0 coprime hits across all 15 Gen-8 runs"
+    },
+    {
+      "id": 7,
+      "db": "beal_20_approaches.db",
+      "table": "mw_sieve_runs",
+      "rows": 50,
+      "invariants": 100,
+      "anomalies": 0,
+      "verdict": "PASS",
+      "summary": "Verified exact h/n^2 & Silverman bound |h(nP_0)-0.08988n^2|<=1.60 (max=1.5040) across n=1..50 on 121b1"
+    },
+    {
+      "id": 8,
+      "db": "workspace_json",
+      "table": "all_telemetry_jsons",
+      "rows": 39,
+      "invariants": 39,
+      "anomalies": 0,
+      "verdict": "PASS",
+      "summary": "Parsed & schema-verified all 39 JSON telemetry logs with 0 errors"
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": 1,
+      "severity": "INFO",
+      "domain": "ARXIV_TEX",
+      "file": "svh-beal-conjecture/papers/series10_tier4_beal_frontier/main.tex",
+      "line": 58,
+      "code": "ARCHIVAL_TIER3_C0",
+      "desc": "Archival Series X snapshot cites 10^20.86 (superseded by Series XI: 10^21.15)",
+      "evidence": "(5)~Theorem~\\ref{thm:inversion} inverts the zero-$O(\\cdot)$ Modified Szpiro propagation law of~\\cite{PylesSeries7} again",
+      "fix": "Archival snapshot intentionally preserved; superseded in Series XI Addendum",
+      "resolved": 0
+    },
+    {
+      "id": 2,
+      "severity": "INFO",
+      "domain": "ARXIV_TEX",
+      "file": "svh-beal-conjecture/papers/series10_tier4_beal_frontier/main.tex",
+      "line": 246,
+      "code": "ARCHIVAL_TIER3_C0",
+      "desc": "Archival Series X snapshot cites 10^20.86 (superseded by Series XI: 10^21.15)",
+      "evidence": "$\\mathbf{8.00}$ (51 real $c \\le 10^{10}$ curves~\\cite{PylesSeries7}) & $\\mathbf{C_0 \\le 10^{20.86}}$ & $\\mathbf{C_0 \\le ",
+      "fix": "Archival snapshot intentionally preserved; superseded in Series XI Addendum",
+      "resolved": 0
+    },
+    {
+      "id": 3,
+      "severity": "INFO",
+      "domain": "ARXIV_TEX",
+      "file": "svh-beal-conjecture/papers/series10_tier4_beal_frontier/main.tex",
+      "line": 254,
+      "code": "ARCHIVAL_TIER3_C0",
+      "desc": "Archival Series X snapshot cites 10^20.86 (superseded by Series XI: 10^21.15)",
+      "evidence": "Thus the full $abc$ Conjecture ($\\varepsilon \\to 0$) is unnecessary: proving even $6 + \\eta = 8.00$ with any effective c",
+      "fix": "Archival snapshot intentionally preserved; superseded in Series XI Addendum",
+      "resolved": 0
+    },
+    {
+      "id": 4,
+      "severity": "INFO",
+      "domain": "ARXIV_TEX",
+      "file": "svh-beal-conjecture/papers/series10_tier4_beal_frontier/main.tex",
+      "line": 38,
+      "code": "ARCHIVAL_PEAK_SPEED",
+      "desc": "Archival Series X snapshot cites 2.12 T/s (superseded by Series XI: 3.90 T/s)",
+      "evidence": "\\title[The Tier-4 Beal Frontier: 2.12T/s NEON Sweep, Darmon $C_5$, and Proof-Collision Inversion]{%",
+      "fix": "Archival snapshot intentionally preserved; superseded in Series XI Addendum",
+      "resolved": 0
+    },
+    {
+      "id": 5,
+      "severity": "INFO",
+      "domain": "ARXIV_TARBALL",
+      "file": "arxiv_uploads/series10_tier4_beal_frontier/main.tex",
+      "line": 58,
+      "code": "ARCHIVAL_TIER3_C0",
+      "desc": "Archival Series X snapshot cites 10^20.86 (superseded by Series XI: 10^21.15)",
+      "evidence": "(5)~Theorem~\\ref{thm:inversion} inverts the zero-$O(\\cdot)$ Modified Szpiro propagation law of~\\cite{PylesSeries7} again",
+      "fix": "Archival snapshot intentionally preserved; superseded in Series XI Addendum",
+      "resolved": 0
+    },
+    {
+      "id": 6,
+      "severity": "INFO",
+      "domain": "ARXIV_TARBALL",
+      "file": "arxiv_uploads/series10_tier4_beal_frontier/main.tex",
+      "line": 246,
+      "code": "ARCHIVAL_TIER3_C0",
+      "desc": "Archival Series X snapshot cites 10^20.86 (superseded by Series XI: 10^21.15)",
+      "evidence": "$\\mathbf{8.00}$ (51 real $c \\le 10^{10}$ curves~\\cite{PylesSeries7}) & $\\mathbf{C_0 \\le 10^{20.86}}$ & $\\mathbf{C_0 \\le ",
+      "fix": "Archival snapshot intentionally preserved; superseded in Series XI Addendum",
+      "resolved": 0
+    },
+    {
+      "id": 7,
+      "severity": "INFO",
+      "domain": "ARXIV_TARBALL",
+      "file": "arxiv_uploads/series10_tier4_beal_frontier/main.tex",
+      "line": 254,
+      "code": "ARCHIVAL_TIER3_C0",
+      "desc": "Archival Series X snapshot cites 10^20.86 (superseded by Series XI: 10^21.15)",
+      "evidence": "Thus the full $abc$ Conjecture ($\\varepsilon \\to 0$) is unnecessary: proving even $6 + \\eta = 8.00$ with any effective c",
+      "fix": "Archival snapshot intentionally preserved; superseded in Series XI Addendum",
+      "resolved": 0
+    },
+    {
+      "id": 8,
+      "severity": "INFO",
+      "domain": "ARXIV_TARBALL",
+      "file": "arxiv_uploads/series10_tier4_beal_frontier/main.tex",
+      "line": 38,
+      "code": "ARCHIVAL_PEAK_SPEED",
+      "desc": "Archival Series X snapshot cites 2.12 T/s (superseded by Series XI: 3.90 T/s)",
+      "evidence": "\\title[The Tier-4 Beal Frontier: 2.12T/s NEON Sweep, Darmon $C_5$, and Proof-Collision Inversion]{%",
+      "fix": "Archival snapshot intentionally preserved; superseded in Series XI Addendum",
+      "resolved": 0
+    },
+    {
+      "id": 9,
+      "severity": "LOW",
+      "domain": "LEAN4_MATHLIB",
+      "file": "svh-beal-conjecture/lean4/SvhBeal/ProofA_Valleys.lean",
+      "line": 6,
+      "code": "MATHLIB_MODULE_WARNING",
+      "desc": "SvhBeal.ProofA_Valleys uses classic Lean 4 import style (benign v4.37-rc2 module notice)",
+      "evidence": "Mathlib.Tactic",
+      "fix": "Kept for Lean 4 compatibility",
+      "resolved": 0
+    },
+    {
+      "id": 10,
+      "severity": "LOW",
+      "domain": "LEAN4_MATHLIB",
+      "file": "svh-beal-conjecture/lean4/SvhBeal/ProofB_Z0_11.lean",
+      "line": 6,
+      "code": "MATHLIB_MODULE_WARNING",
+      "desc": "SvhBeal.ProofB_Z0_11 uses classic Lean 4 import style (benign v4.37-rc2 module notice)",
+      "evidence": "Mathlib.Tactic",
+      "fix": "Kept for Lean 4 compatibility",
+      "resolved": 0
+    },
+    {
+      "id": 11,
+      "severity": "LOW",
+      "domain": "LEAN4_MATHLIB",
+      "file": "svh-beal-conjecture/lean4/SvhBeal/ProofC_DarmonC5.lean",
+      "line": 6,
+      "code": "MATHLIB_MODULE_WARNING",
+      "desc": "SvhBeal.ProofC_DarmonC5 uses classic Lean 4 import style (benign v4.37-rc2 module notice)",
+      "evidence": "Mathlib.Tactic, Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "fix": "Kept for Lean 4 compatibility",
+      "resolved": 0
+    },
+    {
+      "id": 12,
+      "severity": "LOW",
+      "domain": "LEAN4_MATHLIB",
+      "file": "svh-beal-conjecture/lean4/SvhBeal/ProofD_Collision.lean",
+      "line": 6,
+      "code": "MATHLIB_MODULE_WARNING",
+      "desc": "SvhBeal.ProofD_Collision uses classic Lean 4 import style (benign v4.37-rc2 module notice)",
+      "evidence": "Mathlib.Tactic, Mathlib.Analysis.SpecialFunctions.Pow.Real, Mathlib.Analysis.SpecialFunctions.Log.Base",
+      "fix": "Kept for Lean 4 compatibility",
+      "resolved": 0
+    },
+    {
+      "id": 13,
+      "severity": "LOW",
+      "domain": "LEAN4_MATHLIB",
+      "file": "svh-beal-conjecture/lean4/SvhBeal/ProofE_A03_EisensteinPicard.lean",
+      "line": 6,
+      "code": "MATHLIB_MODULE_WARNING",
+      "desc": "SvhBeal.ProofE_A03_EisensteinPicard uses classic Lean 4 import style (benign v4.37-rc2 module notice)",
+      "evidence": "Mathlib.Tactic",
+      "fix": "Kept for Lean 4 compatibility",
+      "resolved": 0
+    },
+    {
+      "id": 14,
+      "severity": "LOW",
+      "domain": "LEAN4_MATHLIB",
+      "file": "svh-beal-conjecture/lean4/SvhBeal/SeriesI_Eisenstein.lean",
+      "line": 6,
+      "code": "MATHLIB_MODULE_WARNING",
+      "desc": "SvhBeal.SeriesI_Eisenstein uses classic Lean 4 import style (benign v4.37-rc2 module notice)",
+      "evidence": "Mathlib.Tactic",
+      "fix": "Kept for Lean 4 compatibility",
+      "resolved": 0
+    }
+  ],
+  "github_repo": "https://github.com/svh-silverhorses/svh-beal-conjecture"
+}

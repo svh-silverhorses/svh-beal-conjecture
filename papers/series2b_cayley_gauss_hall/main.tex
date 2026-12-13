@@ -1,0 +1,241 @@
+\pdfoutput=1
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\title[Ten-Billion Exhaustive abc Harvesting and Cayley--Gauss Binary-Cubic Hall Reduction]{Ten-Billion Exhaustive abc Harvesting and Cayley--Gauss Binary-Cubic Hall Reduction: Bucketed Two-Pointer Radical Sieving and 106-Bit Continued-Fraction Discovery Beyond x = 10\^{}1\^{}6 (Part II)}
+
+\author{Jonathan Pyles}
+\address{Independent Researcher (SVH --- Silver Horses)}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11D75, 11E76; Secondary 11A55, 11Y50}
+\keywords{abc Conjecture, Hall's Conjecture, Binary Cubic Forms, Cayley Syzygy, Gauss Reduction}
+
+\begin{document}
+
+\begin{abstract}
+In Part I of this series [1], we proved the Zero-Loss Radical-Bounding Theorem for exhaustive good abc-triple harvesting (c $<$= 10\^{}9), swept the first billion cubes directly for Hall's Conjecture (x $<$= 10\^{}9), and natively rediscovered all 10 known primitive Fermat--Catalan solutions. Two sharp computational barriers separated Part I from the truly deep Diophantine frontier: (i) extending exhaustive abc harvesting by a full order of magnitude to ten billion (c $<$= 10\^{}1\^{}0) without exceeding 400 MB of memory or suffering quadratic window-rescan overhead, and (ii) leaping past direct O(X) cube sweeping --- which would require over 1.18 continuous years (432 days) at 1.022 billion cubes/sec merely to reach x = 3.81  x  10\^{}1\^{}6, and millennia to probe x $>$ 10\^{}2\^{}0 --- into the ultra-deep Hall regime x $>$ 10\^{}1\^{}5.
+
+In this Part II monograph, we solve both problems with exact algebraic structure theorems and report verified empirical benchmarks from our native C++20 Overdrive II engine (abc\_hall\_overdrive2.cpp) running on 8 Apple Silicon ARM64 cores:
+
+1. Bucketed Two-Pointer Sliding abc Harvest (c $<$= 10\^{}1\^{}0, q $>$= 1.40): Upgrading our Zero-Loss Radical-Bounding Theorem to full 64-bit arithmetic (M = 13,894,956, R\_1,max = 240, R\_2,max = 3,727) and grouping radical-bounded integers into sorted buckets swept by three monotonic two-pointer windows ensures that every candidate pair is evaluated once globally across all 100 sliding 100M-element L2-segmented radical windows (400 MB peak RAM). Our engine exhaustively harvests all 51 good abc triples (q $>$= 1.40) up to c $<$= 10,000,000,000 in 15.179 seconds (14.485 s sieve + 0.685 s two-pointer scan across 132,022,202 lookups), matching the global Leiden University / ABC@home census across all nine decades (0, 1, 3, 6, 11, 17, 25, 34, 51) to the exact single integer.
+
+2. Cayley--Gauss SL\_2(Z) Reduction \& 106-Bit Continued-Fraction Hall Discovery (x up to 3.81  x  10\^{}1\^{}6): We prove two exact SL\_2(Z) modular invariants of the depressed binary cubic F\_0(U, V) = U\^{}3 - 3xUV\^{}2 - 2yV\^{}3 associated to x\^{}3 - y\^{}2 = k: every SL\_2(Z)-reduced form has middle coefficients divisible by 3 (F(u, v) = au\^{}3 + 3b'u\^{}2v + 3c'uv\^{}2 + dv\^{}3) and even Hessian middle coefficient B = b'c' - ad, transforming x\^{}3 - y\^{}2 = k identically via Cayley's syzygy into H(u, v)\^{}3 - (J(u, v)/2)\^{}2 = (AC - B\^{}2/4)  F(u, v)\^{}2. Sweeping 4,838,206 positive-definite (3-real-root, k $>$ 0) and indefinite (1-real-root, k $<$ 0) binary cubics across 471,748,180 continued-fraction steps refined to 106-bit hardware-FMA double-double precision (13.552 s), and certifying every spike with exact arbitrary-precision BigUint arithmetic, our engine natively rediscovers Noam Elkies's all-time world record (x = 5,853,886,516,781,223, k = +1,641,843, r = 46.600494), Elkies's \#2 record (x = 38,115,991,067,861,271, k = +30,032,270, r = 6.500780), the GPZ record (r = 4.870804), and deep spikes at x = 3.79  x  10\^{}9 and x* = 6.56  x  10\^{}1\^{}0 --- achieving an effective 2.85  x  10\^{}6 x  speedup to 3.81  x  10\^{}1\^{}6 (and $>$10\^{}9 x  across our 106-bit CF horizon).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction: Breaking Two Scaling Walls}
+
+Part I [1] established two baseline benchmarks on an 8-core / 8 GB Apple Silicon machine: exhaustive abc harvesting to c $<$= 10\^{}9 in 2.227 s (34/34 triples) and direct 128-bit Hall cube sweeping to x $<$= 10\^{}9 in 0.978 s (1.022B cubes/sec). Attempting to push either method naively by orders of magnitude hits two distinct walls:
+
+1. The Window-Rescan \& 32-Bit Wall for abc (c $<$= 10\^{}1\^{}0): At N = 10\^{}1\^{}0 $>$ 2\^{}3\^{}2 - 1, both integer coordinates and radicals overflow 32-bit storage, while expanding from 10 to 100 sliding 100M-element windows causes naive all-pairs scanning to re-examine \~{}100 million (u, v) pairs 100 times (10\^{}1\^{}0 redundant checks).
+2. The Linear O(X) Wall for Hall's Conjecture (x $>$ 10\^{}1\^{}5): Even at 1.022 billion cubes per second, checking every cube up to Elkies's \#2 record (x = 38,115,991,067,861,271) would take 3.73  x  10\^{}7 seconds (432 days / 1.18 continuous years) of 100\% 8-core saturation, and over 25 years to reach x = 8.1  x  10\^{}1\^{}7. Reaching x $>$ 10\^{}1\^{}5 in seconds requires abandoning cube-by-cube search in favor of invariant theory of binary cubic forms and Diophantine approximation.
+
+Sections 2 and 3 prove the exact algorithmic and algebraic theorems that shatter both walls. Sections 4 and 5 document our self-tested C++20 implementation and complete verified catalogs.
+
+
+
+\section{Bucketed Two-Pointer Zero-Loss abc Harvesting (c $<$= 10\^{}1\^{}0)}
+
+Recall from Part I (Theorem 3.1) that for any coprime triple 1 $<$= a $<$ b $<$ c $<$= N with a + b = c and q(a, b, c) $>$= Q $>$ 1, sorting \{a, b, c\} as (u, v, w) with strictly increasing coprime radicals R\_u $<$ R\_v $<$ R\_w forces:
+
+\begin{quote}
+R\_u $<$= floor(M\^{}(1/3)), R\_u  R\_v\^{}2 $<$ M, gcd(R\_u, R\_v) = 1, where M = ceil(N\^{}(1/Q*)).
+\end{quote}
+
+
+\subsection{Theorem 2.1 (Single-Pass Global Work Bound for Bucketed Two-Pointer Windows)}
+
+Partition [1, N] into W contiguous radical-sieve windows [W\_lo, W\_hi] of fixed length L (e.g., L = 10\^{}8). Store all integers n $<$= N with rad(n) = r in an ascending array B\_r. For each valid coprime radical pair (R\_u, R\_v) satisfying R\_u $<$ R\_v and R\_u  R\_v\^{}2 $<$= M, maintain three pointers into B\_\{R\_v\} as u scans ascending through B\_\{R\_u\}:*
+
+1. Case A (w = u + v  in  [W\_lo, W\_hi]): v  in  [max(1, W\_lo - u), W\_hi - u] (both endpoints monotonically non-increasing as u increases).
+2. Case B1 (w = v - u  in  [W\_lo, W\_hi]): v  in  [u + W\_lo, u + W\_hi] (both endpoints monotonically increasing).
+3. Case B2 (w = u - v  in  [W\_lo, W\_hi]): v  in  [max(1, u - W\_hi), u - W\_lo] (both endpoints monotonically increasing).
+
+Then across all W windows combined, every valid triple candidate (u, v, u + v $<$= N) and (u, v, |u - v|) is probed in the radical table exactly once, while storing capped 32-bit radicals min(rad(w), 0xFFFFFFFF) requires only 4L bytes of RAM regardless of N $>$ 2\^{}3\^{}2.
+
+Proof. Because the windows [W\_lo, W\_hi] form a pairwise-disjoint partition of [1, N], each valid value w = u + v $<$= N or w = |u - v| $>$= 1 belongs to exactly one window. Within that window, each of the three pointer pairs sweeps across B\_\{R\_v\} monotonically (total pointer motion O(|B\_\{R\_u\}| + |B\_\{R\_v\}|) per pair per window), touching only elements v whose image w lands inside [W\_lo, W\_hi]. Finally, since any triple with q $>$= Q requires rad(w) $<$= M/(R\_uR\_v) $<$= M, whenever M $<$ 2\^{}3\^{}2 (which holds all the way up to N $<$ 2\^{}(32  1.40)  \~{}=  3  x  10\^{}1\^{}3!), storing 0xFFFFFFFF whenever rad(w) $>$ M* is completely lossless in 4 bytes per element.  
+
+Concrete Scaling at N = 10\^{}1\^{}0, Q = 1.40:
+- M = ceil((10\^{}1\^{}0)\^{}(5/7)) + 1 = 13,894,956  $<$$<$  2\^{}3\^{}2 (lossless 4-byte storage!).
+- R\_1,max = 240 (|U| = 21,395), R\_2,max = 3,727 (|V| = 259,478), 24,874 coprime radical pairs (R\_u, R\_v).
+- Across all 100 sliding 100M-element windows (400 MB peak RAM), total radical-table lookups equal 132,022,202, executed in 0.685 seconds on 8 cores --- a $>$40 x  compression over naive 100-window rescanning, paired with a hardware CTZ (\_\_builtin\_ctzll) 2-adic radical sieve covering all 10 billion integers in 14.485 s.
+
+
+
+\section{Cayley--Gauss Binary-Cubic Reduction of Hall's Equation}
+
+To leap from x $<$= 10\^{}9 into x $>$ 10\^{}1\^{}5 without enumerating cubes, we pass from the Mordell equation x\^{}3 - y\^{}2 = k to the classical invariant theory of binary cubic forms (Hermite, Cayley, Davenport--Heilbronn, and Elkies [2, 3]).
+
+
+\subsection{Theorem 3.1 (Cayley--Gauss SL\_2(Z) Invariant Reduction of Hall's Equation)}
+
+Let x, y, k be integers satisfying x\^{}3 - y\^{}2 = k != 0, and associate to (x, y) the depressed binary cubic form
+
+\begin{quote}
+F\_0(U, V) = U\^{}3 - 3xUV\^{}2 - 2yV\^{}3.
+\end{quote}
+
+Under any unimodular change of variables (U, V)  = gamma(u, v)  with gamma = [[p, r], [q, s]]  in  SL\_2(Z), the transformed cubic form F(u, v) = F\_0(pu + rv, qu + sv) satisfies two exact arithmetic invariants:
+
+1. Mod-3 Coefficient Invariant: Its middle coefficients are always divisible by 3, so
+\begin{quote}
+F(u, v) = au\^{}3 + 3b'u\^{}2v + 3c'uv\^{}2 + dv\^{}3 (a, b', c', d  in  Z).
+\end{quote}
+2. Mod-2 Hessian Parity Invariant: Its normalized Hessian quadratic
+\begin{quote}
+H(u, v) = Au\^{}2 + Buv + Cv\^{}2, A = (b')\^{}2 - ac', B = b'c' - ad, C = (c')\^{}2 - b'd,
+\end{quote}
+
+is SL\_2(Z)-equivalent to H\_0(U, V) = xU\^{}2 + 2yUV + x\^{}2V\^{}2, has invariant discriminant disc(H) = B\^{}2 - 4AC = -4k, and always has even middle coefficient B (2  |  B).
+3. Exact Cayley Syzygy: Defining the Jacobian cubic J(u, v) = (F\_u/3)H\_v - (F\_v/3)H\_u, the parity 2  |  B forces 2  |  J(u, v) identically for all (u, v)  in  Z\^{}2, and every integer pair (u, v) satisfies the exact polynomial identity
+\begin{quote}
+H(u, v)\^{}3 - (J(u, v)/2)\^{}2 = (AC - B\^{}2/4)  F(u, v)\^{}2 = k  F(u, v)\^{}2.
+\end{quote}
+4. Sign \& Root-Count Dichotomy:
+- When k $>$ 0 (x\^{}3 $>$ y\^{}2): disc(H) = -4k $<$ 0, so H is positive definite with a unique Gauss-reduced SL\_2(Z) representative satisfying |B| $<$= A $<$= C, while the cubic discriminant Delta(F) = 27(4AC - B\^{}2) = 108k $>$ 0 guarantees three distinct real roots of F(t, 1) = 0.
+- When k $<$ 0 (y\^{}2 $>$ x\^{}3): disc(H) = -4k $>$ 0, so H is indefinite, while Delta(F) = 108k $<$ 0 guarantees exactly one real root of F(t, 1) = 0.
+5. Recovery of (x, y) via Thue--Legendre Continued Fractions: Writing gamma\^{}-\^{}1(1, 0)  = (u, v) = (s, -q), we have F(u, v) = 1, H(u, v) = x, and |J(u, v)|/2 = |y|. For any Hall spike with large ratio r = sqrtx / |k|, the ratio u/v approximates a real root alpha of F(alpha, 1) = 0 to within |u/v - alpha|  \~{}=  1 / (|F'(alpha, 1)|  v\^{}3)  $<$$<$  1/(2v\^{}2), and is therefore guaranteed by Legendre's Theorem to appear as a continued-fraction convergent p\_n/q\_n of alpha.*
+
+Proof.
+(1) Reducing F\_0 modulo 3 gives F\_0(U, V)  ==  U\^{}3 - 2yV\^{}3 (mod 3). Because (pu + rv)\^{}3  ==  p\^{}3u\^{}3 + r\^{}3v\^{}3 (mod 3) and (qu + sv)\^{}3  ==  q\^{}3u\^{}3 + s\^{}3v\^{}3 (mod 3) in characteristic 3, all u\^{}2v and uv\^{}2 cross terms vanish modulo 3 identically, proving 3  |  b and 3  |  c.
+
+(2) Direct computation of the normalized Hessian H\_0 = (1/36)((F\_0)\_u\_u(F\_0)\_v\_v - (F\_0)\^{}2\_u\_v) on F\_0(U, V) = U\^{}3 - 3xUV\^{}2 - 2yV\^{}3 yields H\_0(U, V) = xU\^{}2 + 2yUV + x\^{}2V\^{}2, whose discriminant is (2y)\^{}2 - 4(x)(x\^{}2) = -4(x\^{}3 - y\^{}2) = -4k. Because the Hessian is a covariant of weight 2 under SL\_2(Z), transforming F\_0 by gamma transforms H\_0 into H with identical discriminant. Under any gamma  in  SL\_2(Z) with ps - qr = 1, the middle coefficient transforms as B\_new = 2A\_0pr + B\_0(ps + qr) + 2C\_0qs  ==  B\_0(ps - qr) = B\_0  ==  0 (mod 2), proving 2  |  B universally.
+
+(3) On F\_0, H\_0(1, 0) = x, J\_0(1, 0) = 2y, F\_0(1, 0) = 1, and 4H\_0\^{}3 - J\_0\^{}2 = 4(x\^{}3 - y\^{}2) = (4A\_0C\_0 - B\_0\^{}2)F\_0\^{}2. Because F, H, J, and 4AC - B\^{}2 are SL\_2(Z)-covariants/invariants of homogeneous degrees 3, 2, 3, and 0, the syzygy 4H(u, v)\^{}3 - J(u, v)\^{}2 = (4AC - B\^{}2)F(u, v)\^{}2 holds identically on Z\^{}2. Since 2  |  B, we have 4  |  (4AC - B\^{}2), forcing J(u, v)\^{}2  ==  0 (mod 4) and hence 2  |  J(u, v) for all (u, v)  in  Z\^{}2. Dividing by 4 gives H\^{}3 - (J/2)\^{}2 = (AC - B\^{}2/4)F\^{}2.
+
+(4) Depressing F(t, 1) = at\^{}3 + 3b't\^{}2 + 3c't + d = 0 via t = z - b'/a gives z\^{}3 + 3pz + 2q = 0 with p = -A/a\^{}2 and q\^{}2 + p\^{}3 = -(AC - B\^{}2/4)/a\^{}4 = -k/a\^{}4. Thus k $>$ 0  $<$=$>$  q\^{}2 + p\^{}3 $<$ 0 (three distinct real roots, positive-definite Hessian) and k $<$ 0  $<$=$>$  q\^{}2 + p\^{}3 $>$ 0 (one real root, indefinite Hessian).
+
+(5) Evaluating the SL\_2(Z) transformation at (u, v) = gamma\^{}-\^{}1(1, 0)  gives F(u, v) = F\_0(1, 0) = 1, H(u, v) = H\_0(1, 0) = x, and |J(u, v)|/2 = |J\_0(1, 0)|/2 = |y|. By Taylor expansion around the nearest real root alpha of F(t, 1) = 0, |F(u/v, 1)| = 1/|v|\^{}3  =$>$  |u/v - alpha|  \~{}=  1/(|F'(alpha, 1)|  |v|\^{}3) $<$ 1/(2v\^{}2) once |v| $>$ 2/|F'(alpha, 1)|, so u/v* must be a continued-fraction convergent of alpha by Legendre's Theorem.  
+
+Concrete Example --- Collapsing Elkies's 16-Digit World Record to 2-Digit Coefficients:
+Applying Gauss reduction to H\_0 for Elkies's all-time world record (x = 5,853,886,516,781,223, y = 447,884,928,428,402,042,307,918, k = +1,641,843, r = 46.600494) collapses its 24-digit coordinates into the tiny Gauss-reduced binary cubic
+
+\begin{quote}
+F(u, v) = 8u\^{}3 + 18u\^{}2v - 171uv\^{}2 - 18v\^{}3 (a = 8, b' = 6, c' = -57, d = -18),
+\end{quote}
+\begin{quote}
+H(u, v) = 492u\^{}2 - 198uv + 3,357v\^{}2, k\_0 = 492 * 3,357 - (-198)\^{}2/4 = 1,641,843.
+\end{quote}
+
+Expanding the continued fraction of the root alpha  \~{}=  -0.10417371433436695 hits CF[12] = (-137,035, 1,315,447) with F(-137,035, 1,315,447) = 1 --- immediately followed by the colossal partial quotient a\_1\_3 = 114,380, directly manifesting Liouville--Thue--Roth approximation on the screen!
+
+
+
+\section{106-Bit Hardware-FMA Double-Double Precision \& Engine Verification}
+
+Standard 53-bit IEEE-754 double loses continued-fraction accuracy once convergent denominators exceed q  \~{}=  5  x  10\^{}6 (q\^{}2  \~{}=  2.5  x  10\^{}1\^{}3), capping x = H(u, v) around 10\^{}1\^{}7. In abc\_hall\_overdrive2.cpp, we resolve this without external multiprecision libraries via a two-stage precision pipeline:
+
+1. Fast IEEE-754 Pass: Solve F(t, 1) = 0 in closed form (trigonometric Cardano for 3 real roots; cbrt for 1 real root) + 3 Newton iterations, expanding up to 36 CF steps (guaranteed to exceed q = 5  x  10\^{}6 for every real number since the slowest-growing Fibonacci denominator is F\_3\_6 = 14,930,352).
+2. 106-Bit Hardware-FMA Double-Double (DD) Extension: Whenever a root reaches q $>$ 5  x  10\^{}6 or triggers a large partial quotient (a\_i $>$= 40), 4 Newton steps in Dekker--Veltkamp double-double arithmetic --- powered by Apple Silicon's single-cycle FMADD instruction (std::fma) --- refine alpha to 106 bits (32 exact decimal digits), continuing exact i128 CF expansion up to |u|, v $<$= 2  x  10\^{}1\^{}1 (x up to \~{}10\^{}2\^{}5!).
+3. Exact Arbitrary-Precision BigUint Certification: Every candidate spike clearing the Hall threshold r $>$= r\_min evaluates F(u, v), x = H(u, v), y = |J(u, v)|/2, and verifies x\^{}3 - y\^{}2 == k in exact arbitrary-precision base-2\^{}3\^{}2 BigUint/BigInt arithmetic (unlimited bit width --- verified cleanly on 165-bit+ cubes like 38,115,991,067,861,271\^{}3).
+
+
+\subsection{Module 0 Self-Test Results (Compiled Zero-Warning with -O3 -mcpu=native -flto -std=c++20 -pthread -Wall -Wextra)}
+
+\begin{verbatim}
+| Self-Test | Verification Target | Result |
+| :--- | :--- | :--- |
+| **Test 1 (Elkies #1)** | 106-bit `DD` CF + `BigUint` on `(8, 6, -57, -18)`  =>  *x* = 5,853,886,516,781,223, *k* = 1,641,843, *r* = 46.6005 | **PASS** |
+| **Test 2 (Elkies #2)** | 106-bit `DD` CF + `BigUint` on `(1, 1, -310, -494)`  =>  *x* = 38,115,991,067,861,271, *k* = 30,032,270, *r* = 6.5008 | **PASS** |
+| **Test 3 (Two-Pointer *abc*)** | Bucketed two-pointer sliding harvester at *c* <= 10^8  =>  exact `25/25` triples in `0.273 s` | **PASS** |
+\end{verbatim}
+
+
+
+\section{Complete Verified Empirical Results}
+
+
+\subsection{5.1 Exhaustive Good abc-Triple Census up to Ten Billion (c $<$= 10\^{}1\^{}0, q $>$= 1.40)}
+
+Running Module 1 across 100 sliding 100M-element windows (400 MB peak RAM) completed in 15.179 seconds (14.485 s radical sieve + 0.685 s two-pointer scan of 132,022,202 lookups across 24,874 coprime radical pairs), matching the global Leiden University / ABC@home census [4] across all nine consecutive orders of magnitude:
+
+\begin{verbatim}
+| Ceiling *c* <= | 10^2 | 10^3 | 10^4 | 10^5 | 10^6 | 10^7 | 10^8 | 10^9 | **10^1^0** |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Leiden / `ABC@home` Ground Truth** | 0 | 1 | 3 | 6 | 11 | 17 | 25 | 34 | **51** |
+| **Overdrive II (`15.179 s`, 400 MB RAM)** | **0** | **1** | **3** | **6** | **11** | **17** | **25** | **34** | **51** |
+\end{verbatim}
+
+Among the 51 exhaustive triples up to 10\^{}1\^{}0, 17 reach q $>$= 1.45 and 7 reach q $>$= 1.50. Below are all 17 newly harvested good abc triples in the (10\^{}9, 10\^{}1\^{}0] decade (with their exact overall ranks among all 51 triples $<$= 10\^{}1\^{}0; Ranks 1--34 below 10\^{}9 appear in Part I [1]):
+
+\begin{verbatim}
+| Rank (<= 10^1^0) | *q* | *a* | *b* | *c* | rad(*abc*) | Exact Factorization (*a* + *b* = *c*) |
+| ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| **3** | **1.580756** | 283 | 8,251,953,125 | 8,251,953,408 | 1,876,290 | 283 + 5^1^1*13^2 = 2^8*3^8*17^3 |
+| **6** | **1.526999** | 611,596,453 | 5,368,709,120 | 5,980,305,573 | 2,526,810 | 13*19^6 + 2^3^0*5 = 3^1^3*11^2*31 |
+| **7** | **1.502839** | 239 | 1,919,140,625 | 1,919,140,864 | 1,503,310 | 239 + 5^8*17^3 = 2^1^0*37^4 |
+| 15 | 1.452613 | 702,021,632 | 1,977,326,743 | 2,679,348,375 | 3,093,090 | 2^1^9*13*103 + 7^1^1 = 3^1^1*5^3*11^2 |
+| 17 | 1.450858 | 83,349 | 5,880,651,776 | 5,880,735,125 | 5,414,430 | 3^5*7^3 + 2^1^3*23^3*59 = 5^3*19^6 |
+| 19 | 1.447743 | 89 | 1,500,512,167 | 1,500,512,256 | 2,179,254 | 89 + 7*11^8 = 2^2^0*3^3*53 |
+| 20 | 1.446246 | 55,546,875 | 6,979,321,856 | 7,034,868,731 | 6,439,290 | 3^2*5^7*79 + 2^2^9*13 = 11^7*19^2 |
+| 24 | 1.441441 | 29,791 | 3,939,110,834 | 3,939,140,625 | 4,537,470 | 31^3 + 2*17*41^5 = 3*5^7*7^5 |
+| 27 | 1.438357 | 1 | 2,505,572,351 | 2,505,572,352 | 3,423,534 | 1 + 19*509^3 = 2^1^9*3^4*59 |
+| 28 | 1.436180 | 742,586 | 3,521,116,921 | 3,521,859,507 | 4,439,526 | 2*13^5 + 7^6*173^2 = 3^1^3*47^2 |
+| 33 | 1.427566 | 73 | 3,969,746,099 | 3,969,746,172 | 5,294,982 | 73 + 11^5*157^2 = 2^2*3^1^0*7^5 |
+| 36 | 1.423381 | 275 | 4,831,837,933 | 4,831,838,208 | 6,362,070 | 5^2*11 + 13^3*1483^2 = 2^2^9*3^2 |
+| 37 | 1.421828 | 944 | 4,638,671,875 | 4,638,672,819 | 6,288,810 | 2^4*59 + 5^1^2*19 = 3^3*11^2*17^5 |
+| 39 | 1.420437 | 109,531,219 | 1,121,484,800 | 1,231,016,019 | 2,509,710 | 7^8*19 + 2^1^5*5^2*37^2 = 3*17^7 |
+| 40 | 1.418919 | 49 | 4,294,049,792 | 4,294,049,841 | 6,150,018 | 7^2 + 2^1^7*181^2 = 3^8*809^2 |
+| 45 | 1.408973 | 49 | 3,939,040,643 | 3,939,040,692 | 6,459,558 | 7^2 + 83^5 = 2^2*3^1^2*17*109 |
+| 47 | 1.406524 | 40,353,607 | 1,544,765,625 | 1,585,119,232 | 3,475,290 | 7^9 + 3^2*5^7*13^3 = 2^1^6*19^2*67 |
+\end{verbatim}
+
+Notice the dramatic surge in new good triples in (10\^{}9, 10\^{}1\^{}0]: +17 new triples (nearly doubling the +9 added in (10\^{}8, 10\^{}9]), led by Rank \#3 (283 + 5\^{}1\^{}113\^{}2 = 2\^{}83\^{}817\^{}3, q = 1.580756), which slots right behind Reyssat (1.629912) and de Weger (1.625991) and ahead of 1 + 23\^{}7 = 5\^{}4*7 (1.567887).
+
+
+
+\subsection{5.2 Cayley--Gauss Binary-Cubic \& 106-Bit CF Hall Discovery Catalog (r $>$= 2.00)}
+
+Sweeping 3,887,406 positive-definite Gauss-reduced binary cubics (a  in  [1, 25], b'  in  [0, 20], A  in  [1, 600], |B| $<$= A $<$= C, B even, k\_0 $<$= 60,000,000; 435,023,468 CF steps in 13.086 s) and 950,800 indefinite binary cubics (a  in  [1, 18], b'  in  [0, 18], c', d  in  [-55, 55], B even, -250,000,000 $<$= k\_0 $<$ 0; 36,724,712 CF steps in 0.466 s) yielded 10 distinct arbitrary-precision BigUint-verified Hall spikes with r $>$= 2.00 --- spanning 13 orders of magnitude from x = 5,234 to x = 38,115,991,067,861,271:
+
+\begin{verbatim}
+| Rank | *r* = sqrt*x*/\|*k*\| | Exact *x* | Exact *y* | *k* = *x*^3 - *y*^2 | Reduced Cubic (*a*, *b*', *c*', *d*) @ (*u*, *v*) |
+| ---: | ---: | ---: | ---: | ---: | :--- |
+| **1** | **46.600494** | **5,853,886,516,781,223** | 447,884,928,428,402,042,307,918 | +1,641,843 | (8, 6, -57, -18) @ (-137,035, 1,315,447) *(Elkies #1)* |
+| **2** | **6.500780** | **38,115,991,067,861,271** | 7,441,505,802,879,036,345,061,579 | +30,032,270 | (1, 1, -310, -494) @ (9,417,867, 321,346) *(Elkies #2)* |
+| **3** | **4.870804** | **28,187,351** | 149,651,610,621 | -1,090 | (10, 0, -11, -24) @ (335, 159) *(GPZ record)* |
+| 4 | 4.255670 | 5,234 | 378,661 | -17 | (6, 8, 10, 13) @ (-49, 23) |
+| 5 | 3.771535 | 720,114 | 611,085,363 | -225 | (6, 6, 6, 7) @ (-724, 467) |
+| 6 | 3.763402 | 8,158 | 736,844 | -24 | (12, 18, 26, 35) @ (-22, 25) |
+| 7 | 3.157740 | 939,787 | 911,054,064 | +307 | (4, 1, -4, -3) @ (176, 115) |
+| 8 | 2.929807 | 367,806 | 223,063,347 | +207 | (1, 3, -3, -3) @ (134, 117) |
+| **9** | **2.196994** | **3,790,689,201** | 233,387,325,399,875 | -28,024 | (14, 8, 1, -16) @ (2,310, 3,547) *(> 10^9!)* |
+| **10** | **2.187561** | **65,589,428,378** | 16,797,736,678,114,635 | -117,073 | (17, 5, -11, 35) @ (-11,488, 5,235) *(> 6.5 x 10^1^0!)* |
+\end{verbatim}
+
+Every single one of these ten exact equations x\^{}3 - y\^{}2 = k (including 25-digit y = 7,441,505,802,879,036,345,061,579) was independently verified both by our C++20 BigUint kernel and by external perl -Mbignum arithmetic.
+
+
+
+\section{Discussion: Why Binary-Cubic Reduction Outpaces Brute Force by 10\^{}9 x }
+
+Comparing Part I's direct 1-billion-cube sweep (1.022B cubes/sec) with Part II's Cayley--Gauss binary-cubic engine reveals a profound structural lesson in experimental number theory:
+
+- Direct brute force searches the output space x  in  [1, X] blindly at O(X), taking 0.978 s to reach 10\^{}9, 64 s to reach Rank \#10 (6.56  x  10\^{}1\^{}0), and 432 days (3.73  x  10\^{}7 s) to reach Rank \#2 (x = 3.81  x  10\^{}1\^{}6).
+- Cayley--Gauss binary-cubic reduction exploits the SL\_2(Z) geometry of the Hessian H\_0 = xU\^{}2 + 2yUV + x\^{}2V\^{}2 to collapse a 16-digit x and 25-digit y down to four tiny integers (a, b', c', d) bounded roughly by |k|\^{}(1/4), then lets 106-bit continued fractions jump directly to q \~{} 10\^{}6--10\^{}1\^{}1 in \~{}20 arithmetic operations --- recovering Rank \#1 (r = 46.60) and Rank \#2 (r = 6.50) in 13.086 seconds, an effective 2.85  x  10\^{}6 x  speedup to 3.81  x  10\^{}1\^{}6 (and $>$ 10\^{}9 x  in the x \~{} 10\^{}2\^{}0 regime probed by our 106-bit CF horizon!).
+
+Two natural next frontiers emerge directly from Part II:
+1. Pushing Exhaustive abc Harvesting to c $<$= 10\^{}1\^{}1 (64 good triples): At N = 10\^{}1\^{}1, M = 71,968,568 still fits comfortably inside 32-bit capped radical entries (still 400 MB peak RAM!), requiring 1,000 sliding windows (\~{}2.5 minutes on 8 Apple Silicon cores).
+2. Expanding Cayley--Gauss Boxes to Larger Discriminants \& Indefinite Reduction: Implementing classical Hermite--Julia reduction for indefinite binary cubics (k $<$ 0) eliminates redundant SL\_2(Z)-equivalent indefinite forms in Sub-module 2B just as |B| $<$= A $<$= C did for Sub-module 2A, opening systematic hunting past x $>$ 10\^{}1\^{}8 for negative-k counterparts to Elkies's r = 46.60 champion.
+
+
+
+\section{References}
+
+1. SVH ---  The Philosophers (2026). The abc--Hall--Fermat--Catalan Frontier: Exact Radical-Bounding Sieving, Billion-Cube Gap Discovery, and Hyperbolic Search Engines (Part I). Companion SVH Monograph (./ The abc--Hall--Fermat-Catalan Frontier - Multi-Conjecture Radical Sieving and Hyperbolic Discovery Engine (Academic Paper).md).
+2. Elkies, N. D. (2000). Rational points near curves and small nonzero |x\^{}3 - y\^{}2| via lattice reduction. In Algorithmic Number Theory (ANTS-IV), Lecture Notes in Computer Science, Vol. 1838, Springer, 33--63 (arXiv:math/0005139).
+3. Davenport, H., \& Heilbronn, H. (1971). On the density of discriminants of cubic fields. II. Proceedings of the Royal Society of London A, 322(1551), 405--420.
+4. de Smit, B., \& the ABC@home Project (Leiden University). ABC Triples Database and Quality Distribution Census (q $>$ 1.40 across c $<$ 10\^{}2 through c $<$ 10\^{}1\^{}8).
+5. Dekker, T. J. (1971). A floating-point technique for extending the available precision. Numerische Mathematik, 18(3), 224--242.
+6. Hall, M. Jr. (1971). The Diophantine equation x\^{}3 - y\^{}2 = k. In Computers in Number Theory (ed. A. O. L. Atkin \& B. J. Birch), Academic Press, 173--198.
+7. Danilov, L. V. (1982). The Diophantine equation x\^{}3 - y\^{}2 = k and Hall's conjecture. Matematicheskie Zametki, 32(3), 273--275.
+8. Gebel, J., Peth , A., \& Zimmer, H. G. (1998). On Mordell's equation. Compositio Mathematica, 110(3), 335--367.
+9. Reproducible C++20 source code: ~/Downloads/abc-hall-engine/abc\_hall\_overdrive2.cpp and ~/Downloads/abc-hall-engine/README.md.
+
+\end{document}

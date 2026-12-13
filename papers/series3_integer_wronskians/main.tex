@@ -1,0 +1,441 @@
+\pdfoutput=1
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\title[Integer Wronskians and the No-Free-Lunch Wall of the abc Conjecture]{Integer Wronskians and the No-Free-Lunch Wall of the abc Conjecture: Buium p-Derivations, Arithmetic Derivatives, and the Archimedean Obstruction}
+
+\author{Jonathan Pyles}
+\address{Independent Researcher (SVH --- Silver Horses)}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11D75, 11S80; Secondary 12H05, 11G05}
+\keywords{abc Conjecture, Mason--Stothers Theorem, Buium p-Derivations, Arithmetic Derivatives, Integer Wronskians}
+
+\begin{document}
+
+\begin{abstract}
+Over the polynomial ring C[t], the abc Conjecture is not an open problem at all: the Mason--Stothers Theorem settles it in ten lines of elementary calculus using the Wronskian W(a, b) = ab' - a'b. Over the rational integers Z, however, the abc Conjecture of Masser and Oesterle remains one of the deepest unsolved walls in modern mathematics, taking with it uniform finiteness for the Beal and Fermat--Catalan conjectures and the weak form of Hall's Conjecture. Extending Papers I and II of the SVH The Philosophers Number Theory Monograph series, this paper isolates the exact structural barrier preventing Mason--Stothers from lifting to Z and tests the two canonical arithmetic substitutes for d/dt --- Alexandru Buium's p-derivation delta\_p(n) = (n - n\^{}p)/p and the classical arithmetic derivative n' --- both by rigorous proof and by an exact 128-bit C++20 computational probe (buium\_wronskian.cpp) evaluated on six benchmark coprime abc triples, including Eric Reyssat's all-time world record (2 + 3\^{}1\^{}0109 = 23\^{}5, q  \~{}=  1.62991) and the \#2 triple on record (11\^{}2 + 3\^{}25\^{}67\^{}3 = 2\^{}2\^{}123, q  \~{}=  1.62599).
+
+Our analysis establishes an exact No-Free-Lunch Wall governed by three pillars --- (1) multiplicative prime-power stripping, (2) carry-free additive transfer from (a, b) to c, and (3) Archimedean size contraction |W|  $<$$<$  ab --- and proves two mirror-image structural theorems:
+
+1. Buium's p-Wronskian W\_p(a, b) = ab(a\^{}(p-1) - b\^{}(p-1))/p: Contrary to naive intuition, the nonlinear binomial carry aC\_p(a, b) does not break divisibility at odd primes p\^{}m   c --- by Lifting The Exponent, v\_p(aC\_p) = m $>$ m - 1, so v\_p(W\_p) = m - 1 passes for every odd prime! Collapse occurs strictly at p = 2, where aC\_2(a, b) = a\^{}2b is odd (v\_2 = 0), annihilating all m - 1 powers of 2 (dropping v\_2(W\_2) from 20 to 0 on 2\^{}2\^{}1). Even for odd primes --- where W\_3(a, b) = abc(a - b)/3 captures the entire abc/3 strip globally --- the proof collapses on Pillar 3 because Frobenius lifting n  |-$>$  n\^{}p inflates Archimedean size exponentially (reaching |W\_2\_3|  \~{}=  10\^{}(155.5) vs. 23\^{}4  \~{}=  10\^{}(5.4) on Reyssat's triple, 150 orders of magnitude too large, and reducing p = 3 to the vacuous tautology 1 $<$= |a - b|rad(abc)/3).
+
+2. The Arithmetic-Derivative Wronskian W\_arith(a, b) = ab' - a'b: This operator repairs Pillar 3 completely --- staying tiny at |W\_arith|/(ab) = |b'/b - a'/a| $<$= (1/2) log\_2 c (2.8425 on Reyssat's triple, 2.1134 on Top-2) --- and captures (a/rad(a))(b/rad(b)) 100\% of the time in W\_arith and c/rad(c) 100\% of the time in ac' - a'c. Yet it shatters Pillar 2 via the exact identity W\_arith(a, b) = (ac' - a'c) - aD\_sum (D\_sum = c' - a' - b'), reducing gcd(W\_arith, c/rad(c)) to 1 out of 279,841 on Reyssat's triple and 1 out of 1,048,576 on Top-2. Indeed, whenever c/rad(abc) $>$ |b'/b - a'/a*|, non-divisibility is mathematically forced.
+
+Finally, we map this exact p-adic-versus-Archimedean clash directly onto modern arithmetic geometry --- Buium's arithmetic jet spaces, Szpiro's elliptic-curve discriminant conjecture, Vojta's Arakelov dictionary, Borger's  \_1 Lambda-rings, and the open status of Inter-universal Teichmuller Theory --- and chart the concrete next mathematical and computational frontiers for Series IV.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction: The Ten-Line Miracle That Refuses to Cross Into Z}
+
+In Papers I [13] and II [14] of this monograph series, we established two complementary truths about the Beal, Fermat--Catalan, and Hall conjectures:
+
+- Computationally, pairwise-coprime modular-vector sieving, zero-loss radical-bounding theorems, and Mersenne-prime M\_6\_1 Meet-in-the-Middle hashing allow an 8-core desktop machine to verify billions of Diophantine equations per second, exhaustively reproduce international abc censuses up to c $<$= 10\^{}9, and rediscover all 10 known primitive Fermat--Catalan solutions in seconds.
+- Theoretically, every single one of those open Diophantine problems collapses cleanly under an explicit bound for the abc Conjecture [3, 4]: for every eps $>$ 0, there exists K(eps) $>$ 0 such that every coprime integer triple a + b = c satisfies
+
+\begin{quote}
+c $<$ K(eps)  rad(abc)\^{}(1+eps), where rad(n) = prod\_p | \_n p*.
+\end{quote}
+
+This raises the most piercing question in elementary-to-advanced number theory: why is the abc Conjecture still open when its exact polynomial twin has a ten-line proof?
+
+For coprime polynomials a(t) + b(t) = c(t)  in  C[t] (not all constant), Stothers [1] and Mason [2] proved that
+
+\begin{quote}
+max(deg a, deg b, deg c) $<$= deg(rad(abc)) - 1,
+\end{quote}
+
+a statement even stronger than the integer abc Conjecture (requiring neither eps $>$ 0 nor an unknown multiplicative constant K(eps)). Every step of Mason--Stothers is completely elementary --- it uses nothing deeper than the freshman calculus derivative d/dt and the Wronskian determinant W(a, b) = ab' - a'b.
+
+Naturally, generations of mathematicians and researchers have asked: can we construct an "Integer Wronskian" by replacing d/dt with an arithmetic substitute on Z? Two canonical candidates dominate the literature:
+
+1. Buium's p-derivation (the Fermat quotient operator delta\_p(n) = (n - n\^{}p)/p, foundational to arithmetic differential equations [5, 6] and Borger's Lambda-ring geometry over  \_1 [9]); and
+2. The classical arithmetic derivative n' (defined by p' = 1 and the exact Leibniz rule (xy)' = x'y + xy' [7, 8]).
+
+Rather than dismissing integer Wronskians with a vague hand-wave ("addition doesn't respect prime factorizations"), our goal in this paper is surgical: build both Integer Wronskians explicitly, prove exact valuation and size theorems for each, and run them live on record-holding abc triples so that every single point of survival, cancellation, and breakdown is visible to the last digit.
+
+
+
+\section{The Polynomial Mason--Stothers Proof and Its Three Structural Pillars}
+
+To diagnose precisely where Z deviates from C[t], we first record the polynomial proof in full and label the exact three axioms that drive each line.
+
+
+\subsection{Theorem 2.1 (Mason--Stothers Theorem, 1981--1984 [1, 2])}
+
+Let a(t), b(t), c(t)  in  C[t] be nonzero, pairwise coprime polynomials satisfying a(t) + b(t) = c(t), not all constant. Define rad(f) as the product of the distinct monic linear factors of f. Then
+
+\begin{quote}
+max(deg a, deg b, deg c) $<$= deg(rad(abc)) - 1.
+\end{quote}
+
+Proof. Define the polynomial Wronskian
+
+\begin{quote}
+W(a, b) = a(t)b'(t) - a'(t)b(t).
+\end{quote}
+
+First, W(a, b) != 0: if ab' = a'b, then since gcd(a, b) = 1 we would have a  |  a' and b  |  b', which forces a' = b' = 0 (since deg f' $<$ deg f for nonconstant f), contradicting that a, b, c are not all constant.
+
+- Step 1 (Product Rule --- Pillar 1): For every irreducible factor (t - alpha)\^{}m   a, the product rule yields (t - alpha)\^{}(m-1)  |  a', hence (t - alpha)\^{}(m-1) divides both terms of W(a, b) = ab' - a'b. Multiplying across all prime powers of a and b shows that (a/rad(a))  (b/rad(b)) divides W(a, b*).
+- Step 2 (Carry-Free Sum Rule --- Pillar 2): Differentiating c = a + b gives c' = a' + b', so substituting b = c - a and b' = c' - a' yields the exact identity
+
+\begin{quote}
+W(a, b) = a(c' - a') - a'(c - a) = ac' - a'c = W(a, c).
+\end{quote}
+
+Applying Step 1 to W(a, c) shows that c/rad(c) divides the exact same nonzero polynomial W(a, b). Because a, b, c are pairwise coprime, the product of all three strips divides W(a, b):
+
+\begin{quote}
+(abc / rad(abc))  |  W(a, b)  =$>$  deg(a) + deg(b) + deg(c) - deg(rad(abc)) $<$= deg(W).
+\end{quote}
+- Step 3 (Degree Contraction --- Pillar 3): Since d/dt lowers polynomial degree by 1, deg(ab') $<$= deg(a) + deg(b) - 1 and deg(a'b) $<$= deg(a) + deg(b) - 1, so
+
+\begin{quote}
+deg(W) $<$= deg(a) + deg(b) - 1.
+\end{quote}
+
+Combining Steps 2 and 3 cancels deg(a) + deg(b) identically from both sides:
+
+\begin{quote}
+deg(a) + deg(b) + deg(c) - deg(rad(abc)) $<$= deg(a) + deg(b) - 1  =$>$  deg(c) $<$= deg(rad(abc)) - 1.
+\end{quote}
+
+By symmetry of a, b, c, the same bound holds for deg(a) and deg(b).  
+
+
+\subsection{Theorem 2.2 (Algebraic Impossibility of a Nontrivial Additive Derivation on Z)}
+
+There exists no nonzero map D : Z  -$>$  Z satisfying both the Leibniz product rule D(xy) = xD(y) + yD(x) and the additive sum rule D(x + y) = D(x) + D(y).
+
+Proof. By the product rule applied to 1 = 1 * 1,
+
+\begin{quote}
+D(1) = D(1  1) = 1  D(1) + 1  D(1) = 2D(1)  =$>$  D*(1) = 0.
+\end{quote}
+
+By the sum rule and induction, for every positive integer n,
+
+\begin{quote}
+D(n) = D(1 + 1 +   + 1) = n  D*(1) = 0,
+\end{quote}
+
+and D(0) = D(0 + 0) = 0, D(-n) = -D(n) = 0. Thus D  ==  0 identically.  
+
+Structural Consequence: Theorem 2.2 is the root cause of everything that follows. In C[t], the ground field C is killed by d/dt, while the transcendental variable t is free to satisfy d(t)/dt = 1. In Z, the additive generator 1 is also the multiplicative identity 1, locking addition and multiplication together so rigidly that no nontrivial linear derivation can exist. Any arithmetic substitute for d/dt on Z must therefore sacrifice at least one of the three pillars of Theorem 2.1.
+
+
+
+\section{Buium's p-Derivation and the Integer p-Wronskian}
+
+To build a rigorous calculus on Z despite Theorem 2.2, Alexandru Buium [5, 6] observed that for any fixed prime p, the Frobenius endomorphism x  |-$>$  x\^{}p on  \_p lifts to Z as the canonical Fermat quotient operator (or p-derivation):
+
+\begin{quote}
+delta\_p(n) = (n - n\^{}p) / p  in  Z  (3.1)
+\end{quote}
+
+Because n\^{}p  ==  n (mod p) for every integer n by Fermat's Little Theorem, delta\_p(n) is always an exact integer, and delta\_p(0) = delta\_p(1) = 0.
+
+
+\subsection{Proposition 3.1 (Twisted Product Rule, Binomial Carry, and the p-Wronskian)}
+
+For any fixed prime p and any integers a, b, c with a + b = c:
+
+1. (Twisted Product Rule) delta\_p(ab) = a\^{}pdelta\_p(b) + b\^{}pdelta\_p(a) + pdelta\_p(a)delta\_p(b).
+2. (Nonlinear Sum Rule) delta\_p(c) = delta\_p(a) + delta\_p(b) - C\_p(a, b), where the binomial carry is
+
+\begin{quote}
+C\_p(a, b) = ((a + b)\^{}p - a\^{}p - b\^{}p) / p = sum\_k \_1\^{}(p-1) (1/p) C(p, k) a\^{}(p-k) b\^{}k  in  Z.
+\end{quote}
+3. (Integer p-Wronskian) Define W\_p(a, b) = adelta\_p(b) - bdelta\_p(a). Then W\_p admits both a closed algebraic form and an exact transfer identity to c:
+
+\begin{quote}
+W\_p(a, b) = ab(a\^{}(p-1) - b\^{}(p-1)) / p = (adelta\_p(c) - cdelta\_p(a)) + aC\_p(a, b).*  (3.2)
+\end{quote}
+
+Proof. (1) Directly expand the right-hand side using a\^{}p = a - pdelta\_p(a) and b\^{}p = b - pdelta\_p(b):
+
+\begin{quote}
+a\^{}pdelta\_p(b) + b\^{}pdelta\_p(a) + pdelta\_p(a)delta\_p(b) = (a - pdelta\_p(a))delta\_p(b) + b\^{}pdelta\_p(a) + p*delta\_p(a)delta\_p(b)
+\end{quote}
+\begin{quote}
+= a((b - b\^{}p)/p) + b\^{}p((a - a\^{}p)/p) = (ab - a\^{}pb\^{}p)/p = delta\_p(ab).
+\end{quote}
+
+(2) Since c = a + b,
+
+\begin{quote}
+delta\_p(c) = (a + b - (a + b)\^{}p)/p = (a - a\^{}p)/p + (b - b\^{}p)/p - ((a + b)\^{}p - a\^{}p - b\^{}p)/p = delta\_p(a) + delta\_p(b) - C\_p(a, b).
+\end{quote}
+
+Because p divides the binomial coefficient C(p, k) for all 1 $<$= k $<$= p - 1, every summand in C\_p(a, b) is an integer.
+
+(3) Substituting (3.1) into W\_p(a, b) cancels the linear ab terms:
+
+\begin{quote}
+W\_p(a, b) = a(b - b\^{}p)/p - b(a - a\^{}p)/p = (a\^{}pb - ab\^{}p)/p = ab(a\^{}(p-1) - b\^{}(p-1))/p.
+\end{quote}
+
+For the transfer identity, substitute b = c - a and delta\_p(b) = delta\_p(c) - delta\_p(a) + C\_p(a, b):
+
+\begin{quote}
+W\_p(a, b) = a(delta\_p(c) - delta\_p(a) + C\_p(a, b)) - (c - a)delta\_p(a) = (adelta\_p(c) - cdelta\_p(a)) + a*C\_p(a, b*),
+\end{quote}
+
+as the -adelta\_p(a) and +adelta\_p(a) terms cancel identically.  
+
+
+\subsection{Theorem 3.2 (Exact p-adic Valuation Dichotomy: Odd-Prime Carry Survival vs. p = 2 Collapse)}
+
+Let a + b = c be coprime positive integers, and let p be a prime dividing abc with exact multiplicity m $>$= 2.
+
+1. (Divisibility on a or b --- All Primes) If p\^{}m   a or p\^{}m   b, then v\_p(W\_p(a, b)) = m - 1 for every prime p (including p = 2).
+2. (Divisibility on c --- Every Odd Prime SURVIVES the Carry!) If p\^{}m   c and p is odd, then the binomial carry satisfies v\_p(aC\_p(a, b)) = m $>$ m - 1, while v\_p(adelta\_p(c) - cdelta\_p(a)) = m* - 1. Consequently,
+
+\begin{quote}
+v\_p(W\_p(a, b)) = m - 1  (exact Mason--Stothers strip preserved!).
+\end{quote}
+3. (Divisibility on c --- Total Collapse at p = 2) If 2\^{}m   c (m $>$= 2), then C\_2(a, b) = ab is odd, so v\_2(aC\_2(a, b)) = 0, completely annihilating the 2\^{}(m-1) factor from adelta\_2(c) - cdelta\_2(a*) and forcing
+
+\begin{quote}
+v\_2(W\_2(a, b)) = 0  (total failure of Pillar 2 at p = 2!).
+\end{quote}
+
+Proof.
+1. Without loss of generality let p\^{}m   a (m $>$= 2). Since gcd(a, b) = 1, p  not|  b, so a\^{}(p-1) - b\^{}(p-1)  ==  -b\^{}(p-1)   0 (mod p). Thus v\_p(a\^{}(p-1) - b\^{}(p-1)) = 0, and from (3.2):
+\begin{quote}
+v\_p(W\_p(a, b)) = v\_p(a) + v\_p(b) + v\_p(a\^{}(p-1) - b\^{}(p-1)) - 1 = m + 0 + 0 - 1 = m - 1.
+\end{quote}
+
+2. Now suppose p\^{}m   c (m $>$= 2) with p odd. Since p  not|  a, p  not|  b, write b = c - a. Because p - 1 is even, (-a)\^{}(p-1) = a\^{}(p-1) and (-a)\^{}(p-2) = -a\^{}(p-2), so the binomial expansion yields
+
+\begin{quote}
+a\^{}(p-1) - b\^{}(p-1) = a\^{}(p-1) - (c - a)\^{}(p-1) = (p - 1)ca\^{}(p-2) - C(p - 1, 2)c\^{}2a\^{}(p-3) +   - c\^{}(p-1).
+\end{quote}
+
+The leading term (p - 1)c*a\^{}(p-2) has exact p-adic valuation v\_p(c) = m (since p  not|  (p - 1)a), while every subsequent term carries at least c\^{}2 (valuation $>$= 2m $>$ m). Hence v\_p(a\^{}(p-1) - b\^{}(p-1)) = m, giving v\_p(W\_p(a, b)) = 0 + 0 + m - 1 = m - 1.
+
+To see explicitly why the carry does not spoil this, apply the Lifting The Exponent Lemma (LTE) for odd p to a\^{}p + b\^{}p: since p  |  (a + b) = c and p  not|  ab, v\_p(a\^{}p + b\^{}p) = v\_p(a + b) + v\_p(p) = m + 1, whereas v\_p(c\^{}p) = pm $>$= 3m $>$ m + 1. Hence v\_p(aC\_p(a, b)) = v\_p((c\^{}p - (a\^{}p + b\^{}p))/p) = (m + 1) - 1 = m. Meanwhile delta\_p(c) = c(1 - c\^{}(p-1))/p has valuation m - 1 and cdelta\_p(a) has valuation $>$= m, so v\_p(adelta\_p(c) - cdelta\_p(a)) = m - 1. Adding the carry of strictly higher valuation m leaves v\_p(W\_p) = min(m - 1, m) = m - 1 intact!
+
+3. Finally, suppose 2\^{}m   c (m $>$= 2). Both a and b are odd, and p - 1 = 1 is odd, so
+
+\begin{quote}
+W\_2(a, b) = ab(a - b) / 2,  aC\_2(a, b) = a((a + b)\^{}2 - a\^{}2 - b\^{}2)/2 = a\^{}2b.
+\end{quote}
+
+Because b = c - a with 4  |  c, we have a - b = 2a - c  ==  2 (mod 4), giving v\_2(a - b) = 1 and therefore v\_2(W\_2(a, b)) = 0 + 0 + 1 - 1 = 0. Equivalently, in (3.2), v\_2(adelta\_2(c) - cdelta\_2(a)) = m - 1 $>$= 1, while the carry a\^{}2b is odd (v\_2 = 0), dragging the sum down to v\_2(W\_2) = min(m - 1, 0) = 0.  
+
+
+\subsection{Theorem 3.3 (The Archimedean Degree-Inflation Tautology)}
+
+For every odd prime p and every coprime positive triple a + b = c, the integer p-Wronskian W\_p(a, b) is already divisible by the entire triple product abc/p (not merely the prime-power strip at p). Yet substituting W\_p into the Mason--Stothers size inequality yields strictly vacuous tautologies because delta\_p inflates Archimedean size from n to \~{}n\^{}p/p.
+
+Proof. Since p - 1 is even, a\^{}2 - b\^{}2 = (a + b)(a - b) = c(a - b) divides a\^{}(p-1) - b\^{}(p-1) identically in Z[a, b]. Therefore
+
+\begin{quote}
+W\_p(a, b) = (abc(a - b) / p)  ((a\^{}(p-1) - b\^{}(p-1)) / (a\^{}2 - b*\^{}2)).
+\end{quote}
+
+In particular, at the smallest odd prime p = 3:
+
+\begin{quote}
+W\_3(a, b) = abc(a - b) / 3.  (3.3)
+\end{quote}
+
+Observe that (abc / rad(abc)) divides W\_3(a, b) up to at most a single factor of 3, globally across all primes simultaneously! Suppose we now try to complete Step 3 of Mason--Stothers by comparing the divisibility lower bound against the Archimedean size |W\_3(a, b)|:
+
+\begin{quote}
+abc / (3  rad(abc)) $<$= |W\_3(a, b)| = abc  |a - b| / 3.
+\end{quote}
+
+Dividing both sides by ab/3 does not isolate c against rad(abc), because W\_3 already swallowed an extra copy of c|a - b|: cancelling abc*/3 leaves
+
+\begin{quote}
+1 $<$= |a - b|  rad(abc*),
+\end{quote}
+
+which is trivially true for all distinct positive integers a, b. For general odd p, |W\_p(a, b)|  \~{}=  abmax(a, b)\^{}(p-1)/p  \~{}=  abc\^{}(p-1)/p, inflating the upper bound exponentially in p (destroying Pillar 3).  
+
+The Deep p-adic vs. Archimedean Lesson: Why does Buium's p-derivation succeed so brilliantly in p-adic arithmetic geometry [5, 6] yet collapse into a tautology when applied to abc? Because in the p-adic integers Z\_p, the Frobenius power n  |-$>$  n\^{}p is non-expanding: |n\^{}p|\_p $<$= |n|\_p, so delta\_p does not blow up p-adically! The exponential explosion happens exclusively at the Archimedean place ||\_infty (ordinary absolute value in R), where raising a number to the p*-th power turns a linear bound into an exponential wall.
+
+
+
+\section{The Arithmetic Derivative and the Mirror-Image Sum-Rule Defect}
+
+What if we design an integer derivative specifically to save Pillar 1 and Pillar 3 --- keeping |W| tiny at the Archimedean place while preserving the exact Leibniz product rule across all primes simultaneously? This leads uniquely to the classical arithmetic derivative [7, 8].
+
+
+\subsection{Definition 4.1 (Arithmetic Derivative and Universal Wronskian)}
+
+Define n' : Z$>$=\_0  -$>$  Z$>$=\_0 by 0' = 1' = 0, p' = 1 for every prime p, and (xy)' = x'y + xy' for all x, y. By induction on the prime factorization n = prod p\_i\^{}(e\_i),
+
+\begin{quote}
+n' = n  sum (e\_i / p*\_i).  (4.1)
+\end{quote}
+
+For any coprime positive triple a + b = c, define the Universal Arithmetic Wronskian
+
+\begin{quote}
+W\_arith(a, b) = ab' - a'b = ab  (b'/b - a'/a*).  (4.2)
+\end{quote}
+
+
+\subsection{Proposition 4.2 (Archimedean Contraction --- Pillar 3 Rescued!)}
+
+For every integer n $>$= 1, n' $<$= (n log\_2 n) / 2. Consequently, for every coprime triple a + b = c,
+
+\begin{quote}
+|W\_arith(a, b)| / (ab) = |b'/b - a'/a| $<$= (1/2) log\_2 c.  (4.3)
+\end{quote}
+
+Proof. For every prime p $>$= 2, 1/p $<$= (1/2) log\_2 p (with equality uniquely at p = 2, since log\_2 p $>$= 1 and p $>$= 2, while for p $>$= 3 we have p log\_2 p $>$= 3 log\_2 3 $>$ 4.75 $>$ 2). Summing over the prime factorization n = prod p\_i\^{}(e\_i):
+
+\begin{quote}
+n' / n = sum (e\_i / p\_i) $<$= (1/2) sum e\_i log\_2 p\_i = (1/2) log\_2 n.
+\end{quote}
+
+Since a'/a $>$= 0 and b'/b $>$= 0 with max(a, b) $<$ c, their difference satisfies |b'/b - a'/a| $<$= max(a'/a, b'/b) $<$= (1/2) log\_2 c.  
+
+
+\subsection{Theorem 4.3 (Exact Product-Rule Capture, Sum-Rule Defect, and Forced Breakdown)}
+
+Let a + b = c be coprime positive integers, and define the Sum-Rule Defect D\_sum = c' - a' - b'. Then:
+
+1. (Exact Transfer Identity)
+\begin{quote}
+W\_arith(a, b) = (ac' - a'c) - a  D*\_sum.  (4.4)
+\end{quote}
+2. (100\% Capture of Pillar 1) (a/rad(a))  (b/rad(b)) always divides W\_arith(a, b), and c/rad(c) always divides (ac' - a'c*).
+3. (Conditional Collapse to abc) If c/rad(c) ever divided W\_arith(a, b) (equivalently, if c/rad(c) divided D\_sum) with W\_arith(a, b) != 0, then
+\begin{quote}
+c $<$= (1/2)  rad(abc)  log\_2 c,
+\end{quote}
+which immediately implies the abc Conjecture with every eps $>$ 0!
+4. (Corollary --- Forced Non-Divisibility on High-Quality Triples) Whenever W\_arith(a, b) != 0 and
+\begin{quote}
+c / rad(abc) $>$ |b'/b - a'/a| = |W\_arith(a, b)| / (ab),  (4.5)
+\end{quote}
+it is mathematically impossible for c/rad(c) to divide W\_arith(a, b). Thus D\_sum is rigorously forced to destroy divisibility on every sufficiently high-quality abc triple!
+
+Proof.
+1. Substitute b = c - a and b' = c' - a' - D\_sum into W\_arith(a, b) = ab' - a'b:
+\begin{quote}
+a(c' - a' - D\_sum) - a'(c - a) = (ac' - a'c) - a*D\_sum.
+\end{quote}
+2. For every prime power p\^{}m   n (m $>$= 2), formula (4.1) gives n' = m(n/p) + sum\_\{q!=p\} e\_q(n/q). Every term is divisible by p\^{}(m-1), so (n/rad(n))  |  n' for all n. Since a, b are coprime, (a/rad(a)) divides both a and a' (hence W\_arith), and (b/rad(b)) divides both b and b' (hence W\_arith). The identical argument applies to c/rad(c) in ac' - a'c.
+3. If (c/rad(c)) also divides W\_arith(a, b) != 0, coprimality of a, b, c forces (abc/rad(abc))  |  W\_arith(a, b), whence abc/rad(abc) $<$= |W\_arith(a, b)|. Dividing by ab gives c/rad(abc) $<$= |W\_arith(a, b)|/(ab) $<$= (1/2) log\_2 c by Proposition 4.2.
+4. Taking the contrapositive of (3): if c/rad(abc) $>$ |W\_arith(a, b)|/(ab) and W\_arith != 0, then abc/rad(abc) $>$ |W\_arith(a, b)|, so the integer (abc/rad(abc)) cannot divide the nonzero smaller integer W\_arith(a, b). Because (a/rad(a))(b/rad(b)) already divides W\_arith, the missing divisor must lie in c/rad(c).  
+
+Notice the extraordinary elegance of Corollary 4.3(4): the very existence of real high-quality abc triples like Reyssat's 2 + 3\^{}1\^{}0109 = 23\^{}5 (c/rad(abc) = 427.89 vs. |W\_arith|/(ab) = 2.84) proves a priori that the Sum-Rule Defect D\_sum cannot stay divisible by c/rad(c*)!
+
+
+
+\section{Experimental Verification on Six Record abc Triples}
+
+To verify Theorems 3.2, 3.3, and 4.3 empirically to the exact integer, we implemented a standalone, zero-warning C++20 probe (buium\_wronskian.cpp, compiled with clang++ -O3 -std=c++20 -Wall -Wextra on Apple Silicon ARM64).
+
+
+\subsection{5.1 Numerical Safeguards and Exact Evaluation Methodology}
+
+Because Buium's |W\_p(a, b)| reaches 10\^{}(155.5) even on a 7-digit triple like Reyssat's, naive 64-bit or 128-bit integer expansion of a\^{}(p-1) - b\^{}(p-1) overflows instantly. Our probe computes exact p-adic valuations v\_p(W\_p(a, b)) and v\_p(aC\_p(a, b)) without any big-integer blowup by modularly exponentiating modulo ascending prime powers p\^{}k using an overflow-free 128-bit Russian-peasant modular multiplier (mul\_mod\_u128 / mod\_pow\_u128), while computing exact logarithmic magnitudes log\_1\_0|W\_p(a, b)| analytically. Simultaneously, all arithmetic derivatives (a', b', c'), W\_arith(a, b), ac' - a'c, D\_sum, and gcd(|W\_arith|, c/rad(c)) are computed in exact 128-bit signed arithmetic (\_\_int128), with a live assertion confirming W\_arith  ==  (ac' - a'c) - aD\_sum on every triple.
+
+
+\subsection{5.2 Complete Verified Data: Buium's p-Wronskian W\_p(a, b)}
+
+Across all six benchmark coprime triples, every single prediction of Theorems 3.2 and 3.3 matched 100\% exactly:
+
+\begin{verbatim}
+| Triple (*a* + *b* = *c*) | Quality *q* | Prime Power *p*^m   (*a*, *b*, *c*) | Needed *v*_p(*W*_p) >= *m*-1 | Exact *v*_p(*W*_p) | Carry *v*_p(*a***C*_p) (if *p*  |  *c*) | Strip Size *p*^(m-1) | Actual Buium \|*W*_p\| | *p* = 3 Tautology \|*W*_3\|/(*ab*) vs. *c*/rad |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **1. Catalan:** `1 + 2^3 = 3^2` | `1.22629` | 2^3   *b*<br>3^2   *c* | 2<br>1 | **2** [PASS]<br>**1** [PASS] | ---<br>2 | 10^(0.6)<br>10^(0.5) | 10^(1.4)<br>10^(2.2) | 10^(1.32) vs `1.50` |
+| **2. Gen. Fermat:** `2^5 + 7^2 = 3^4` | `1.17572` | 2^5   *a*<br>7^2   *b*<br>3^4   *c* | 4<br>1<br>3 | **4** [PASS]<br>**1** [PASS]<br>**3** [PASS] | ---<br>---<br>4 | 10^(1.2)<br>10^(0.8)<br>10^(1.4) | 10^(4.1)<br>10^(12.5)<br>10^(5.9) | 10^(2.66) vs `1.93` |
+| **3. High-*q* Dyadic:** `3 + 5^3 = 2^7` | `1.42657` | 5^3   *b*<br>**2^7   *c*** | 2<br>**6** | **2** [PASS]<br>**0 [FAIL!]** | ---<br>**0** | 10^(1.4)<br>10^(1.8) | 10^(10.3)<br>10^(4.4) | 10^(3.72) vs `4.27` |
+| **4. High-*q*:** `1 + 2*3^7 = 5^4*7` | `1.56789` | 3^7   *b*<br>5^4   *c* | 6<br>3 | **6** [PASS]<br>**3** [PASS] | ---<br>4 | 10^(2.9)<br>10^(2.1) | 10^(10.4)<br>10^(17.5) | 10^(6.80) vs `20.83` |
+| **5. Reyssat #1:** `2 + 3^1^0*109 = 23^5` | `1.62991` | 3^1^0   *b*<br>**23^5   *c*** | 9<br>4 | **9** [PASS]<br>**4** [PASS] | ---<br>5 | 10^(4.3)<br>**10^(5.4)** | 10^(20.2)<br>**10^(155.5)** | **10^(13.14)** vs `427.89` |
+| **6. Top-2 All-Time:** `11^2 + 3^2*5^6*7^3 = 2^2^1*23` | `1.62599` | 11^2   *a*<br>3^2   *b*<br>5^6   *b*<br>7^3   *b*<br>**2^2^1   *c*** | 1<br>1<br>5<br>2<br>**20** | **1** [PASS]<br>**1** [PASS]<br>**5** [PASS]<br>**2** [PASS]<br>**0 [FAIL!]** | ---<br>---<br>---<br>---<br>**0** | 10^(1.0)<br>10^(0.5)<br>10^(3.5)<br>10^(1.7)<br>10^(6.0) | **10^(85.6)**<br>10^(24.7)<br>10^(39.8)<br>10^(55.0)<br>10^(17.1) | **10^(14.89)** vs `907.86` |
+\end{verbatim}
+
+Key Observations from Table 5.2:
+- On Reyssat's world-record triple (2 + 6,436,341 = 6,436,343), Buium's W\_2\_3 cleanly clears v\_2\_3(W\_2\_3) = 4 because the carry aC\_2\_3 has valuation 5 $>$ 4 --- yet the Archimedean size |W\_2\_3|  \~{}=  10\^{}(155.5) exceeds the captured prime power 23\^{}4  \~{}=  10\^{}(5.4) by 150 full orders of magnitude! Even dropping all the way down to p = 3 gives |W\_3|/(ab)  \~{}=  10\^{}(13.14) against c/rad(abc*) = 427.89.
+- On the Top-2 all-time triple (121 + 48,234,375 = 48,234,496), all four odd primes (11, 3, 5, 7) pass their exact valuation tests (while |W\_1\_1| balloons to 10\^{}(85.6)), and then 2\^{}2\^{}1   c demonstrates Theorem 3.2(3) in dramatic fashion: the odd carry a\^{}2b wipes out all 20 powers of 2 in a single stroke (v\_2(W\_2) = 0 vs. needed 20).
+
+
+\subsection{5.3 Complete Verified Data: Arithmetic-Derivative Wronskian W\_arith(a, b)}
+
+Every identity check W\_arith == (ac' - a'c) - aD\_sum, ((a/rad a)(b/rad b)) | W\_arith, and (c/rad c) | (ac' - a'*c) passed EXACT / YES (100\%) across all six triples:
+
+\begin{verbatim}
+| Triple (*a* + *b* = *c*) | (*a*', *b*', *c*') | *W*_arith(*a*, *b*) | Sum-Rule Defect *D*_sum = *c*' - *a*' - *b*' | \|*W*_arith\|/(*ab*) | *c* / rad(*abc*) | gcd(*W*_arith, *c*/rad(*c*)) | Status on *c*/rad(*c*) |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- | :--- |
+| `1 + 2^3 = 3^2` | `(0, 12, 6)` | `12` | `-6` | `1.5000` | `1.5000` | `3` / `3` | Coincident pass (*c* = 9 boundary) |
+| `2^5 + 7^2 = 3^4` | `(80, 14, 108)` | `-3,472` | `+14` | `2.2143` | `1.9286` | **`1` / `27`** | **BROKEN** by *D*_sum |
+| `3 + 5^3 = 2^7` | `(1, 75, 448)` | `100` | `+372` | `0.2667` | `4.2667` | **`4` / `64`** | **BROKEN** (forced by (4.5)) |
+| `1 + 2*3^7 = 5^4*7` | `(0, 12393, 4125)` | `12,393` | `-8,268` | `2.8333` | `20.8333` | **`1` / `125`** | **BROKEN** (forced by (4.5)) |
+| **Reyssat #1:** `2 + 3^1^0*109 = 23^5` | `(1, 21513519, 1399205)` | `36,590,697` | **`-20,114,315`** | **`2.8425`** | **`427.8914`** | **`1` / `279,841`** | **BROKEN** (forced by (4.5)) |
+| **Top-2:** `11^2 + 3^2*5^6*7^3 = 2^2^1*23` | `(22, 110709375, 508559360)` | `12,334,678,125` | **`+397,849,963`** | **`2.1134`** | **`907.8580`** | **`1` / `1,048,576`** | **BROKEN** (forced by (4.5)) |
+\end{verbatim}
+
+Key Observations from Table 5.3:
+- The smallest triple 1 + 2\^{}3 = 3\^{}2 (W\_arith = 12) sits right on the knife-edge coincidence 1.5000 = 1.5000 where 3  |  12 accidentally holds --- illustrating why tiny examples can deceive naive pattern-matching!
+- The very next triple (2\^{}5 + 7\^{}2 = 3\^{}4) immediately shatters divisibility (gcd = 1 out of 27), and by Reyssat's triple and Top-2, c/rad(abc) exceeds |W\_arith|/(ab) by factors of 150 x  (427.89 vs 2.84) and 430 x  (907.86 vs 2.11) respectively --- leaving literally 1 shared factor out of 279,841 and 1,048,576.
+
+
+
+\section{The No-Free-Lunch Wall and Connections to Modern Arithmetic Geometry}
+
+Synthesizing Sections 2--5 yields the exact three-pillar obstruction map:
+
+\begin{verbatim}
+| Mason--Stothers Structural Pillar | Polynomial *d*/*dt* (C[*t*]) | Buium *p*-Derivation delta_p (Z) | Arithmetic Derivative *n*' (Z) |
+| :--- | :---: | :---: | :---: |
+| **1. Product Rule (*p*^(m-1) capture on *a*, *b*)** | **YES** | **YES** (every *p*) | **YES** (100% globally) |
+| **2. Sum-Rule Transfer (*p*^(m-1) capture on *c*)** | **YES** (*W*(*a*, *b*) = *W*(*a*, *c*)) | Odd *p* **YES**; ***p* = 2 COLLAPSES TO 0** | **BROKEN** by *D*_sum = *c*' - *a*' - *b*' |
+| **3. Archimedean Contraction (\|*W*\|  <<  *ab*)** | **YES** (deg *W* < deg *ab*) | **BROKEN** (\|*W*_p\| ~ *ab***c*^(p-1)/*p*, tautology) | **YES** (\|*W*_arith\|/(*ab*) <= (1/2) log_2 *c*) |
+\end{verbatim}
+
+Why does this compact matrix matter far beyond an elementary exercise? Because every major modern research program on the abc Conjecture is a direct architectural attempt to go around this exact wall:
+
+1. Buium's Arithmetic Jet Spaces (Purely p-adic): Rather than forcing delta\_p into an Archimedean inequality over R, Buium [5, 6] keeps delta\_p inside the p-adic world Z\_p where |n\^{}p|\_p $<$= |n|\_p prevents size explosion, constructing arithmetic differential characters on elliptic curves and abelian varieties that yield sharp p-adic bounds on torsion points (Manin--Mumford) and Heegner points --- though leaving the global Archimedean height bound of abc open.
+2. Szpiro's Conjecture and Frey--Hellegouarch Elliptic Curves: Instead of differentiating the integer a + b = c directly, Frey, Hellegouarch, and Szpiro [10] attach the semistable elliptic curve E : y\^{}2 = x(x - a)(x + b) whose minimal discriminant Delta\_min is proportional to (abc)\^{}2 and whose conductor N is proportional to rad(abc). Replacing the Wronskian with the Faltings height of E translates abc into Szpiro's Inequality |Delta\_min| $<$= C(eps)*N\^{}(6+eps) --- shifting the battlefield from nonexistent integer derivatives to the modular geometry of elliptic curves.
+3. Vojta's Dictionary and Arakelov Geometry: Paul Vojta [11] recognized that the missing Archimedean piece of Mason--Stothers corresponds systematically to Nevanlinna theory (value distribution of holomorphic curves in C), where the role of d/dt at the infinite place infty is played by logarithmic Green's functions and Arakelov intersection metrics on arithmetic surfaces over Spec(Z).
+4. Borger's  \_1 Geometry and Mochizuki's IUT: James Borger [9] showed that equipping a ring with commuting Buium p-derivations delta\_p for all primes p simultaneously (a Lambda-ring structure) is the precise algebraic meaning of descending from Spec(Z) to the mythical "field with one element"  \_1 --- attempting to recover a base field below Z analogous to C below C[t]. Separately, Shinichi Mochizuki's Inter-universal Teichmuller Theory (IUT) seeks to decouple the additive and multiplicative structures of Z (Theorem 2.2) across distinct "Hodge theaters" linked by logarithmic theta-links; however, following the 2018 critique by Scholze and Stix [12], the global mathematical community does not regard the proof of abc via IUT as established, and the conjecture remains officially open as of December 2026.
+
+
+
+\section{Next Frontiers for Monograph Series IV}
+
+Having mapped both the computational frontier (Papers I--II) and the algebraic Wronskian wall (Paper III), three concrete, high-leverage next steps emerge naturally:
+
+1. The Frey--Szpiro Elliptic-Curve Probe (Moving from Wronskians to Conductors \& Faltings Heights): Build a native C++20 Frey-curve analyzer that takes our complete 34-triple abc census (c $<$= 10\^{}9, q $>$= 1.40) from Paper II plus Reyssat's and Top-2 triples, computes each Frey curve's exact minimal discriminant Delta\_min, Tate-algorithm conductor N, Szpiro ratio sigma = ln|Delta\_min| / ln N, and Archimedean real period / Faltings height via the Arithmetic-Geometric Mean (AGM) --- letting us measure directly how the elliptic-curve bridge converts the broken Wronskian into a smooth Archimedean height inequality!
+2. Quantifying the Arithmetic-Derivative Defect D\_sum Across 100,000+ Triples: Measure the empirical statistical distribution of v\_p(D\_sum) and the defect ratio |D\_sum| / (c log c) across our abc census and random coprime triples, testing whether extreme-q triples display anomalously structured Sum-Rule Defects (e.g., systematically negative D\_sum when c is a pure prime power of a large prime like 23\^{}5 vs. positive D\_sum when c is dyadic like 2\^{}2\^{}1).
+3. Interactive Visual Explainer of the Three-Pillar Wall: Build a live interactive visualizer comparing polynomial W(a, b), Buium W\_p(a, b), and W\_arith(a, b) side-by-side so any reader can dial prime powers of a, b, c and watch the p = 2 carry collapse, the 10\^{}(155) Archimedean explosion, and the D\_sum breakdown happen in real time.
+
+
+
+\section{References}
+
+1. Stothers, W. W. (1981). Polynomial identities and Hauptmoduln. Quarterly Journal of Mathematics (Oxford), 32(3), 349--370.
+2. Mason, R. C. (1984). Diophantine Equations over Function Fields. London Mathematical Society Lecture Note Series, Vol. 96, Cambridge University Press.
+3. Masser, D. W. (1985). Open problems. In Proceedings of the Symposium on Analytic Number Theory (ed. W. W. L. Chen), Imperial College, London.
+4. Oesterle, J. (1988). Nouvelles approches du "theoreme" de Fermat. Seminaire Bourbaki, Expose 694, Asterisque 161--162, 165--186.
+5. Buium, A. (1995). Differential characters of abelian varieties over p-adic fields. Inventiones Mathematicae, 122(2), 309--340.
+6. Buium, A. (2005). Arithmetic Differential Equations. Mathematical Surveys and Monographs, Vol. 118, American Mathematical Society.
+7. Barbeau, E. J. (1961). Remarks on an arithmetic derivative. Canadian Mathematical Bulletin, 4(2), 117--122.
+8. Ufnarovski, V., \&  hlander, B. (2003). How to differentiate a number. Journal of Integer Sequences, 6(3), Article 03.3.4.
+9. Borger, J. (2009). Lambda-rings and the field with one element. Preprint, arXiv:0906.3146.
+10. Szpiro, L. (1981). Seminaire sur les pinceaux de courbes de genre au moins deux. Asterisque 86, Societe Mathematique de France.
+11. Vojta, P. (1987). Diophantine Approximations and Value Distribution Theory. Lecture Notes in Mathematics, Vol. 1239, Springer-Verlag.
+12. Scholze, P., \& Stix, J. (2018). Why abc is still a conjecture. Commentary on Inter-universal Teichmuller Theory.
+13. SVH ---  The Philosophers (2026). Complex-Plane Infinite Descent and 2\^{}8-Slot Modular Cube Sieving for the Beal Conjecture. Companion SVH Monograph I (./ Complex-Plane Infinite Descent and 256-Slot Modular Cube Sieving for the Beal Conjecture (Academic Paper).md).
+14. SVH ---  The Philosophers (2026). The abc--Hall--Fermat--Catalan Frontier: Exact Radical-Bounding Sieving, Billion-Cube Gap Discovery, and Hyperbolic Search Engines. Companion SVH Monograph II (./ The abc--Hall--Fermat-Catalan Frontier - Multi-Conjecture Radical Sieving and Hyperbolic Discovery Engine (Academic Paper).md).
+15. Reproducible C++20 source code and exact integer verification harness: ~/Downloads/beal-mesh-engine/buium\_wronskian.cpp.
+
+
+  The Silver Horses ride on.
+
+\end{document}

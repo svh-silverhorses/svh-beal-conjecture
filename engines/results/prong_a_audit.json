@@ -1,0 +1,134 @@
+{
+  "beal_3411_unconditional": {
+    "total_twist_pairs": 40,
+    "killed_unconditionally": 24,
+    "remaining_cm_pairs": 10,
+    "remaining_noncm_pairs": 6,
+    "newly_killed_pairs": [
+      "27a1^(-1)",
+      "27a1^(+3)"
+    ],
+    "theorem_4_div_A": "4|A => 11|AB forced, 3 nmid B, ONLY 27a1^(-2,+6), q|C => q==1(3) or -1(11), Im(rho) in N_ns(11)",
+    "theorem_3_div_B": "3|B => 11|AB forced, 4 nmid A, ONLY 288a1, q|C => q==1(4) or -1(11), Im(rho) in N_ns(11)",
+    "theorem_forced_signs": "3|A => t3=-1; 3 nmid ABC => t3=+1; 2||A => c==1(8), f2=6 (kills 864a1^(-3) & 864c1^(+1) on 2||A)",
+    "noncm_6_matrix": [
+      {
+        "curve": "864a1^(+2)",
+        "f2": 6,
+        "t3": 1,
+        "allows_2_parallel_A": true,
+        "allowed_2adic_branch": "2||A or (2|B, c==3 mod 4)"
+      },
+      {
+        "curve": "864a1^(-3)",
+        "f2": 5,
+        "t3": 1,
+        "allows_2_parallel_A": false,
+        "allowed_2adic_branch": "2|B & c==1 mod 4 ONLY (2||A KILLED!)"
+      },
+      {
+        "curve": "864b1^(+2)",
+        "f2": 6,
+        "t3": -1,
+        "allows_2_parallel_A": true,
+        "allowed_2adic_branch": "2||A or (2|B, c==3 mod 4)"
+      },
+      {
+        "curve": "864b1^(-6)",
+        "f2": 6,
+        "t3": -1,
+        "allows_2_parallel_A": true,
+        "allowed_2adic_branch": "2||A or (2|B, c==3 mod 4)"
+      },
+      {
+        "curve": "864c1^(+1)",
+        "f2": 5,
+        "t3": -1,
+        "allows_2_parallel_A": false,
+        "allowed_2adic_branch": "2|B & c==1 mod 4 ONLY (2||A KILLED!)"
+      },
+      {
+        "curve": "864c1^(+2)",
+        "f2": 6,
+        "t3": -1,
+        "allows_2_parallel_A": true,
+        "allowed_2adic_branch": "2||A or (2|B, c==3 mod 4)"
+      }
+    ]
+  },
+  "z0_11_exact_cover": {
+    "bielliptic_equation": "W^2 = u^6 + 60*u^4 + 504*u^2 + 1188",
+    "prym_curve": "E_396: W^2 = X^3 + 60*X^2 + 504*X + 1188",
+    "prym_conductor": 396,
+    "L_E396_1": 1.7632679755,
+    "fe_err": 4.440892098500626e-16,
+    "kolyvagin_rank": 0,
+    "prym_torsion": "Z/3Z = {O, (-8, +22), (-8, -22)}",
+    "Z0_11_Q_points": "Cusps only {inf+, inf-} (PROVED UNCONDITIONALLY!)",
+    "Y0_11_Q_points": "Cusps only (PROVED UNCONDITIONALLY!)"
+  },
+  "x_ns_plus_11": {
+    "cremona": "121b1",
+    "model": "y^2 + y = x^3 - x^2 - 7x + 10",
+    "rank": 1,
+    "generator": "(4, 5)",
+    "g_2311_cover": 7,
+    "g_beal_cover": 43,
+    "mw_multiples": [
+      {
+        "n": 1,
+        "x": "4",
+        "y": "5",
+        "naive_ht": 1.386
+      },
+      {
+        "n": 2,
+        "x": "2",
+        "y": "0",
+        "naive_ht": 0.693
+      },
+      {
+        "n": 3,
+        "x": "5/4",
+        "y": "7/8",
+        "naive_ht": 1.609
+      },
+      {
+        "n": 4,
+        "x": "-2",
+        "y": "3",
+        "naive_ht": 0.693
+      },
+      {
+        "n": 5,
+        "x": "-8/9",
+        "y": "-118/27",
+        "naive_ht": 2.197
+      },
+      {
+        "n": 6,
+        "x": "25/16",
+        "y": "-85/64",
+        "naive_ht": 3.219
+      },
+      {
+        "n": 7,
+        "x": "368/169",
+        "y": "-2787/2197",
+        "naive_ht": 5.908
+      },
+      {
+        "n": 8,
+        "x": "326/49",
+        "y": "-5188/343",
+        "naive_ht": 5.787
+      },
+      {
+        "n": 9,
+        "x": "4789/100",
+        "y": "326937/1000",
+        "naive_ht": 8.474
+      }
+    ]
+  }
+}

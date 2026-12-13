@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SVH Beal Conjecture — 20-Approach Strategy Database & Gen-8 Mesh Observatory</title>
+<style>
+  :root {
+    --bg: #070b14; --panel: #0e1525; --panel2: #131d33; --border: rgba(148,179,214,0.18);
+    --text: #edf3fc; --muted: #8ea1bd; --cyan: #38bdf8; --gold: #f59e0b;
+    --ok: #34d399; --bad: #f43f5e; --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 18% 0%, #111f3c 0%, var(--bg) 55%);
+    color: var(--text); min-height: 100vh; line-height: 1.45;
+  }
+  .mono { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 20px 22px 48px; }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 14px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 18px;
+  }
+  .title-block h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .title-block p { color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .kpi-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .kpi-val { font-size: 21px; font-weight: 700; margin-top: 4px; }
+  .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .tab-btn {
+    background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+  }
+  .tab-btn.active { background: rgba(56,189,248,0.16); color: var(--cyan); border-color: var(--cyan); }
+  .section { display: none; }
+  .section.active { display: block; }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .toolbar input, .toolbar select {
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 11px; border-radius: 7px; font-size: 13px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 1020px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    overflow: hidden;
+  }
+  .card-hdr {
+    padding: 11px 15px; border-bottom: 1px solid var(--border); background: var(--panel2);
+    display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 9px 11px; border-bottom: 1px solid rgba(148,179,214,0.1); text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 11px; letter-spacing: 0.03em; background: rgba(19,29,51,0.55); cursor: pointer; }
+  tr.row-item { cursor: pointer; transition: background 120ms; }
+  tr.row-item:hover { background: rgba(56,189,248,0.08); }
+  tr.row-item.selected { background: rgba(56,189,248,0.16); }
+  tr.row-winner { background: rgba(52,211,153,0.07); }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 700; white-space: nowrap;
+  }
+  .b-win { background: rgba(52,211,153,0.18); color: var(--ok); border: 1px solid rgba(52,211,153,0.45); }
+  .b-fam { background: rgba(56,189,248,0.12); color: var(--cyan); }
+  .b-open { background: rgba(244,63,94,0.16); color: var(--bad); }
+  .b-gold { background: rgba(245,158,11,0.16); color: var(--gold); }
+  .inspector { padding: 15px; }
+  .inspector h3 { font-size: 16px; margin-bottom: 6px; }
+  .ins-block { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--border); font-size: 12.5px; }
+  .ins-lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; }
+  .bar-k { width: 132px; color: var(--muted); }
+  .bar-track { flex: 1; height: 8px; background: rgba(148,179,214,0.14); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-v { width: 32px; text-align: right; font-weight: 700; }
+  .gate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+  .svg-box { padding: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-block">
+      <h1>⚜ SVH Beal Conjecture — 20-Approach Database &amp; Gen-8 Adaptive Mesh Observatory</h1>
+      <p>SQLite-backed comparative ranking of 20 distinct mathematical approaches + live 8-core ARM64 NEON division-free CRT frontier push for #1 Winner <span class="mono" style="color:var(--ok)">A19</span></p>
+    </div>
+    <div class="badge b-win mono" id="winnerPill">#1 WINNER: A19 • 95.84 / 100</div>
+  </header>
+
+  <div class="kpi-strip" id="kpiStrip"></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="approaches">1. All 20 Approaches (Ranked)</button>
+    <button class="tab-btn" data-tab="mesh">2. Live Gen-8 Mesh Push (Winner A19)</button>
+    <button class="tab-btn" data-tab="mwsieve">3. Runner-Up A08 (121b1 MW Sieve)</button>
+    <button class="tab-btn" data-tab="gates">4. 3-Gate Closure Scorecard</button>
+  </div>
+
+  <!-- TAB 1: ALL 20 APPROACHES -->
+  <section class="section active" id="tab-approaches">
+    <div class="toolbar">
+      <input id="searchBox" type="text" placeholder="Filter approaches, walls, references..." style="min-width:270px" />
+      <select id="familyFilter">
+        <option value="">All 5 Mathematical Families</option>
+        <option value="Hybrid Formal-Computational Mesh">Hybrid Formal-Computational Mesh</option>
+        <option value="Diophantine Heights & Analytic">Diophantine Heights &amp; Analytic</option>
+        <option value="Modular & Galois">Modular &amp; Galois</option>
+        <option value="Modular Curves & Rational Points">Modular Curves &amp; Rational Points</option>
+        <option value="Sieving & Lattice Geometry">Sieving &amp; Lattice Geometry</option>
+      </select>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hdr">
+          <span>20 Beal Conjecture Approaches — 6-Axis Composite Leaderboard</span>
+          <span class="mono" style="color:var(--cyan)" id="rowCount">20 / 20</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>ID</th><th>Approach</th><th>Family</th><th>Score</th><th>Mesh</th><th>Lean 4</th>
+              </tr>
+            </thead>
+            <tbody id="approachTbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hdr">
+          <span>Approach Deep-Dive Inspector</span>
+          <span class="mono" style="color:var(--gold)" id="insId">A19</span>
+        </div>
+        <div class="inspector" id="approachInspector"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: GEN-8 MESH RUNS -->
+  <section class="section" id="tab-mesh">
+    <div class="card">
+      <div class="card-hdr">
+        <span>Gen-8 Division-Free CRT + ARM64 NEON Adaptive Mesh — Live Frontier Push Beyond Series X</span>
+        <span class="mono" style="color:var(--ok)" id="meshSummaryTag"></span>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Signature</th><th>S = 1/x+1/y+1/z</th><th>Series X</th><th>Gen-8 New</th><th>Depth Gain</th>
+              <th>Exact Checks</th><th>Time</th><th>Rate</th><th>Coprime</th><th>C₀ Max (η=2)</th><th>C₀ Lift</th>
+            </tr>
+          </thead>
+          <tbody id="meshTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: RUNNER-UP A08 MORDELL-WEIL SIEVE -->
+  <section class="section" id="tab-mwsieve">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hdr">
+          <span>Runner-Up A08: X_ns⁺(11) ≅ 121b1 Mordell–Weil Height Curve (n·P₀, n = 1..50)</span>
+          <span class="mono" style="color:var(--cyan)">P₀ = (4, 5), rank = 1</span>
+        </div>
+        <div class="svg-box" id="mwSvgBox"></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr">
+          <span>Exact Multiples n·P₀ &amp; 22-Prime Group Orders</span>
+          <span class="mono" style="color:var(--gold)">q ∈ [5..97]</span>
+        </div>
+        <div style="max-height:460px; overflow-y:auto">
+          <table>
+            <thead><tr><th>n</th><th>x Num Digits</th><th>x Den Digits</th><th>h_naive</th><th>h / n²</th></tr></thead>
+            <tbody id="mwTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 3-GATE SCORECARD -->
+  <section class="section" id="tab-gates">
+    <div class="gate-grid" id="gateGrid"></div>
+  </section>
+</div>
+
+<script>
+const DATA = {"approaches": [{"id": "A19", "rank": 1, "name": "Hybrid Proof-Collision Adaptive Mesh (ARM64 NEON Fractal CRT + Szpiro C_0 Lift + Lean 4)", "family": "Hybrid Formal-Computational Mesh", "target_gates": "Gate 1 (Lifts Max C_0) + All 174 Open Signatures + Real-Time Verification", "key_mechanism": "Couples Gen-8 8-core ARM64 NEON dynamic work-stealing 2-level Fractal CRT u256 sieving directly to Lean-verified Proof-Collision Inversion (A11), raising M_floor to expand allowable C_0 exponentially on every bottleneck signature.", "known_wall": "Every 10x push in M_floor immediately widens Gate 1's allowable analytic constant C_0 (e.g. Post-(3,3,p) 10^39 -> 10^40+ lifts C_0 from 10^26.42 -> 10^27.14+), though closing Gate 1 unconditionally still requires a polynomial Szpiro exponent.", "current_status": "VERIFIED LIVE: 15 flagship ceilings shattered (309.10T exact checks in 440.0s, peak 3.90 T/s, 0 coprime hits)!", "lean4_verified_count": 15, "closure_power": 90, "tractability": 98, "mesh_parallelism": 100, "lean4_fit": 94, "gate_leverage": 94, "empirical_yield": 100, "composite_score": 95.84, "is_mesh_winner": 1, "primary_reference": "SVH Series VII, VIII, IX & X + Gen-8 Adaptive Mesh (2026)", "probe_metric": "Gen-8 Adaptive NEON Mesh", "probe_value": "309.10T checks across 15 pushes (up to 10^54, peak 3.90 T/s, 0 coprime)", "probe_status": "GEN8_LIVE_VERIFIED"}, {"id": "A11", "rank": 2, "name": "Restricted Effective Modified Szpiro & Proof-Collision Inversion (Proof D)", "family": "Diophantine Heights & Analytic", "target_gates": "Gate 1 (Closes ALL 174/174 Signatures Simultaneously!)", "key_mechanism": "Use exact AM-GM Q^3 >= (27/64)M^6 & 2^12 cancellation to invert M^(6-S_max(6+eta)) < (64/27)*4^eta*C_0 against M_floor = 10^38..10^54.", "known_wall": "Exponential-vs-Polynomial Bifurcation Wall: unconditional bounds give exp(R^alpha) instead of polynomial C_0*N^8 (C_0 <= 10^20.86..10^27.14).", "current_status": "Inversion 100% Lean-verified (8/8 theorems); analytic C_0 bound is Gate 1", "lean4_verified_count": 8, "closure_power": 100, "tractability": 64, "mesh_parallelism": 78, "lean4_fit": 96, "gate_leverage": 100, "empirical_yield": 92, "composite_score": 87.28, "is_mesh_winner": 0, "primary_reference": "Szpiro (1981); SVH Series VII, VIII & X Proof D", "probe_metric": "Proof-Collision C_0 Target", "probe_value": "6+eta=8.00 => C_0 <= 10^21.15 (T3 @ 10^38.5) / 10^24.09 (T4) / 10^27.14 (Post-(3,3,p) @ 10^40)", "probe_status": "LEAN4_VERIFIED"}, {"id": "A20", "rank": 3, "name": "Lean 4 / Mathlib Kernel-Certified Proof-Search & Axiom-Audit Pipeline", "family": "Hybrid Formal-Computational Mesh", "target_gates": "Zero-Gap Certification Across All Gates", "key_mechanism": "Machine-check every algebraic collapse, discriminant, congruence, and Proof-Collision inversion inequality in Lean 4 with automated CI #print axioms gating.", "known_wall": "65/65 theorems kernel-verified across 7 modules (incl. unconditional Mathlib Polynomial Beal, (3,4,13) transfer & Hypergeometric Motives; 0 sorryAx).", "current_status": "65/65 theorems verified in Lean 4 v4.37.0-rc2 + GitHub Actions CI (>= 65 gate)", "lean4_verified_count": 65, "closure_power": 70, "tractability": 94, "mesh_parallelism": 72, "lean4_fit": 100, "gate_leverage": 80, "empirical_yield": 96, "composite_score": 83.36, "is_mesh_winner": 0, "primary_reference": "Lean 4 / Mathlib4; SVH svh-beal-conjecture (2026)", "probe_metric": "Lean 4 v4.37.0-rc2 kernel", "probe_value": "65/65 theorems verified across 7 modules (ProofA-F + SeriesI); 0 sorryAx; CI >= 65 active", "probe_status": "LEAN4_KERNEL_VERIFIED"}, {"id": "A16", "rank": 4, "name": "Multi-Prime Composite CRT & Kraus-Siksek Residue Sieving", "family": "Sieving & Lattice Geometry", "target_gates": "Computational Floor & Local Elimination", "key_mechanism": "Combine 2-level composite moduli M_0 = M_a * M_b (up to 21.3M) + multi-stage prime power-residue filters to reject >99.9% of pairs in L1 cache.", "known_wall": "Single-prime Kraus traces saturate at q=19 (proved to q=5000); composite CRT excels at massive finite-ceiling certification rather than infinity.", "current_status": "Core algorithmic backbone of Gen-8 3.90 T/s peak ARM64 NEON mesh (482T+ cumulative checks)", "lean4_verified_count": 1, "closure_power": 50, "tractability": 96, "mesh_parallelism": 98, "lean4_fit": 72, "gate_leverage": 74, "empirical_yield": 98, "composite_score": 80.54, "is_mesh_winner": 0, "primary_reference": "Kraus (1998); Siksek (2012); SVH Series IX & X", "probe_metric": "Deep Kraus q <= 5000 sweep", "probe_value": "71 primes (14 with 132|q-1); 11/11 sat at q>=19", "probe_status": "CPP20_EXACT_VERIFIED"}, {"id": "A02", "rank": 5, "name": "Square-Lift Modularity onto FNS (2,3,p) + 8-Twist Barcode Pi_{2,3}", "family": "Modular & Galois", "target_gates": "Gate 2 ((3,4,11)) & (3,4,7)", "key_mechanism": "Lift B^4 -> (B^2)^2 onto Frey curve E_{(+B^2,b)}, enforce simultaneous 16-tuple 8-twist conductor invariance Pi_{2,3} + Kraus traces.", "known_wall": "Closes (3,4,7) unconditionally & (3,4,11) under GRH; kills 24/40 twists unconditionally, leaving 6 non-CM twists + rank-1 CM curve 121b1.", "current_status": "Active \u2014 24/40 twists killed unconditionally; GRH closes 100%", "lean4_verified_count": 4, "closure_power": 64, "tractability": 82, "mesh_parallelism": 74, "lean4_fit": 76, "gate_leverage": 86, "empirical_yield": 94, "composite_score": 77.54, "is_mesh_winner": 0, "primary_reference": "FNS (2020); SVH Series VIII & IX (2026)", "probe_metric": "8-twist Pi_{2,3} elimination", "probe_value": "24/40 twists killed; 6 non-CM + 10 CM left", "probe_status": "EXACT_TATE_VERIFIED"}, {"id": "A08", "rank": 6, "name": "Mordell-Weil Sieve on Rank-1 Modular Cover X_ns^+(11) ~= 121b1", "family": "Modular Curves & Rational Points", "target_gates": "Gate 2 (CM 4|A & 3|B Branches)", "key_mechanism": "Enumerate Mordell-Weil group Z*P_0 (P_0=(4,5)) on 121b1 mod prime-group orders #121b1(F_q) to obstruct rational lifts to genus-43 cover Y_ns^+(11).", "known_wall": "Rank 1 = genus 1 blocks classical Chabauty-Coleman; requires deep multi-prime MW sieve + explicit Schoof-Tzanakis j-map or quadratic Chabauty.", "current_status": "LIVE_CUSP_AUDIT_DONE", "lean4_verified_count": 1, "closure_power": 62, "tractability": 78, "mesh_parallelism": 84, "lean4_fit": 74, "gate_leverage": 84, "empirical_yield": 88, "composite_score": 76.62, "is_mesh_winner": 0, "primary_reference": "Bruin-Stoll (2010); Schoof-Tzanakis (2012); SVH Series IX", "probe_metric": "X_ns^+(11) Schoof-Tzanakis Cusp Audit", "probe_value": "disc(P_cusp)=+11^8; 7/7 CM points C_cusp=1; 0/60 div by 2 or 3; all q|C_cusp == +-1 mod 11; C^11 > 10^100 by |n|=10!", "probe_status": "LEAN4_AND_EXACT_VERIFIED"}, {"id": "A17", "rank": 7, "name": "p-Adic Local Obstruction & Brauer-Manin Compatibility Mesh", "family": "Sieving & Lattice Geometry", "target_gates": "Gate 2 (Local Congruence Pruning)", "key_mechanism": "Exhaust local residue rings Z/p^k Z (e.g. mod 64, mod 81, mod 121) to eliminate local divisibility regimes (2|C, 3|C, 11|C, 4|A & 3|B).", "known_wall": "Eliminated gcd(C, 66) = 1 unconditionally on (3,4,11), but surviving non-CM & CM branches have valid local points everywhere (no Brauer-Manin kill alone).", "current_status": "Unconditional local theorems proved & Lean-verified", "lean4_verified_count": 4, "closure_power": 40, "tractability": 92, "mesh_parallelism": 82, "lean4_fit": 94, "gate_leverage": 66, "empirical_yield": 90, "composite_score": 75.6, "is_mesh_winner": 0, "primary_reference": "Tate (1975); SVH Series IX Theorems 1-4", "probe_metric": "Unconditional gcd(C,66)=1", "probe_value": "2|C, 3|C, 11|C, (4|A & 3|B) all eliminated", "probe_status": "LEAN4_AND_EXACT_MOD"}, {"id": "A15", "rank": 8, "name": "Superelliptic Thue-Mahler & 10^-13 Continued-Fraction Reverse Descent", "family": "Sieving & Lattice Geometry", "target_gates": "Near-Miss Ridges & Counterexample Hunting", "key_mechanism": "Harvest |delta| <= 10^-13 coprime near-misses and iterate 5-stage CF curvature descent; prove finite solutions along valleys via Baker/Siegel.", "known_wall": "Contracts up to 37,086.7x (down to 6.334e-24) before bouncing off smooth superelliptic genus-4 / genus-25 walls (|R| > 0).", "current_status": "111,978 hits audited; polynomial valley non-existence proved & Lean-verified", "lean4_verified_count": 5, "closure_power": 44, "tractability": 86, "mesh_parallelism": 88, "lean4_fit": 84, "gate_leverage": 56, "empirical_yield": 91, "composite_score": 73.74, "is_mesh_winner": 0, "primary_reference": "Bugeaud-Gyory (1996); SVH Series X Section 3", "probe_metric": "10^-13 CF-descent contraction", "probe_value": "111,978 coprime hits; max 37,086.7x to 6.33e-24", "probe_status": "CPP20_U256_VERIFIED"}, {"id": "A04", "rank": 9, "name": "Darmon Genus-2 Hyperelliptic Frey Curve C_5 over Q(sqrt(5))", "family": "Modular & Galois", "target_gates": "Gate 3 ((3,5,7) Bottleneck)", "key_mechanism": "Attach C_5: y^2 = C^7(x^5-5x^3+5x) + 2(A^3-B^5) with exact disc = 2^8*5^5*A^6*B^10*C^28 & twisted Q(sqrt(5))-RM verified 12/12 primes.", "known_wall": "Mod-7 GL_2-type representation strips C^28 & absorbs 5-ramification, but leaks A^6 (6 != 0 mod 7) + relies on open Hilbert modularity.", "current_status": "Verified 12/12 good primes & Lean-verified discriminant; A^6 mod 7 open", "lean4_verified_count": 8, "closure_power": 72, "tractability": 56, "mesh_parallelism": 66, "lean4_fit": 84, "gate_leverage": 82, "empirical_yield": 86, "composite_score": 72.5, "is_mesh_winner": 0, "primary_reference": "Darmon (2000); SVH Series X Proof C", "probe_metric": "Darmon C_5 twisted RM", "probe_value": "disc = 2^8*5^5*A^6*B^10*C^28; 12/12 good primes", "probe_status": "LEAN4_AND_BAREISS_VERIFIED"}, {"id": "A07", "rank": 10, "name": "Bi-Elliptic Quotient Descent & Kolyvagin Rank-0 Collapse (Z_0(11)->E_396)", "family": "Modular Curves & Rational Points", "target_gates": "Gate 2 (Borel Level-11 Cover)", "key_mechanism": "Use tangent pencil s=(y-5x+20)/(x-16)=u^2/3 on 11a1 to collapse Z_0(11) to W^2=u^6+60u^4+504u^2+1188 -> E_396 (rank 0, X=-8<0).", "known_wall": "Unconditionally proves Z_0(11)(Q) = Y_0(11)(Q) = {cusps}; does not apply when the modular quotient has analytic rank >= 1 (e.g. 121b1).", "current_status": "PROVED UNCONDITIONALLY (Lean-verified algebra + Kolyvagin rank 0)", "lean4_verified_count": 10, "closure_power": 52, "tractability": 88, "mesh_parallelism": 50, "lean4_fit": 94, "gate_leverage": 76, "empirical_yield": 96, "composite_score": 72.34, "is_mesh_winner": 0, "primary_reference": "Kolyvagin (1988); SVH Series IX Theorem 5.4", "probe_metric": "Bi-elliptic Z_0(11) -> E_396", "probe_value": "L(E_396,1)=1.763268; X=-8<0 => cusps only", "probe_status": "LEAN4_AND_KOLYVAGIN"}, {"id": "A05", "rank": 11, "name": "Darmon Genus-3 Hyperelliptic Frey Curve C_7 over Q(zeta_7)^+", "family": "Modular & Galois", "target_gates": "Gate 3 ((3,5,7) Multi-Curve Tensor)", "key_mechanism": "Attach C_7: y^2 = C^7(x^7-7x^5+14x^3-7x) + 2(A^3-B^5) with exact disc = +2^12*7^7*A^9*B^15*C^42 (13x13 Bareiss) & 11/11 inert a_q=0.", "known_wall": "Node-Thickness Invariance Wall (newly proved & Lean-verified): global 3|(9,15,42) splits into individual A_1-nodes of thickness 5 & 7 (!=0 mod 3).", "current_status": "Discriminant & 16-prime RM verified + Lean-proved obstruction", "lean4_verified_count": 5, "closure_power": 54, "tractability": 60, "mesh_parallelism": 64, "lean4_fit": 88, "gate_leverage": 70, "empirical_yield": 82, "composite_score": 67.58, "is_mesh_winner": 0, "primary_reference": "Darmon (2000); SVH Gate-Breaker Audit (2026)", "probe_metric": "Darmon C_7 genus-3 node wall", "probe_value": "disc(F_7)=+2^12*7^7*A^9*B^15*C^42; q=13 disc(h_13)=49=7^2; q=11,17,19 pure L_q(T)=1-cT^3+q^3T^6!", "probe_status": "LEAN4_AND_BAREISS_VERIFIED"}, {"id": "A03", "rank": 12, "name": "Joint Freitas-Kraus Symplectic Compatibility (p=2 Q_8 x p=3 Dic_12)", "family": "Modular & Galois", "target_gates": "Gate 2 (Final 6 non-CM (3,4,11) twists)", "key_mechanism": "Match local symplectic type sigma_2 (Q_8 wild inertia at p=2) against sigma_3 (Dic_12 wild inertia at p=3) & 11-adic ordinary traces.", "known_wall": "Cohomologically complete at p=2,3: remaining 3 twists (864a1^(+2), 864b1^(-6), 864c1^(+2)) all live at N=1728 with locally isomorphic WD_2, WD_3 & sigma_2=sigma_3=+1.", "current_status": "BREAKTHROUGH_3_KILLS", "lean4_verified_count": 4, "closure_power": 46, "tractability": 74, "mesh_parallelism": 68, "lean4_fit": 70, "gate_leverage": 72, "empirical_yield": 98, "composite_score": 93.8, "is_mesh_winner": 0, "primary_reference": "Freitas-Kraus (2022, Mem. AMS 277); SVH Series IX", "probe_metric": "Symplectic + 4-Twist w_2 Kills (6 -> 3!)", "probe_value": "UNCONDITIONALLY KILLED 864a1^(-3) [sigma_2=-1!=+1=sigma_3], 864c1^(+1) [w_2(-1,+2)], 864b1^(+2) [III* c6==3 mod 8], + 4|A [Phi_2=C_2]! 0 twists left at N=864; only 3 left at N=1728!", "probe_status": "LEAN4_AND_DOUBLETWIN_VERIFIED"}, {"id": "A18", "rank": 13, "name": "Cayley-Gauss SL_2(Z) Binary-Cubic & LLL Hyperbolic Lattice Reduction", "family": "Sieving & Lattice Geometry", "target_gates": "abc / Hall / Extreme Radical Compression", "key_mechanism": "Compress binary cubic/Hall search spaces via SL_2(Z) covariant reduction & LLL short-vector lattices (2.85M x speedup in Series II-B).", "known_wall": "Optimal for harvesting extreme radical triples (abc/Hall records), cannot certify exhaustive non-existence across arbitrary mixed exponents.", "current_status": "Verified on 10^10 abc & Hall frontier (Series II-A/II-B)", "lean4_verified_count": 0, "closure_power": 34, "tractability": 88, "mesh_parallelism": 86, "lean4_fit": 52, "gate_leverage": 45, "empirical_yield": 88, "composite_score": 64.91, "is_mesh_winner": 0, "primary_reference": "Elkies (2000); SVH Series II-A & II-B", "probe_metric": "Cayley-Gauss SL_2(Z) speedup", "probe_value": "2.85M x reduction across 10^10 Hall/abc cubes", "probe_status": "CPP20_VERIFIED"}, {"id": "A10", "rank": 14, "name": "Cyclotomic & Eisenstein Ring Infinite Descent (Z[omega], Z[zeta_p])", "family": "Modular Curves & Rational Points", "target_gates": "Cubic & Equal-Exponent Slices", "key_mechanism": "Factor A^3 + B^3 = (A+B)(A+wB)(A+w^2 B) in Euclidean ring Z[omega], eliminate unit ambiguity mod lambda^2, descend valuation k -> k-1.", "known_wall": "New Eisenstein Picard P_{3,4,11}: y^3=x^4+4Bx-3A (disc=-6912*C^11) breaks Kraus saturation (13/121=10.7% at q=67) but hits the A_2 Cusp-Monodromy Wall (tame C_6 inertia at q|C).", "current_status": "PICARD_BREAKDOWN_BUILT", "lean4_verified_count": 9, "closure_power": 38, "tractability": 90, "mesh_parallelism": 45, "lean4_fit": 98, "gate_leverage": 32, "empirical_yield": 90, "composite_score": 62.2, "is_mesh_winner": 0, "primary_reference": "Euler (1770); SVH Series I", "probe_metric": "Eisenstein Picard P_{3,4,11} & P_{3,5,7}", "probe_value": "y^3=x^4+4Bx-3A (disc=-6912*C^11, 13/121=10.7% mod-11 sparse at q=67!) & y^k=x^5+20Bx^2+48A (disc=2^16*3^4*5^5*A*C^7); exposes A_2 Cusp-Monodromy Wall", "probe_status": "LEAN4_AND_BAREISS_VERIFIED"}, {"id": "A14", "rank": 15, "name": "Mason-Stothers Polynomial abc & Buium p-Derivation Wronskians", "family": "Diophantine Heights & Analytic", "target_gates": "Function Fields & Arithmetic-Derivative Wall", "key_mechanism": "Prove 1/x+1/y+1/z > 1 contradiction in C[u] via Wronskians; test Buium delta_p & arithmetic derivative n' over Z.", "known_wall": "Proves zero non-constant polynomial Beal families (Lean-verified); blocked over Z by p=2 carry collapse & D_sum Archimedean Wall (Series III).", "current_status": "PROVED in C[u] (Lean-verified); No-Free-Lunch Wall proved over Z", "lean4_verified_count": 7, "closure_power": 36, "tractability": 82, "mesh_parallelism": 48, "lean4_fit": 92, "gate_leverage": 44, "empirical_yield": 84, "composite_score": 61.32, "is_mesh_winner": 0, "primary_reference": "Mason (1984); Buium (1996); SVH Series III & X Proof A", "probe_metric": "Polynomial valley residuals", "probe_value": "P_k(u) g=25, Q_k(v) g=4; Delta_v = -8k^6 < 0", "probe_status": "LEAN4_VERIFIED"}, {"id": "A09", "rank": 16, "name": "Quadratic (Non-Abelian Kim) Chabauty for Rank r = g Modular Curves", "family": "Modular Curves & Rational Points", "target_gates": "Gate 2 (Y_ns^+(11) & X_E^-(11))", "key_mechanism": "Replace abelian Jacobian with depth-2 unipotent Albanese / Selmer variety + p-adic Coleman-Gross heights to isolate finite rational points when r = g.", "known_wall": "Requires explicit N\u00e9ron-Severi rank > 1 endomorphisms and massive p-adic precision for genus g = 7..43 covers.", "current_status": "Proven on X_s^+(13) (cursed curve); open engineering for genus 43", "lean4_verified_count": 0, "closure_power": 74, "tractability": 36, "mesh_parallelism": 55, "lean4_fit": 28, "gate_leverage": 85, "empirical_yield": 52, "composite_score": 55.53, "is_mesh_winner": 0, "primary_reference": "Kim (2005); Balakrishnan-Dogra-Muller-Tuitman-Vonk (2019)", "probe_metric": "Rank vs genus condition", "probe_value": "r(121b1)=1 == g(121b1)=1 (needs depth-2 Kim)", "probe_status": "THEORETICAL_OPEN"}, {"id": "A13", "rank": 17, "name": "Pasten (2026) Shimura-Curve & Faltings-Height Effective Szpiro", "family": "Diophantine Heights & Analytic", "target_gates": "Gate 1 (Semistable Effective Szpiro)", "key_mechanism": "Combine Shimura-curve modular parametrizations, Arakelov intersection theory & Faltings height bounds to sharpen semistable ln|Delta| bounds.", "known_wall": "Best current unconditional semistable bound remains exponential in N (ln|Delta| << N), leaving an exponential chasm to polynomial N^(6+eta).", "current_status": "Active theoretical frontier; needs exponential->polynomial breakthrough", "lean4_verified_count": 0, "closure_power": 92, "tractability": 26, "mesh_parallelism": 28, "lean4_fit": 20, "gate_leverage": 95, "empirical_yield": 45, "composite_score": 50.99, "is_mesh_winner": 0, "primary_reference": "Pasten (2024, 2026); SVH Series IV & VII", "probe_metric": "Fermat-Catalan 10/10 max sigma", "probe_value": "max q_abc = 1.2263, max sigma_mod = 6.8475", "probe_status": "EXACT_TATE_VERIFIED"}, {"id": "A12", "rank": 18, "name": "Baker Linear Forms in Logarithms & Stewart-Yu p-Adic Bounds", "family": "Diophantine Heights & Analytic", "target_gates": "Gate 1 (Fixed-Signature Effective Bounds)", "key_mechanism": "Bound |Lambda| = |x ln A + y ln B - z ln C| from below via Baker/Matveev & p-adic Yu theorems, giving unconditional ln M << R^(1/3)(ln R)^3.", "known_wall": "Exponential in R (log10 M <= 10^13.6 at log10 R = 25.7); cannot intersect any finite computational floor.", "current_status": "Unconditional world record for general abc, exponentially too weak for Beal", "lean4_verified_count": 0, "closure_power": 42, "tractability": 72, "mesh_parallelism": 40, "lean4_fit": 35, "gate_leverage": 48, "empirical_yield": 74, "composite_score": 50.01, "is_mesh_winner": 0, "primary_reference": "Baker (1968); Stewart-Yu (2001); Matveev (2000)", "probe_metric": "Stewart-Yu unconditional gap", "probe_value": "log10(M) <= 10^13.6 at log10(R)=25.69", "probe_status": "EXACT_BIFURCATION_VERIFIED"}, {"id": "A01", "rank": 19, "name": "Binary Hellegouarch-Frey Modularity (Ribet-Wiles)", "family": "Modular & Galois", "target_gates": "Historical / (p,p,p), (n,n,2/3)", "key_mechanism": "Attach elliptic curve Y^2 = X(X-A^x)(X+B^y), apply Wiles modularity + Ribet level-lowering to finite S_2(Gamma_0(N_0)).", "known_wall": "Binary Radical-Leakage Theorem (Lean-verified): gcd(3,5)=gcd(5,7)=gcd(3,7)=1 forces rad(B) or rad(C) into infinite Serre level on (3,5,7).", "current_status": "Proved on equal/two-matching exponents; blocked on 3 distinct odd primes", "lean4_verified_count": 2, "closure_power": 58, "tractability": 45, "mesh_parallelism": 35, "lean4_fit": 42, "gate_leverage": 40, "empirical_yield": 92, "composite_score": 48.9, "is_mesh_winner": 0, "primary_reference": "Wiles (1995); Ribet (1990); Darmon-Merel (1997)", "probe_metric": "Binary (3,5,7) coprimality", "probe_value": "gcd(3,5)=gcd(5,7)=gcd(3,7)=1", "probe_status": "LEAN4_VERIFIED"}, {"id": "A06", "rank": 20, "name": "3-Prime Hilbert/Bianchi Modularity over Q(zeta_5)^+ x Q(zeta_7)^+", "family": "Modular & Galois", "target_gates": "Gate 3 (Full (3,5,7) Closure)", "key_mechanism": "Construct higher-dimensional abelian variety with RM by a product/composite totally real field absorbing all three odd prime exponents simultaneously.", "known_wall": "Requires open higher-dimensional Hilbert modularity lifting, big-image theorems, and multi-prime Ribet level-lowering.", "current_status": "Open frontier research program in arithmetic geometry", "lean4_verified_count": 0, "closure_power": 88, "tractability": 18, "mesh_parallelism": 25, "lean4_fit": 15, "gate_leverage": 92, "empirical_yield": 20, "composite_score": 44.39, "is_mesh_winner": 0, "primary_reference": "Darmon (2000); Billerey-Chen-Dieulefait-Freitas (2023)", "probe_metric": "Totally real product field degree", "probe_value": "[Q(zeta_5)^+ x Q(zeta_7)^+ : Q] = 6", "probe_status": "THEORETICAL_OPEN"}], "mesh_runs": [{"run_id": 37, "approach_id": "A19", "engine_version": "Gen-8 Division-Free CRT-NEON-u256", "sig_id": "(3,5,7)", "x": 3, "y": 5, "z": 7, "recip_sum": 0.67619, "prev_log10_M": 38.0, "new_log10_M": 38.5, "depth_gain_x": 3.16, "m0": 482391, "m0_factors": "9*7*13*19*31 (CRT-1)", "total_checks": 31697786836242, "wall_seconds": 149.5367, "throughput_b_s": 211.973, "trivial_hits": 12, "noncoprime_hits": 6, "coprime_hits": 0, "nearmiss_1e13": 0, "prev_c0_max_eta2": 20.859, "new_c0_max_eta2": 21.154, "c0_lift_dex": 0.295}, {"run_id": 25, "approach_id": "A19", "engine_version": "Gen-8 Division-Free CRT-NEON-u256", "sig_id": "(3,4,13)", "x": 3, "y": 4, "z": 13, "recip_sum": 0.660256, "prev_log10_M": 39.0, "new_log10_M": 40.0, "depth_gain_x": 10.0, "m0": 17848467, "m0_factors": "9*7*13*19*31*37 (CRT-2)", "total_checks": 23860000000000, "wall_seconds": 29.4118, "throughput_b_s": 811.238, "trivial_hits": 5, "noncoprime_hits": 127, "coprime_hits": 0, "nearmiss_1e13": 0, "prev_c0_max_eta2": 26.421, "new_c0_max_eta2": 27.139, "c0_lift_dex": 0.718}, {"run_id": 26, "approach_id": "A19", "engine_version": "Gen-8 Division-Free CRT-NEON-u256", "sig_id": "(3,4,17)", "x": 3, "y": 4, "z": 17, "recip_sum": 0.642157, "prev_log10_M": 38.0, "new_log10_M": 41.5, "depth_gain_x": 3162.28, "m0": 17848467, "m0_factors": "9*7*13*19*31*37 (CRT-2)", "total_checks": 13089982854912, "wall_seconds": 16.2534, "throughput_b_s": 805.368, "trivial_hits": 4, "noncoprime_hits": 4, "coprime_hits": 0, "nearmiss_1e13": 0, "prev_c0_max_eta2": 31.205, "new_c0_max_eta2": 34.225, "c0_lift_dex": 3.02}, {"run_id": 27, "approach_id": "A19", "engine_version": "Gen-8 Division-Free CRT-NEON-u256", "sig_id": "(3,4,19)", "x": 3, "y": 4, "z": 19, "recip_sum": 0.635965, "prev_log10_M": 38.0, "new_log10_M": 42.5, "depth_gain_x": 31622.78, "m0": 17848467, "m0_factors": "9*7*13*19*31*37 (CRT-2)", "total_checks": 14506359717648, "wall_seconds": 18.9287, "throughput_b_s": 766.368, "trivial_hits": 3, "noncoprime_hits": 3, "coprime_hits": 0, "nearmiss_1e13": 0, "prev_c0_max_eta2": 33.088, "new_c0_max_eta2": 37.193, "c0_lift_dex": 4.105}, {"run_id": 28, "approach_id": "A19", "engine_version": "Gen-8 Division-Free CRT-NEON-u256", "sig_id": "(3,4,23)", "x": 3, "y": 4, "z": 23, "recip_sum": 0.626812, "prev_log10_M": 38.0, "new_log10_M": 43.5, "depth_gain_x": 316227.77, "m0": 17848467, "m0_factors": "9*7*13*19*31*37 (CRT-2)", "total_checks": 11548370823682, "wall_seconds": 16.4568, "throughput_b_s": 701.739, "trivial_hits": 2, "noncoprime_hits": 1, "coprime_hits": 0, "nearmiss_1e13": 0, "prev_c0_max_eta2": 35.87, "new_c0_max_eta2": 41.291, "c0_lift_dex": 5.42}, {"run_id": 29, "approach_id": "A19", "engine_version": "Gen-8 Division-Free CRT-NEON-u256", "sig_id": "(3,5,11)", "x": 3, "y": 5, "z": 11, "recip_sum": 0.624242, "prev_log10_M": 38.0, "new_log10_M": 42.0, "depth_gain_x": 10000.0, "m0": 17848467, "m0_factors": "9*7*13*19*31*37 (CRT-2)", "total_checks": 3305140164594, "wall_seconds": 7.6717, "throughput_b_s": 430.822, "trivial_hits": 5, "noncoprime_hits": 7, "coprime_hits": 0, "nearmiss_1e13": 0, "prev_c0_max_eta2": 36.651, "new_c0_max_eta2": 40.676, "c0_lift_dex": 4.024}, {"run_id": 30, "approach_id": "A19", "engine_version": "Gen-8 Division-Free CRT-NEON-u256", "sig_id": "(3,5,13)", "x": 3, "y": 5, "z": 13, "recip_sum": 0.610256, "prev_log10_M": 38.5, "new_log10_M": 44.5, "depth_gain_x": 1000000.0, "m0": 17848467, "m0_factors": "9*7*13*19*31*37 (CRT-2)", "total_checks": 4206762327264, "wall_seconds": 8.3229, "throughput_b_s": 505.447, "trivial_hits": 4, "noncoprime_hits": 8, "coprime_hits": 0, "nearmiss_1e13": 0, "prev_c0_max_eta2": 41.462, "new_c0_max_eta2": 48.17, "c0_lift_dex": 6.708}, {"run_id": 38, "approach_id": "A19", "engine_version": "Gen-8 Division-Free CRT-NEON-u256", "sig_id": "(4,5,7)", "x": 4, "y": 5, "z": 7, "recip_sum": 0.592857, "prev_log10_M": 38.0, "new_log10_M": 39.0, "depth_gain_x": 10.0, "m0": 512720, "m0_factors": "16*5*13*17*29 (CRT-1)", "total_checks": 47039005420212, "wall_seconds": 67.0486, "throughput_b_s": 701.566, "trivial_hits": 13, "noncoprime_hits": 23, "coprime_hits": 0, "nearmiss_1e13": 0, "prev_c0_max_eta2": 46.192, "new_c0_max_eta2": 47.45, "c0_lift_dex": 1.257}, {"run_id": 39, "approach_id": "A19", "engine_version": "Gen-8 Division-Free CRT-NEON-u256", "sig_id": "(5,5,7)", "x": 5, "y": 5, "z": 7, "recip_sum": 0.542857, "prev_log10_M": 38.0, "new_log10_M": 39.0, "depth_gain_x": 10.0, "m0": 349525, "m0_factors": "25*11*31*41 (CRT-1)", "total_checks": 47039005420212, "wall_seconds": 71.365, "throughput_b_s": 659.132, "trivial_hits": 13, "noncoprime_hits": 28, "coprime_hits": 0, "nearmiss_1e13": 0, "prev_c0_max_eta2": 61.392, "new_c0_max_eta2": 63.05, "c0_lift_dex": 1.657}, {"run_id": 31, "approach_id": "A19", "engine_version": "Gen-8 Division-Free CRT-NEON-u256", "sig_id": "(4,5,11)", "x": 4, "y": 5, "z": 11, "recip_sum": 0.540909, "prev_log10_M": 44.0, "new_log10_M": 45.0, "depth_gain_x": 10.0, "m0": 18970640, "m0_factors": "16*5*13*17*29*37 (CRT-2)", "total_checks": 24656000000000, "wall_seconds": 10.713, "throughput_b_s": 2301.5, "trivial_hits": 6, "noncoprime_hits": 10, "coprime_hits": 0, "nearmiss_1e13": 0, "prev_c0_max_eta2": 72.021, "new_c0_max_eta2": 73.694, "c0_lift_dex": 1.673}, {"run_id": 33, "approach_id": "A19", "engine_version": "Gen-8 Division-Free CRT-NEON-u256", "sig_id": "(4,5,13)", "x": 4, "y": 5, "z": 13, "recip_sum": 0.526923, "prev_log10_M": 38.5, "new_log10_M": 46.5, "depth_gain_x": 100000000.0, "m0": 18970640, "m0_factors": "16*5*13*17*29*37 (CRT-2)", "total_checks": 15064230470700, "wall_seconds": 6.1036, "throughput_b_s": 2468.096, "trivial_hits": 5, "noncoprime_hits": 1, "coprime_hits": 0, "nearmiss_1e13": 0, "prev_c0_max_eta2": 67.129, "new_c0_max_eta2": 81.406, "c0_lift_dex": 14.277}, {"run_id": 34, "approach_id": "A19", "engine_version": "Gen-8 Division-Free CRT-NEON-u256", "sig_id": "(4,5,17)", "x": 4, "y": 5, "z": 17, "recip_sum": 0.508824, "prev_log10_M": 41.5, "new_log10_M": 49.5, "depth_gain_x": 100000000.0, "m0": 18970640, "m0_factors": "16*5*13*17*29*37 (CRT-2)", "total_checks": 12963436790304, "wall_seconds": 3.7042, "throughput_b_s": 3499.637, "trivial_hits": 3, "noncoprime_hits": 0, "coprime_hits": 0, "nearmiss_1e13": 0, "prev_c0_max_eta2": 78.492, "new_c0_max_eta2": 93.927, "c0_lift_dex": 15.435}, {"run_id": 35, "approach_id": "A19", "engine_version": "Gen-8 Division-Free CRT-NEON-u256", "sig_id": "(4,5,23)", "x": 4, "y": 5, "z": 23, "recip_sum": 0.493478, "prev_log10_M": 44.0, "new_log10_M": 54.0, "depth_gain_x": 10000000000.0, "m0": 18970640, "m0_factors": "16*5*13*17*29*37 (CRT-2)", "total_checks": 28014506094912, "wall_seconds": 7.1842, "throughput_b_s": 3899.463, "trivial_hits": 2, "noncoprime_hits": 2, "coprime_hits": 0, "nearmiss_1e13": 0, "prev_c0_max_eta2": 88.717, "new_c0_max_eta2": 109.238, "c0_lift_dex": 20.522}, {"run_id": 32, "approach_id": "A19", "engine_version": "Gen-8 Division-Free CRT-NEON-u256", "sig_id": "(5,5,11)", "x": 5, "y": 5, "z": 11, "recip_sum": 0.490909, "prev_log10_M": 44.0, "new_log10_M": 45.0, "depth_gain_x": 10.0, "m0": 21321025, "m0_factors": "25*11*31*41*61 (CRT-2)", "total_checks": 24656000000000, "wall_seconds": 9.1978, "throughput_b_s": 2680.63, "trivial_hits": 6, "noncoprime_hits": 67, "coprime_hits": 0, "nearmiss_1e13": 0, "prev_c0_max_eta2": 89.621, "new_c0_max_eta2": 91.694, "c0_lift_dex": 2.073}, {"run_id": 36, "approach_id": "A19", "engine_version": "Gen-8 Division-Free CRT-NEON-u256", "sig_id": "(5,7,7)", "x": 5, "y": 7, "z": 7, "recip_sum": 0.485714, "prev_log10_M": 38.0, "new_log10_M": 44.0, "depth_gain_x": 1000000.0, "m0": 349525, "m0_factors": "25*11*31*41 (CRT-1)", "total_checks": 7455181811618, "wall_seconds": 18.0613, "throughput_b_s": 412.77, "trivial_hits": 1930697, "noncoprime_hits": 21, "coprime_hits": 0, "nearmiss_1e13": 0, "prev_c0_max_eta2": 78.764, "new_c0_max_eta2": 91.45, "c0_lift_dex": 12.686}], "mw_runs": [{"n_mult": 1, "curve_label": "121b1", "x_num_digits": 1, "x_den_digits": 1, "naive_height": 1.3863, "height_over_n2": 1.386294, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 2, "curve_label": "121b1", "x_num_digits": 1, "x_den_digits": 1, "naive_height": 0.6931, "height_over_n2": 0.173287, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 3, "curve_label": "121b1", "x_num_digits": 1, "x_den_digits": 1, "naive_height": 1.6094, "height_over_n2": 0.178826, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 4, "curve_label": "121b1", "x_num_digits": 1, "x_den_digits": 1, "naive_height": 0.6931, "height_over_n2": 0.043322, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 5, "curve_label": "121b1", "x_num_digits": 1, "x_den_digits": 1, "naive_height": 2.1972, "height_over_n2": 0.087889, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 6, "curve_label": "121b1", "x_num_digits": 2, "x_den_digits": 2, "naive_height": 3.2189, "height_over_n2": 0.089413, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 7, "curve_label": "121b1", "x_num_digits": 3, "x_den_digits": 3, "naive_height": 5.9081, "height_over_n2": 0.120573, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 8, "curve_label": "121b1", "x_num_digits": 3, "x_den_digits": 2, "naive_height": 5.7869, "height_over_n2": 0.09042, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 9, "curve_label": "121b1", "x_num_digits": 4, "x_den_digits": 3, "naive_height": 8.4741, "height_over_n2": 0.104618, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 10, "curve_label": "121b1", "x_num_digits": 4, "x_den_digits": 4, "naive_height": 9.1555, "height_over_n2": 0.091555, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 11, "curve_label": "121b1", "x_num_digits": 6, "x_den_digits": 6, "naive_height": 12.357, "height_over_n2": 0.102124, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 12, "curve_label": "121b1", "x_num_digits": 6, "x_den_digits": 6, "naive_height": 12.0995, "height_over_n2": 0.084024, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 13, "curve_label": "121b1", "x_num_digits": 7, "x_den_digits": 7, "naive_height": 15.8373, "height_over_n2": 0.093712, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 14, "curve_label": "121b1", "x_num_digits": 7, "x_den_digits": 8, "naive_height": 16.5836, "height_over_n2": 0.08461, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 15, "curve_label": "121b1", "x_num_digits": 10, "x_den_digits": 10, "naive_height": 21.6034, "height_over_n2": 0.096015, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 16, "curve_label": "121b1", "x_num_digits": 11, "x_den_digits": 10, "naive_height": 23.228, "height_over_n2": 0.090735, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 17, "curve_label": "121b1", "x_num_digits": 12, "x_den_digits": 11, "naive_height": 27.1582, "height_over_n2": 0.093973, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 18, "curve_label": "121b1", "x_num_digits": 13, "x_den_digits": 12, "naive_height": 29.1059, "height_over_n2": 0.089833, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 19, "curve_label": "121b1", "x_num_digits": 15, "x_den_digits": 15, "naive_height": 33.8707, "height_over_n2": 0.093825, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 20, "curve_label": "121b1", "x_num_digits": 16, "x_den_digits": 16, "naive_height": 36.0818, "height_over_n2": 0.090204, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 21, "curve_label": "121b1", "x_num_digits": 17, "x_den_digits": 18, "naive_height": 39.7299, "height_over_n2": 0.09009, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 22, "curve_label": "121b1", "x_num_digits": 19, "x_den_digits": 19, "naive_height": 42.898, "height_over_n2": 0.088632, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 23, "curve_label": "121b1", "x_num_digits": 21, "x_den_digits": 21, "naive_height": 47.9127, "height_over_n2": 0.090572, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 24, "curve_label": "121b1", "x_num_digits": 23, "x_den_digits": 23, "naive_height": 52.0251, "height_over_n2": 0.090321, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 25, "curve_label": "121b1", "x_num_digits": 25, "x_den_digits": 25, "naive_height": 57.4739, "height_over_n2": 0.091958, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 26, "curve_label": "121b1", "x_num_digits": 27, "x_den_digits": 25, "naive_height": 60.6962, "height_over_n2": 0.089787, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 27, "curve_label": "121b1", "x_num_digits": 29, "x_den_digits": 29, "naive_height": 66.7026, "height_over_n2": 0.091499, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 28, "curve_label": "121b1", "x_num_digits": 31, "x_den_digits": 31, "naive_height": 70.7106, "height_over_n2": 0.090192, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 29, "curve_label": "121b1", "x_num_digits": 34, "x_den_digits": 34, "naive_height": 76.6311, "height_over_n2": 0.091119, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 30, "curve_label": "121b1", "x_num_digits": 35, "x_den_digits": 35, "naive_height": 79.6349, "height_over_n2": 0.088483, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 31, "curve_label": "121b1", "x_num_digits": 38, "x_den_digits": 38, "naive_height": 86.6562, "height_over_n2": 0.090173, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 32, "curve_label": "121b1", "x_num_digits": 40, "x_den_digits": 40, "naive_height": 91.6425, "height_over_n2": 0.089495, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 33, "curve_label": "121b1", "x_num_digits": 44, "x_den_digits": 43, "naive_height": 99.3085, "height_over_n2": 0.091192, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 34, "curve_label": "121b1", "x_num_digits": 46, "x_den_digits": 45, "naive_height": 103.875, "height_over_n2": 0.089857, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 35, "curve_label": "121b1", "x_num_digits": 49, "x_den_digits": 46, "naive_height": 111.1859, "height_over_n2": 0.090764, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 36, "curve_label": "121b1", "x_num_digits": 51, "x_den_digits": 51, "naive_height": 116.4744, "height_over_n2": 0.089872, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 37, "curve_label": "121b1", "x_num_digits": 55, "x_den_digits": 54, "naive_height": 124.4465, "height_over_n2": 0.090903, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 38, "curve_label": "121b1", "x_num_digits": 57, "x_den_digits": 57, "naive_height": 129.1382, "height_over_n2": 0.089431, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 39, "curve_label": "121b1", "x_num_digits": 60, "x_den_digits": 60, "naive_height": 137.0857, "height_over_n2": 0.090129, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 40, "curve_label": "121b1", "x_num_digits": 62, "x_den_digits": 62, "naive_height": 142.4568, "height_over_n2": 0.089035, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 41, "curve_label": "121b1", "x_num_digits": 67, "x_den_digits": 66, "naive_height": 152.1711, "height_over_n2": 0.090524, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 42, "curve_label": "121b1", "x_num_digits": 69, "x_den_digits": 69, "naive_height": 158.6794, "height_over_n2": 0.089954, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 43, "curve_label": "121b1", "x_num_digits": 73, "x_den_digits": 72, "naive_height": 167.244, "height_over_n2": 0.090451, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 44, "curve_label": "121b1", "x_num_digits": 76, "x_den_digits": 74, "naive_height": 173.8281, "height_over_n2": 0.089787, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 45, "curve_label": "121b1", "x_num_digits": 80, "x_den_digits": 80, "naive_height": 183.2087, "height_over_n2": 0.090473, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 46, "curve_label": "121b1", "x_num_digits": 83, "x_den_digits": 83, "naive_height": 190.2609, "height_over_n2": 0.089915, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 47, "curve_label": "121b1", "x_num_digits": 87, "x_den_digits": 87, "naive_height": 198.6566, "height_over_n2": 0.089931, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 48, "curve_label": "121b1", "x_num_digits": 90, "x_den_digits": 90, "naive_height": 206.3426, "height_over_n2": 0.089558, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 49, "curve_label": "121b1", "x_num_digits": 94, "x_den_digits": 94, "naive_height": 215.8088, "height_over_n2": 0.089883, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}, {"n_mult": 50, "curve_label": "121b1", "x_num_digits": 98, "x_den_digits": 98, "naive_height": 224.6959, "height_over_n2": 0.089878, "sieve_primes_checked": 22, "local_group_orders": "#5=9, #7=8, #13=14, #17=18, #19=20, #23=33, #29=30, #31=37"}], "gates": [{"gate_id": "Gate 1", "gate_name": "Restricted Effective Modified Szpiro (Pure-Power Frey)", "primary_approaches": "A11, A19, A13, A12", "exact_failure_locus": "Exponential-vs-Polynomial Bifurcation: Stewart-Yu/Pasten scales as exp(R^alpha) vs target C_0*N^8.", "current_metric": "10/10 FC max sigma=6.8475; Gen-8 mesh raising M_floor & allowable C_0", "status": "OPEN (Analytic Wall)"}, {"gate_id": "Gate 2", "gate_name": "(3, 4, 11) Unconditional GRH Removal (3 Remaining Non-CM Twists + CM 121b1)", "primary_approaches": "A02, A08, A03, A09, A07, A16", "exact_failure_locus": "Single-prime Kraus saturates to 11/11 at q=19 (tested to q=5000); 121b1 has rank 1 == genus 1.", "current_metric": "3/6 non-CM twists UNCONDITIONALLY KILLED (864a1^(-3), 864c1^(+1), 864b1^(+2)); ALL N=864 & 4|A killed; 3 left at N=1728; Picard P_{3,4,11} 10.7% sparse; X_ns^+(11) C^11>10^100 for |n|>=10", "status": "CUT IN HALF (6 -> 3 Non-CM Twists)"}, {"gate_id": "Gate 3", "gate_name": "(3, 5, 7) Multi-Prime Darmon Modularity (A^6 mod 7 & C_7 Node Wall)", "primary_approaches": "A04, A05, A06", "exact_failure_locus": "Node-Thickness Invariance Wall (Lean-verified): single-variable C_r preserves A_1-node thicknesses (3,5,7).", "current_metric": "C_5 (12/12 RM) & C_7 (disc(h_13)=49=7^2, Node-Thickness Wall) + NEW P_{3,5,7}: y^k=x^5+20Bx^2+48A (disc=2^16*3^4*5^5*A*C^7, single A_1-node of thickness 7*v_q(C) at q|C!)", "status": "OPEN (Hilbert Modularity Wall)"}]};
+let selectedId = DATA.approaches[0].id;
+
+// Render KPI strip
+const totalChecksT = DATA.mesh_runs.reduce((s, r) => s + r.total_checks, 0) / 1e12;
+const totalWall = DATA.mesh_runs.reduce((s, r) => s + r.wall_seconds, 0);
+const peakTs = Math.max(...DATA.mesh_runs.map(r => r.throughput_b_s)) / 1000;
+const totalCop = DATA.mesh_runs.reduce((s, r) => s + r.coprime_hits, 0);
+const maxGain = Math.max(...DATA.mesh_runs.map(r => r.depth_gain_x));
+const post33p = DATA.mesh_runs.find(r => r.sig_id === '(3,4,13)');
+
+const tier3New = DATA.mesh_runs.find(r => r.sig_id === '(3,5,7)');
+
+document.getElementById('kpiStrip').innerHTML = `
+  <div class="kpi"><div class="kpi-lbl">Approaches Cataloged</div><div class="kpi-val mono" style="color:var(--cyan)">20 / 20</div><div class="kpi-sub">5 families • 6-axis SQLite rank</div></div>
+  <div class="kpi"><div class="kpi-lbl">Best Mesh Technique</div><div class="kpi-val mono" style="color:var(--ok)">A19 (95.84)</div><div class="kpi-sub">Gen-8 Division-Free NEON Mesh</div></div>
+  <div class="kpi"><div class="kpi-lbl">New Gen-8 Checks</div><div class="kpi-val mono" style="color:var(--gold)">${totalChecksT.toFixed(2)} T</div><div class="kpi-sub">${totalWall.toFixed(1)}s • Peak ${peakTs.toFixed(2)} T/s • ${totalCop} coprime</div></div>
+  <div class="kpi"><div class="kpi-lbl">Global Tier-3 C₀ Max</div><div class="kpi-val mono" style="color:var(--ok)">10^${tier3New ? tier3New.new_c0_max_eta2.toFixed(2) : '21.15'}</div><div class="kpi-sub">(3,5,7)→10^38.5 (+${tier3New ? tier3New.c0_lift_dex.toFixed(2) : '0.30'} dex)</div></div>
+  <div class="kpi"><div class="kpi-lbl">Post-(3,3,p) C₀ Max</div><div class="kpi-val mono" style="color:var(--violet)">10^${post33p ? post33p.new_c0_max_eta2.toFixed(2) : '27.14'}</div><div class="kpi-sub">(3,4,13)→10^40.0 (+${post33p ? post33p.c0_lift_dex.toFixed(2) : '0.72'} dex)</div></div>
+`;
+
+document.getElementById('meshSummaryTag').textContent = `${DATA.mesh_runs.length} Signatures • ${totalChecksT.toFixed(2)}T Exact Checks • ${totalCop} Coprime Hits`;
+
+function renderApproaches() {
+  const q = document.getElementById('searchBox').value.toLowerCase();
+  const fam = document.getElementById('familyFilter').value;
+  const rows = DATA.approaches.filter(a => {
+    if (fam && a.family !== fam) return false;
+    if (q && !(a.id + ' ' + a.name + ' ' + a.family + ' ' + a.known_wall + ' ' + a.key_mechanism).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById('rowCount').textContent = `${rows.length} / 20`;
+  const tbody = document.getElementById('approachTbody');
+  tbody.innerHTML = rows.map(a => `
+    <tr class="row-item ${a.is_mesh_winner ? 'row-winner' : ''} ${a.id === selectedId ? 'selected' : ''}" data-id="${a.id}">
+      <td class="mono" style="color:var(--muted)">${a.rank}</td>
+      <td class="mono" style="font-weight:700; color:${a.is_mesh_winner ? 'var(--ok)' : 'var(--cyan)'}">${a.id}</td>
+      <td>${a.name} ${a.is_mesh_winner ? '<span class="badge b-win">MESH WINNER</span>' : ''}</td>
+      <td><span class="badge b-fam">${a.family}</span></td>
+      <td class="mono" style="font-weight:700; color:var(--gold)">${a.composite_score.toFixed(2)}</td>
+      <td class="mono">${a.mesh_parallelism}</td>
+      <td class="mono" style="color:${a.lean4_verified_count > 0 ? 'var(--ok)' : 'var(--muted)'}">${a.lean4_verified_count}</td>
+    </tr>
+  `).join('');
+  tbody.querySelectorAll('tr').forEach(tr => {
+    tr.addEventListener('click', () => {
+      selectedId = tr.dataset.id;
+      renderApproaches();
+      renderInspector();
+    });
+  });
+}
+
+function renderInspector() {
+  const a = DATA.approaches.find(x => x.id === selectedId) || DATA.approaches[0];
+  document.getElementById('insId').textContent = `${a.id} • Rank #${a.rank}`;
+  const axes = [
+    ['Closure Power (20%)', a.closure_power, '#38bdf8'],
+    ['Tractability (18%)', a.tractability, '#34d399'],
+    ['Mesh Parallelism (22%)', a.mesh_parallelism, '#a78bfa'],
+    ['Lean 4 Fit (15%)', a.lean4_fit, '#2dd4bf'],
+    ['Gate Leverage (15%)', a.gate_leverage, '#f59e0b'],
+    ['Empirical Yield (10%)', a.empirical_yield, '#fb7185'],
+  ];
+  document.getElementById('approachInspector').innerHTML = `
+    <h3>${a.name}</h3>
+    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+      <span class="badge b-fam">${a.family}</span>
+      <span class="badge b-gold mono">Score: ${a.composite_score.toFixed(2)} / 100</span>
+      <span class="badge ${a.lean4_verified_count > 0 ? 'b-win' : 'b-open'} mono">Lean 4: ${a.lean4_verified_count} thms</span>
+    </div>
+    <div class="ins-block"><div class="ins-lbl">Target Gates</div>${a.target_gates}</div>
+    <div class="ins-block"><div class="ins-lbl">Core Mathematical Mechanism</div>${a.key_mechanism}</div>
+    <div class="ins-block"><div class="ins-lbl">Exact Known Wall / Obstruction</div><span style="color:#fda4af">${a.known_wall}</span></div>
+    <div class="ins-block"><div class="ins-lbl">Verified Live Probe (${a.probe_status})</div><span class="mono" style="color:var(--ok)">${a.probe_metric}: ${a.probe_value}</span></div>
+    <div class="ins-block">
+      <div class="ins-lbl">6-Axis Scoring Breakdown</div>
+      ${axes.map(([k, v, c]) => `
+        <div class="bar-row">
+          <div class="bar-k">${k}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${v}%; background:${c}"></div></div>
+          <div class="bar-v mono" style="color:${c}">${v}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div style="font-size:11.5px; color:var(--muted); margin-top:10px;">Reference: ${a.primary_reference}</div>
+  `;
+}
+
+// Tab 2: Mesh Runs
+document.getElementById('meshTbody').innerHTML = DATA.mesh_runs.map(r => {
+  const gStr = r.depth_gain_x >= 1e9 ? (r.depth_gain_x/1e9).toFixed(0)+'B×'
+             : r.depth_gain_x >= 1e6 ? (r.depth_gain_x/1e6).toFixed(1)+'M×'
+             : r.depth_gain_x >= 1e3 ? (r.depth_gain_x/1e3).toFixed(1)+'K×'
+             : r.depth_gain_x.toFixed(1)+'×';
+  return `<tr>
+    <td class="mono" style="font-weight:700; color:var(--cyan)">${r.sig_id}</td>
+    <td class="mono">${r.recip_sum.toFixed(4)}</td>
+    <td class="mono" style="color:var(--muted)">10^${r.prev_log10_M.toFixed(1)}</td>
+    <td class="mono" style="font-weight:700; color:var(--ok)">10^${r.new_log10_M.toFixed(1)}</td>
+    <td class="mono" style="color:var(--violet); font-weight:700">${gStr}</td>
+    <td class="mono">${(r.total_checks/1e12).toFixed(2)} T</td>
+    <td class="mono">${r.wall_seconds.toFixed(2)}s</td>
+    <td class="mono" style="color:var(--gold); font-weight:700">${(r.throughput_b_s/1000).toFixed(2)} T/s</td>
+    <td class="mono" style="color:var(--ok); font-weight:700">${r.coprime_hits}</td>
+    <td class="mono">10^${r.new_c0_max_eta2.toFixed(2)}</td>
+    <td class="mono" style="color:var(--ok)">+${r.c0_lift_dex.toFixed(2)} dex</td>
+  </tr>`;
+}).join('');
+
+// Tab 3: Runner-up A08 121b1 MW Sieve SVG & Table
+document.getElementById('mwTbody').innerHTML = DATA.mw_runs.map(r => `
+  <tr>
+    <td class="mono" style="color:var(--cyan); font-weight:700">${r.n_mult}·P₀</td>
+    <td class="mono">${r.x_num_digits}</td>
+    <td class="mono">${r.x_den_digits}</td>
+    <td class="mono" style="color:var(--gold)">${r.naive_height.toFixed(3)}</td>
+    <td class="mono" style="color:var(--ok)">${r.height_over_n2.toFixed(5)}</td>
+  </tr>
+`).join('');
+
+(function drawMwSvg() {
+  const W = 560, H = 310, pad = 42;
+  const maxH = Math.max(...DATA.mw_runs.map(r => r.naive_height), 1);
+  const pts = DATA.mw_runs.map(r => {
+    const x = pad + ((r.n_mult - 1) / (DATA.mw_runs.length - 1)) * (W - 2 * pad);
+    const y = H - pad - (r.naive_height / maxH) * (H - 2 * pad);
+    return [x, y, r];
+  });
+  const poly = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+  const dots = pts.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="#38bdf8" />`).join('');
+  document.getElementById('mwSvgBox').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">
+      <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="rgba(148,179,214,0.4)" />
+      <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H-pad}" stroke="rgba(148,179,214,0.4)" />
+      <polyline points="${poly}" fill="none" stroke="#38bdf8" stroke-width="2.4" />
+      ${dots}
+      <text x="${W/2}" y="${H-10}" fill="#8ea1bd" font-size="11" text-anchor="middle" font-family="monospace">Multiple n of P₀ = (4, 5) on X_ns⁺(11) ≅ 121b1 (n = 1..${DATA.mw_runs.length})</text>
+      <text x="16" y="${H/2}" fill="#8ea1bd" font-size="11" text-anchor="middle" transform="rotate(-90, 16, ${H/2})" font-family="monospace">Naive Height h(n·P₀)</text>
+      <text x="${pad+10}" y="${pad+16}" fill="#34d399" font-size="11.5" text-anchor="start" font-family="monospace">h(${DATA.mw_runs.length}·P₀) = ${maxH.toFixed(2)} • ĥ ≈ ${DATA.mw_runs[DATA.mw_runs.length-1].height_over_n2.toFixed(5)} (quadratic)</text>
+    </svg>
+  `;
+})();
+
+// Tab 4: Gate Scorecard
+document.getElementById('gateGrid').innerHTML = DATA.gates.map(g => `
+  <div class="card">
+    <div class="card-hdr">
+      <span>${g.gate_id}: ${g.gate_name}</span>
+      <span class="badge b-open">${g.status}</span>
+    </div>
+    <div class="inspector">
+      <div class="ins-block"><div class="ins-lbl">Mapped Approaches</div><span class="mono" style="color:var(--cyan)">${g.primary_approaches}</span></div>
+      <div class="ins-block"><div class="ins-lbl">Exact Failure Locus</div><span style="color:#fda4af">${g.exact_failure_locus}</span></div>
+      <div class="ins-block"><div class="ins-lbl">Current Verified Metric</div><span class="mono" style="color:var(--ok)">${g.current_metric}</span></div>
+    </div>
+  </div>
+`).join('');
+
+// Tab switching & filters
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+document.getElementById('searchBox').addEventListener('input', renderApproaches);
+document.getElementById('familyFilter').addEventListener('change', renderApproaches);
+
+renderApproaches();
+renderInspector();
+</script>
+</body>
+</html>

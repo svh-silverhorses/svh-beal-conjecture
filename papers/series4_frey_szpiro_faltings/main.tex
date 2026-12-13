@@ -1,0 +1,451 @@
+\pdfoutput=1
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\title[The Frey--Szpiro--Faltings Bridge: Exact 2-Adic Tate Classification, AGM Period Heights, and a 58-Curve Elliptic Observatory]{The Frey--Szpiro--Faltings Bridge: Exact 2-Adic Tate Classification, AGM Period Heights, and a 58-Curve Elliptic Observatory Across abc, Fermat--Catalan, and Hall}
+
+\author{Jonathan Pyles}
+\address{Independent Researcher (SVH --- Silver Horses)}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11G05, 11D75; Secondary 11G50, 11Y50}
+\keywords{Frey--Hellegouarch Curve, Szpiro Conjecture, Faltings Height, Tate's Algorithm, AGM Periods, abc Conjecture}
+
+\begin{document}
+
+\begin{abstract}
+In Monograph Series III [14], we proved that elementary polynomial proofs of the abc Conjecture (Mason--Stothers) hit an impassable No-Free-Lunch Wall on Z: Buium's p-derivation delta\_p explodes exponentially at the Archimedean norm ||\_infty (reaching |W\_2\_3|  \~{}=  10\^{}(155.5) on Eric Reyssat's triple), while the arithmetic derivative n' shatters addition via its Sum-Rule Defect D\_sum. Modern arithmetic geometry crosses this wall not by differentiating integers directly, but by lifting every coprime triple a + b = c into the geometry of the canonical Frey--Hellegouarch elliptic curve E\_\{a,b\} : y\^{}2 = x(x - A)(x + B) (normalized with 2\^{}k   B and A*  ==  -1 mod 4).
+
+In this paper, we develop the complete theoretical and computational bridge across that wall:
+
+1. Exact 2-Adic Classification Theorem (Section 2): Running Silverman's 11-step Tate's Algorithm at p = 2 from first principles, we classify every canonical Frey curve into five exact regimes by k = v\_2(abc): additive wild reduction at k = 1 (Kodaira III, v\_2(N) = 5), k = 2 (I\_1, v\_2(N) = 3), and k = 3 (III, v\_2(N) = 3); good reduction at k = 4 (I\_0, v\_2(N) = 0, erasing 2 from the conductor completely); and semistable multiplicative reduction for all k $>$= 5 (I\_\{2k-8\}, v\_2(N) = 1).
+
+2. Full Unconditional Equivalence abc  $<$=$>$  Modified Szpiro (Section 3): We give a self-contained proof that the abc Conjecture is equivalent to the Modified Szpiro Conjecture max(|c\_4|\^{}3, |c\_6|\^{}2) $<$= C(eps)  N\^{}(6+eps) across all minimal elliptic curves E/Q --- including a complete minimal-model valuation check covering every additive Kodaira type at p $>$= 5 --- while proving why Original Szpiro (|Delta\_min| $<$= C(eps)  N\^{}(6+eps)) yields only exponent 3/2 on unbalanced triples.
+
+3. The Smooth Archimedean Replacement --- AGM Faltings Height Law (Section 4): Using Gauss's Arithmetic--Geometric Mean (AGM), we derive exact closed-form period integrals for every Frey curve and prove the asymptotic Faltings Height Law
+
+h\_Del(E\_\{a,b\}) = (1/2) ln c - (1/2) ln ln(16c/a) - ln 2 + O(a/c) (for every semistable Frey curve k $>$= 4, u = 2),
+
+showing how the broken 10\^{}(155) Integer Wronskian is replaced by a serene, rock-steady logarithmic height (\~{}(1/2) ln c) whose ratio phi\_st = 2h\_st / ln N is conjectured to satisfy lim sup phi\_st $<$= 1.
+
+4. 58-Curve Dual-Verified C++20 Observatory (Sections 5--6): Executing our native C++20 engine (frey\_szpiro\_engine.cpp) across all 34 exhaustive good abc triples (c $<$= 10\^{}9, q $>$= 1.40 from Series II), all 10/10 known primitive Fermat--Catalan solutions, and the top 14 Hall spikes (x $<$= 10\^{}9) --- with 15-digit verification against SageMath/Cremona benchmarks (32a1, 32a2, 15a, 24a, 40a) and dual AGM vs. Dedekind eta-function cross-checks agreeing to 2.66  x  10\^{}-\^{}1\^{}5 --- we uncover a dramatic Four-Way Ranking Inversion:
+
+- Reyssat \#1 (q = 1.62991) drops below the asymptotic Szpiro and Faltings thresholds (sigma = 5.3965 $<$ 6, phi\_st = 0.8847 $<$ 1) due to combined imbalance (a = 2) and wild 2-adic reduction (v\_2(N) = 5).
+
+- Original Szpiro Champion: balanced semistable triple abc \#26 (3\^{}1\^{}15\^{}4 + 711\^{}643 = 2\^{}1\^{}717\^{}3) hits sigma = 7.8284, followed by abc \#31 at sigma = 7.8148.
+
+- Modified Szpiro \& Faltings Champion: de Weger \#2 (11\^{}2 + 3\^{}25\^{}67\^{}3 = 2\^{}2\^{}123, Kodaira I\_3\_4) dominates with sigma\_mod = 9.7559 (= 6.0000  x  q) and phi\_st = 1.1405 (phi\_Del = 1.2457), while abc \#18 (1 + 2\^{}43\^{}7547 = 5\^{}87\^{}2, k = 4 Good Reduction I\_0 at p = 2) vaults 15 places from \#18 in abc to \#3 in Modified Szpiro (sigma\_mod = 9.1805)!
+
+- Universal Tameness of Fermat--Catalan and Hall: 10 out of 10 Fermat--Catalan solutions and 14 out of 14 top Hall spikes satisfy phi\_st $<$ 1.00 and phi\_Del $<$ 1.00 (with FC \#9 kissing phi\_Del = 0.9991).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction: Crossing the Wronskian Wall Into Geometry}
+
+Across Series I--III of the SVH The Philosophers Number Theory Monograph series [12, 13, 14], our investigation traced a single deep thread:
+
+- Series I [12]: Proved the cubic and quartic slices of the Beal Conjecture via complex-plane infinite descent in Z[omega] and swept billions of mixed-exponent pairs with a 2\^{}8 = 256-slot modular cube mesh and M\_6\_1 Meet-in-the-Middle hashing.
+- Series II [13]: Unified the abc, Hall, and Fermat--Catalan conjectures under conditional abc bounds, proved the Zero-Loss Radical-Bounding Theorem, harvested all 34 good abc triples up to c $<$= 10\^{}9 in 2.23 seconds, swept 1 billion cubes for Hall's Conjecture, and natively rediscovered 10/10 primitive Fermat--Catalan solutions.
+- Series III [14]: Attacked the central question of why Mason--Stothers proves abc in ten lines over C[t] yet fails over Z, proving the No-Free-Lunch Wall: no nontrivial additive derivation exists on Z, Buium's p-derivation delta\_p blows up exponentially at the Archimedean place ||\_infty (and collapses to v\_2 = 0 at p = 2), and the arithmetic derivative n' breaks addition via D\_sum = c' - a' - b*'.
+
+If no integer derivative can simultaneously strip prime powers, respect addition a + b = c, and stay bounded at the Archimedean place infty, how does modern number theory even talk about abc geometrically?
+
+The revolutionary idea --- discovered independently by Yves Hellegouarch and Gerhard Frey [2], formalized into a height conjecture by Lucien Szpiro [3, 4], and linked to Arakelov geometry by Gerd Faltings [5] and Pierre Deligne [6] --- is to replace the triple (a, b, c) with an elliptic curve:
+
+\begin{quote}
+E\_\{a,b\} : y\^{}2 = x(x - a)(x + b).  (1.1)
+\end{quote}
+
+Look at what happens immediately when you lift a + b = c into E\_\{a,b\}:
+
+1. The three additive terms a, b, c become the exact pairwise distances between the three rational 2-torsion roots \{0, a, -b\} on the real line!
+2. The product abc becomes the discriminant Delta = 16(abc)\^{}2 --- capturing every prime power of a, b, c simultaneously!
+3. The radical rad(abc) becomes the arithmetic conductor N(E) --- stripping every repeated prime exponent p\^{}m down to p\^{}1 at every odd prime p!
+4. Most miraculously of all, the broken Archimedean size of an Integer Wronskian is replaced by the Faltings height h\_F(E) = -(1/2) ln Area(Lambda\_min), determined purely by the complex period lattice of E(C) via Gauss's Arithmetic--Geometric Mean --- completely eliminating both the 10\^{}(155) Buium blowup and the arithmetic-derivative Sum-Rule Defect!
+
+In this monograph, we prove every link of this geometric bridge from scratch and measure it across all 58 benchmark Diophantine triples from Series II.
+
+
+
+\section{Exact 2-Adic Classification of Canonical Frey--Hellegouarch Curves}
+
+Let a + b = c be pairwise coprime positive integers. Since a + b = c and gcd(a, b, c) = 1, exactly one of \{a, b, c\} is even and the other two are odd. Writing the signed sum A + B = C with \{A, B, -C\} = +/-\{a, b, -c\} so that B is the unique even term (2\^{}k   B, k $>$= 1) and choosing the global sign +/- so that A  ==  -1 (mod 4) defines the canonical minimal-conductor Frey--Hellegouarch curve:
+
+\begin{quote}
+E\_\{a,b\} : y\^{}2 = x(x - A)(x + B) = x\^{}3 + (B - A)x\^{}2 - ABx.  (2.1)
+\end{quote}
+
+
+\subsection{Proposition 2.1 (Raw Invariants and Automatic Odd-Prime Semistability)}
+
+For the model (2.1), the standard Tate Weierstrass invariants are:
+
+\begin{quote}
+b\_2 = 4(B - A), b\_4 = -2AB, b\_6 = 0, b\_8 = -A\^{}2B\^{}2,
+\end{quote}
+\begin{quote}
+c\_4 = 16(A\^{}2 + AB + B\^{}2) = 16(a\^{}2 + ab + b\^{}2),
+\end{quote}
+\begin{quote}
+c\_6 = -32(B - A)(A + 2B)(2A + B),
+\end{quote}
+\begin{quote}
+Delta = 16(ABC)\^{}2 = 16(abc)\^{}2.  (2.2)
+\end{quote}
+
+Moreover, for EVERY odd prime p, the model (2.1) is already minimal at p, with:
+- v\_p(Delta\_min) = 0, v\_p(N) = 0 (good reduction) if p  not|  abc;
+- v\_p(Delta\_min) = 2v\_p(abc), v\_p(N) = 1 (multiplicative semistable reduction, Kodaira type I\_\{2v\_p(abc)\}) if p  |  abc.
+
+Proof. Direct expansion of c\_4 = b\_2\^{}2 - 24b\_4 = 16(B - A)\^{}2 + 48AB = 16(A\^{}2 + AB + B\^{}2) and Delta = -b\_2\^{}2b\_8 - 8b\_4\^{}3 = 16(B - A)\^{}2A\^{}2B\^{}2 + 64A\^{}3B\^{}3 = 16A\^{}2B\^{}2(A + B)\^{}2 = 16(ABC)\^{}2. Notice that A\^{}2 + AB + B\^{}2 = (A + B)\^{}2 - AB = C\^{}2 - AB is invariant under all signed permutations of \{a, b, -c\} preserving a + b - c = 0, so A\^{}2 + AB + B\^{}2 = a\^{}2 + ab + b\^{}2 $>$ 0 always.
+
+Now let p be an odd prime dividing abc. Since A, B, C are pairwise coprime, p divides exactly one of A, B, C:
+- If p  |  A, then A\^{}2 + AB + B\^{}2  ==  B\^{}2   0 (mod p).
+- If p  |  B, then A\^{}2 + AB + B\^{}2  ==  A\^{}2   0 (mod p).
+- If p  |  C = A + B, then B  ==  -A, so A\^{}2 + AB + B\^{}2  ==  A\^{}2 - A\^{}2 + A\^{}2 = A\^{}2   0 (mod p).
+
+Thus p  not|  c\_4 for every odd prime p  |  abc! Since any non-minimal reduction at p requires p\^{}4  |  c\_4 and additive reduction requires p  |  gcd(c\_4, Delta), the model (2.1) is automatically minimal and semistable at every odd prime p, giving v\_p(N) = 1 whenever p  |  abc and 0 otherwise.  
+
+
+\subsection{Theorem 2.2 (Complete Exact 2-Adic Classification of Canonical Frey Curves)}
+
+Let E\_\{a,b\} be the canonical Frey curve (2.1) with 2\^{}k   B (k $>$= 1) and A  ==  -1 (mod 4). Applying Tate's Algorithm [1] at p = 2 yields the exact five-case classification:
+
+\begin{verbatim}
+| Valuation *k* = *v*_2(*abc*) | Minimal Scale *u* | Minimal Delta_min | Minimal *c*_4^min | Kodaira Type at 2 | Conductor Exp. *v*_2(*N*) | Exact Conductor *N*(*E*) |
+| :---: | :---: | :--- | :--- | :---: | :---: | :--- |
+| ***k* = 1** (2   *abc*) | *u* = 1 | 16(*abc*)^2 (*v*_2 = 6) | 16(*a*^2+*ab*+*b*^2) | **III** | **5** | 16 * rad(*abc*) |
+| ***k* = 2** (4   *abc*) | *u* = 1 | 16(*abc*)^2 (*v*_2 = 8) | 16(*a*^2+*ab*+*b*^2) | **I_1*** | **3** | 4 * rad(*abc*) |
+| ***k* = 3** (8   *abc*) | *u* = 1 | 16(*abc*)^2 (*v*_2 = 10) | 16(*a*^2+*ab*+*b*^2) | **III*** | **3** | 4 * rad(*abc*) |
+| ***k* = 4** (16   *abc*) | ***u* = 2** | (*abc*)^2 / 256 (***v*_2 = 0**) | *a*^2+*ab*+*b*^2 | **I_0 (Good!)** | **0** | **(1/2) * rad(*abc*)** |
+| ***k* >= 5** (32  |  *abc*) | ***u* = 2** | (*abc*)^2 / 256 (*v*_2 = 2*k*-8) | *a*^2+*ab*+*b*^2 | **I_{2k-8} (Semistable)** | **1** | **rad(*abc*)** |
+\end{verbatim}
+
+Proof. In (2.1), a\_1 = 0, a\_2 = B - A (odd), a\_3 = 0, a\_4 = -AB (v\_2(a\_4) = k), a\_6 = 0, and v\_2(Delta) = 4 + 2k. Since 2  |  a\_3, a\_4, a\_6 and 2  |  b\_2 = 4(B - A), the singular point mod 2 is already at (0, 0) and reduction is not multiplicative on this model. We follow Silverman ATAEC IV.9.4 [1]:
+
+- Steps 3--4 (k = 1): Since a\_6 = 0, 4  |  a\_6 (passes Step 3). In Step 4, b\_8 = -A\^{}2B\^{}2 has v\_2(b\_8) = 2k. When k = 1, v\_2(b\_8) = 2 $<$ 3 (8  not|  b\_8), so Tate's Algorithm terminates at Step 4 with Kodaira type III (m\_2 = 2 components). By Ogg's formula, v\_2(N) = v\_2(Delta) - (m\_2 - 1) = 6 - 1 = 5. Since v\_2(Delta) = 6 $<$ 12, the model is minimal (u = 1).
+- Steps 5--6 (k $>$= 2): Now v\_2(b\_8) = 2k $>$= 4 and b\_6 = 0 (passes Steps 4--5). Apply (x, y)  |-$>$  (x, y + x) so a\_1' = 2, a\_2' = B - A - 1, a\_3' = 0, a\_4' = -AB, a\_6' = 0. Because A  ==  -1 (mod 4) and 4  |  B, we have 4  |  a\_2'! Thus the Step 6 cubic P(T) = T\^{}3 + (a\_2'/2)T\^{}2 + (a\_4'/4)T + (a\_6'/8) reduces mod 2 to P(T)  ==  T\^{}3 + (-AB/4)T (mod 2).
+- Case k = 2 (4   B): Here -AB/4 is odd, so P(T)  ==  T(T + 1)\^{}2 (mod 2): one simple root T = 0 and one double root T = 1. Entering Step 7, shift x  |-$>$  x + 2 (r = 2): now a\_1'' = 2, a\_2'' = a\_2' + 6  ==  2 (mod 4), a\_3'' = 4, a\_4'' = -AB + 4a\_2' + 12  ==  0 (mod 8), and a\_6'' = -2AB + 4a\_2' + 8  ==  0 (mod 16) (since B/4 is odd, B/4 + 1 is even). The Step 7 quadratic Y\^{}2 + (a\_3''/4)Y - (a\_6''/16)  ==  Y\^{}2 + Y + c (mod 2) has discriminant 1   0 (mod 2), giving two distinct roots at nu = 1! Algorithm terminates with Kodaira type I\_1 (m\_2 = 5 + 1 = 6) and v\_2(N) = 8 - 5 = 3 (u = 1 since v*\_2(Delta) = 8 $<$ 12).
+- Case k = 3 (8   B): Now 8  |  a\_4', so P(T)  ==  T\^{}3 (mod 2) (triple root at 0). Passing Step 8 (Y\^{}2  ==  0 mod 2 has double root 0), Step 9 tests 16  |  a\_4'. Since 8   B and A is odd, 16  not|  a\_4' = -AB, terminating at Kodaira type III (m\_2 = 8) with v\_2(N) = 10 - 7 = 3 (u = 1 since v*\_2(Delta) = 10 $<$ 12).
+- Cases k = 4 and k $>$= 5 (16  |  B): Now 2  |  a\_1', 4  |  a\_2', 8  |  a\_3', 16  |  a\_4', 64  |  a\_6', triggering Step 11: scaling down by u = 2 (x = 4X, y = 8Y + 4X) produces the integral minimal Weierstrass equation
+
+\begin{quote}
+Y\^{}2 + XY = X\^{}3 + ((B - A - 1)/4)X\^{}2 - (AB/16)X,  (2.3)
+\end{quote}
+
+with minimal invariants c\_4\^{}min = A\^{}2 + AB + B\^{}2 (odd, since one of A, B is even and the other is odd!) and Delta\_min = (ABC)\^{}2 / 256 = 2\^{}(2k-8)*(odd)\^{}2.
+- When k = 4 (16   B), v\_2(Delta\_min) = 0: good reduction (I\_0) with v\_2(N) = 0, removing the prime 2 from N(E) altogether!
+- When k $>$= 5 (32  |  B), v\_2(Delta\_min) = 2k - 8 $>$= 2 while v\_2(c\_4\^{}min) = 0: multiplicative semistable reduction (I\_\{2k-8\}) with v\_2(N) = 1!  
+
+Remark (Role of the Canonical Twist): Notice why the orientation A  ==  -1 (mod 4) is vital: for the opposite quadratic twist E\^{}(-1) (A  ==  +1 mod 4), 4  not|  a\_2' = B - A - 1, blocking the u = 2 reduction and forcing higher additive conductor (v\_2(N) = 4) even when 16  |  B. Selecting A  ==  -1 (mod 4) always yields the unique minimal-conductor Frey twist.
+
+
+
+\section{Exact Equivalence of the abc Conjecture and Modified Szpiro Conjecture}
+
+We now prove with complete precision the exact relationship between the abc Conjecture and Szpiro's conjectures over Q --- paying special attention to why Original Szpiro and Modified Szpiro diverge on unbalanced triples.
+
+
+\subsection{Theorem 3.1 (Full Equivalence: abc Conjecture  $<$=$>$  Modified Szpiro Conjecture Over All E/Q)}
+
+The following two conjectures are logically equivalent:
+
+1. (abc Conjecture [7, 8]): For every eps $>$ 0, there exists K(eps) $>$ 0 such that every coprime positive triple a + b = c satisfies c $<$= K(eps)  rad(abc)\^{}(1+eps).*
+2. (Modified Szpiro Conjecture [8]): For every eps $>$ 0, there exists C(eps) $>$ 0 such that every elliptic curve E/Q with global minimal invariants c\_4, c\_6, Delta\_min and conductor N satisfies
+
+\begin{quote}
+max(|c\_4|\^{}3, |c\_6|\^{}2) $<$= C(eps)  N*\^{}(6+eps).  (3.1)
+\end{quote}
+
+Moreover, both imply the Original Szpiro Conjecture |Delta\_min| $<$= C'(eps)  N\^{}(6+eps) for all E/Q.*
+
+Proof.
+(2)  =$>$  (1) (Modified Szpiro implies abc): Given any coprime positive triple a + b = c, form its canonical Frey curve E\_\{a,b\} as in Theorem 2.2. Since a, b $>$ 0 and a + b = c,
+
+\begin{quote}
+a\^{}2 + ab + b\^{}2 = c\^{}2 - ab $>$= c\^{}2 - (c/2)\^{}2 = (3/4)c\^{}2.
+\end{quote}
+
+By Theorem 2.2, c\_4\^{}min $>$= a\^{}2 + ab + b\^{}2 $>$= (3/4)c\^{}2 and N(E\_\{a,b\}) $<$= 16  rad(abc*). Applying Modified Szpiro (3.1) with exponent 6 + 6eps gives:
+
+\begin{quote}
+(27/64)c\^{}6 $<$= |c\_4\^{}min|\^{}3 $<$= C(6eps)  N\^{}(6+6eps) $<$= C(6eps)  (16  rad(abc*))\^{}(6+6eps).
+\end{quote}
+
+Taking 6th roots yields c $<$= K(eps)  rad(abc*)\^{}(1+eps).
+
+(1)  =$>$  (2) (abc implies Modified Szpiro for ALL E/Q, including additive curves!): Let E/Q be any elliptic curve in global minimal Weierstrass form with invariants c\_4, c\_6, Delta = Delta\_min satisfying the fundamental syzygy
+
+\begin{quote}
+c\_4\^{}3 - c\_6\^{}2 = 1728 Delta.  (3.2)
+\end{quote}
+
+If c\_4 = 0 or c\_6 = 0, then E has j = 0 or 1728, so |c\_4|\^{}3 or |c\_6|\^{}2 equals 1728|Delta|, and since additive primes have v\_p(Delta) $<$= 10 (for p $>$= 5) while v\_p(N) = 2, (3.1) holds trivially with C = 1728  2\^{}12  3\^{}6. Assume c\_4c\_6 != 0, set M = max(|c\_4|\^{}3, |c\_6|\^{}2), and let g = gcd(|c\_4|\^{}3, c\_6\^{}2, 1728|Delta|). Dividing (3.2) by g yields a coprime integer triple U + V = W (up to sign) with max(|U|, |V|, |W|) $>$= M / g.
+
+Key Valuation Lemma (Minimality absorbs g at every prime p $>$= 5): We claim that for every prime p $>$= 5,
+
+\begin{quote}
+v\_p(g  rad(UVW)) $<$= v\_p(|c\_4|  |c\_6|  N*).  (3.3)
+\end{quote}
+
+Check all three reduction types at p $>$= 5:
+- Good reduction (p  not|  Delta): Then p  not|  g; if p  |  UVW, then p  |  c\_4c\_6, so LHS $<$= 1 $<$= v\_p(|c\_4||c\_6|).
+- Multiplicative reduction (p  |  Delta, p  not|  c\_4c\_6): Then p  not|  g, v\_p(N) = 1, and LHS $<$= 1 = v\_p(N).
+- Additive reduction (p  |  gcd(c\_4, c\_6, Delta)): Write alpha = v\_p(c\_4) $>$= 1, beta = v\_p(c\_6) $>$= 1, and gamma = v\_p(g) = min(3alpha, 2beta). At p $>$= 5, additive reduction has v\_p(N) = 2, and minimality forces alpha $<$= 3 or beta $<$= 5. We need gamma + 1 $<$= alpha + beta + 2, i.e., gamma $<$= alpha + beta + 1:
+- If gamma = 3alpha $<$= 2beta, then beta $>$= ceil(3alpha/2) and alpha $<$= 3: checking alpha  in  \{1, 2, 3\} gives (alpha, beta\_min) = (1, 2), (2, 3), (3, 5), for which 3alpha - (alpha + beta\_min) = 2alpha - beta\_min equals 0, 1, 1 --- all $<$= 1!
+- If gamma = 2beta $<$ 3alpha, then alpha $>$= floor(2beta/3) + 1 and beta $<$= 5: checking beta  in  \{1, 2, 3, 4, 5\} gives (alpha\_min, beta) = (1, 1), (2, 2), (3, 3), (3, 4), (4, 5), for which 2beta - (alpha\_min + beta) = beta - alpha\_min equals 0, 0, 0, 1, 1 --- all $<$= 1!
+
+Thus (3.3) holds at EVERY prime p $>$= 5! At p  in  \{2, 3\}, minimality bounds v\_2(g) $<$= 22 and v\_3(g) $<$= 16 uniformly, so g  rad(UVW) $<$= C\_0  |c\_4|  |c\_6|  N for an absolute constant C\_0. Applying the abc Conjecture with parameter delta $>$ 0 to (U, V, W) and noting |c\_4| $<$= M\^{}(1/3), |c\_6| $<$= M\^{}(1/2) (so |c\_4||c\_6| $<$= M\^{}(5/6)):
+
+\begin{quote}
+M = g  (M/g) $<$= g  K(delta)  rad(UVW)\^{}(1+delta) $<$= K(delta)  (g  rad(UVW*))\^{}(1+delta)
+\end{quote}
+\begin{quote}
+$<$= K(delta) C\_0\^{}(1+delta)  (M\^{}(5/6)  N)\^{}(1+delta).
+\end{quote}
+
+Dividing through by M\^{}((5/6)(1+delta)) gives M\^{}((1 - 5delta)/6) $<$= K'(delta)  N\^{}(1+delta), hence M $<$= C(eps)  N\^{}(6+eps) upon choosing delta = eps / (36 + 5eps). Finally, |Delta\_min| = |c\_4\^{}3 - c\_6\^{}2| / 1728 $<$= (2/1728)M gives Original Szpiro immediately.  
+
+
+\subsection{Remark 3.2 (Why Original Szpiro Splits from abc on Unbalanced Triples)}
+
+Suppose we only assume Original Szpiro |Delta\_min| $<$= C(eps)  N\^{}(6+eps) and apply it to E\_\{a,b\}. Because |Delta\_min| $>$= (abc*)\^{}2 / 256, Original Szpiro gives
+
+\begin{quote}
+(abc)\^{}2 $<$= 256 C(eps)  (16  rad(abc))\^{}(6+eps).
+\end{quote}
+
+When a, b, c are balanced (a  \~{}=  b  \~{}=  c/2), (abc)\^{}2   c\^{}6, recovering c  $<$$<$  rad(abc)\^{}(1+eps). When a is tiny (a = 1 or 2, b  \~{}=  c, like Reyssat's triple or Hall spikes), (abc)\^{}2   c\^{}4, so Original Szpiro gives only c  $<$$<$  rad(abc)\^{}(3/2 + eps) --- losing half a full exponent! This exact theoretical gap produces the dramatic ranking inversion between Original Szpiro sigma and Modified Szpiro sigma\_mod observed in Section 6.
+
+
+
+\section{The Smooth Archimedean Replacement: Gauss's AGM and the Exact Faltings Height Law}
+
+To complete the bridge from Paper III, we show how the Faltings height h\_F(E\_\{a,b\}) solves the exact Archimedean problem that destroyed Buium's p-Wronskian W\_p.
+
+
+\subsection{Theorem 4.1 (Exact AGM Period Lattice and Dual Dedekind eta Identity for Frey Curves)}
+
+Let E\_\{a,b\} : y\^{}2 = x(x - A)(x + B) be a canonical Frey curve for a + b = c (a, b, c $>$ 0) with minimal scaling u  in  \{1, 2\} from Theorem 2.2. Let AGM(x, y) denote Gauss's Arithmetic--Geometric Mean (the common limit of x\_\{n+1\} = (x\_n + y\_n)/2, y\_\{n+1\} = sqrt(x\_ny\_n)). Then the fundamental period lattice Lambda\_min = Zomega\_1\^{}min + Zomega\_2\^{}min of the Neron differential omega\_min on the global minimal model is purely rectangular with:
+
+\begin{quote}
+omega\_1\^{}min = u  pi / AGM(sqrtc, sqrta),  omega\_2\^{}min = i  u  pi / AGM(sqrtc, sqrtb*).  (4.1)
+\end{quote}
+
+Consequently, the Faltings/SageMath height h\_F(E) = -(1/2) ln Area(Lambda\_min) satisfies the exact dual identity
+
+\begin{quote}
+h\_F(E\_\{a,b\}) = -(1/2) ln(omega\_1\^{}min |omega\_2\^{}min|) = (1/12) ln|Delta\_min| - ln(2pi) - (1/2) ln(Im(tau) |eta(tau)|\^{}4),  (4.2)
+\end{quote}
+
+where tau = i  AGM(sqrtc, sqrta) / AGM(sqrtc, sqrtb) and eta(tau) = q\^{}(1/24) prod\_\{n$>$=1\}(1 - q\^{}n) (q = e\^{}(2piitau)) is Dedekind's eta function. The stable Faltings height h\_st and Deligne-normalized stable height h\_Del are:*
+
+\begin{quote}
+h\_st(E\_\{a,b\}) = h\_F(E\_\{a,b\}) + (1/12) ln(denom(j) / |Delta\_min|),  h\_Del(E\_\{a,b\}) = h\_st(E\_\{a,b\}) + (1/2) ln pi,  (4.3)
+\end{quote}
+
+where denom(j(E\_\{a,b\})) = (abc)\^{}2 / 2\^{}(min(8, 2k)) (so h\_st = h\_F identically for every semistable Frey curve k $>$= 4!).
+
+Proof. Order the three real roots of x(x - A)(x + B) = 0 as e\_1 $>$ e\_2 $>$ e\_3. Because \{A, B, -(A + B)\} = +/-\{a, b, -c\}, the total span is e\_1 - e\_3 = c and the two inner intervals \{e\_1 - e\_2, e\_2 - e\_3\} equal \{a, b\}. Integrating the raw differential omega\_raw = dx/(2y) around the real oval (e\_1  -$>$  infty  -$>$  e\_1) via x = e\_1 + c tan\^{}2theta gives:
+
+\begin{quote}
+omega\_1\^{}raw = int\_\{e\_1\}\^{}infty dx / sqrt((x - e\_1)(x - e\_2)(x - e\_3)) = 2 int\_0\^{}(pi/2) dtheta / sqrt(a cos\^{}2theta + c sin\^{}2theta) = pi / AGM(sqrtc, sqrta),
+\end{quote}
+
+by Gauss's classical AGM integral theorem. By the exact symmetry x  |-$>$  -x (swapping a $<$-$>$ b while fixing c), the pure-imaginary period around the bounded oval is omega\_2\^{}raw = ipi / AGM(sqrtc, sqrtb). Passing to the global minimal Weierstrass model via x = u\^{}2X + r, y = u\^{}3Y + sX + t scales the Neron differential by omega\_min = u*omega\_raw, proving (4.1).
+
+Equation (4.2) follows directly from Dedekind's modular discriminant identity Delta\_min = (2pi / omega\_1\^{}min)\^{}1\^{}2 eta(tau)\^{}2\^{}4 upon taking logarithms and solving for -ln(omega\_1\^{}min). For denom(j), recall j(E\_\{a,b\}) = (c\_4\^{}min)\^{}3 / Delta\_min = 256(a\^{}2 + ab + b\^{}2)\^{}3 / (abc)\^{}2. By Proposition 2.1, a\^{}2 + ab + b\^{}2 is odd and coprime to every odd prime dividing abc, so only powers of 2 can cancel between 2\^{}8 and (abc)\^{}2, leaving denom(j) = (abc)\^{}2 / 2\^{}(min(8, 2k)). For k $>$= 4, 2\^{}(min(8, 2k)) = 256 and Delta\_min = (abc)\^{}2/256 = denom(j), making h\_st = h\_F identically.  
+
+
+\subsection{Theorem 4.2 (Exact Asymptotic Faltings Height Law --- Why the Archimedean Blowup Vanishes!)}
+
+For any coprime triple a + b = c with 1 $<$= a $<$= b $<$ c and canonical minimal scale u  in  \{1, 2\}, the Faltings height satisfies
+
+\begin{quote}
+h\_F(E\_\{a,b\}) = (1/2) ln c - (1/2) ln ln(16c/a) - ln u - (1/2) ln pi + O(a/c)  (4.4)
+\end{quote}
+
+and for every semistable Frey curve (k $>$= 4, u = 2), the Deligne-normalized height cancels the -(1/2) ln pi constant identically:
+
+\begin{quote}
+h\_Del(E\_\{a,b\}) = (1/2) ln c - (1/2) ln ln(16c/a) - ln 2 + O(a/c).  (4.5)
+\end{quote}
+
+Consequently, the abc Conjecture is equivalent to the Faltings--Conductor Height Bound h\_st(E) $<$= (1/2 + eps) ln N(E) + C(eps), i.e., lim sup phi\_st(E) $<$= 1 where phi\_st(E) = 2h\_st(E) / ln N(E).
+
+Proof. Since b = c - a = c(1 - a/c), we have AGM(sqrtc, sqrtb) = sqrtc(1 + O(a/c)), while Gauss's small-argument asymptotic gives AGM(sqrtc, sqrta) = (pisqrtc / ln(16c/a))(1 + O(a/c)). Multiplying in (4.1) gives Area(Lambda\_min) = (u\^{}2 pi ln(16c/a) / c)(1 + O(a/c)). Taking -(1/2) ln Area(Lambda\_min) yields (4.4), and adding +(1/2) ln pi gives (4.5).  
+
+Stunning 5-Digit Empirical Check: Plugging de Weger's \#2 triple (a = 121, c = 48,234,496, u = 2) into the three-term asymptotic formula (4.5) gives (1/2)ln(48234496) - (1/2)ln(ln(6378115)) - ln(2) = 8.84579 - 1.37583 - 0.69315 = 6.77681, matching our exact AGM/Dedekind measurement 6.7768 to five significant digits! On Reyssat's \#1 triple (a = 2, c = 6,436,343, u = 1), formula (4.4) gives 7.83873 - 1.43839 - 0.57236 = 5.82798, matching our exact measurement 5.8280 to five significant digits! Contrast this serene 5.8280 with Buium's W\_2\_3 on the exact same triple in Series III (ln|W\_2\_3|  \~{}=  358, i.e. 10\^{}(155.5))!
+
+
+
+\section{Computational Architecture and LMFDB / SageMath Verification}
+
+We implemented the complete Frey--Szpiro--Faltings Engine in zero-warning C++20 (~/Downloads/abc-hall-engine/frey\_szpiro\_engine.cpp, compiled with clang++ -O3 -std=c++20 -Wall -Wextra on Apple Silicon ARM64). To guarantee zero overflow even on 27-digit Hall triples (x\^{}3 $<$= 10\^{}2\^{}7) and zero implementation error:
+
+1. Dual 2-Adic Verification: Every curve is analyzed BOTH by our full 11-step general tate\_p2() implementation (run on an overflow-free 128-bit 2-adic congruence model mod 2\^{}(min(k,16)+4) that preserves exact 2-adic Kodaira invariants) AND by Theorem 2.2, asserting 100\% agreement on u, v\_2(N), Kodaira symbol, and v\_2(Delta\_min) on every single curve.
+2. Dual Faltings-Height Verification: Every curve computes h\_F independently via Gauss's AGM (4.1) and via the modular Dedekind eta-function identity (4.2) (applying tau  |-$>$  -1/tau whenever Im(tau) $<$ 1 so q $<$= e\^{}(-2pi) converges to full IEEE-754 precision in under 20 terms), asserting |h\_AGM - h\_eta| $<$ 10\^{}-\^{}1\^{}1 on every curve.
+3. Module 0 Ground-Truth Benchmarks: Before touching the 58 Diophantine curves, the binary passes five independent LMFDB / Cremona / SageMath checks:
+
+\begin{verbatim}
+| Benchmark Curve | Equation / Triple | Exact Kodaira @ 2 | Conductor *N* | Computed *h*_F (Fal) | Computed *h*_st (Fal) | Ground-Truth Verification |
+| :--- | :--- | :---: | ---: | ---: | ---: | :--- |
+| **Cremona `32a2`** | *y*^2 = *x*^3 - *x* (1+1=2) | III | 32 | -0.963959335632 | -1.310532925912 | Exact *j* = 1728 (*h*_st = *h*_F - (1/2)ln 2) |
+| **Cremona `32a1`** | *y*^2 = *x*^3 + 4*x* | I_3* | 32 | **-0.617385745352** | **-1.310532925912** | **15-digit exact match to SageMath!** |
+| **Cremona `15a`** | 1 + 15 = 16 (*k* = 4) | **I_0 (Good!)** | **15** | -0.748851162363 | -0.748851162363 | Delta_min = 225, \|*h*_AGM - *h*_eta\| = `1.11e-16` |
+| **Cremona `24a`** | 1 + 2^3 = 3^2 (Catalan, *k* = 3) | III* | **24** | -0.298778695800 | -0.876401346390 | Delta_min = 82,944, \|*h*_AGM - *h*_eta\| = `2.22e-16` |
+| **Cremona `40a`** | 1 + 2^2 = 5 (*k* = 2) | I_1* | **40** | -0.548787372276 | -0.895360962556 | Delta_min = 6,400, \|*h*_AGM - *h*_eta\| = `0.00e+00` |
+\end{verbatim}
+
+
+
+\section{The 58-Curve Elliptic Observatory: Verified Empirical Results}
+
+Executing frey\_szpiro\_engine across all 58 curves completed in under 0.05 seconds with zero assertion failures and a maximum AGM-vs.-Dedekind-eta residual of 2.66  x  10\^{}-\^{}1\^{}5 across the entire observatory.
+
+
+\subsection{6.1 Dataset 1: All 34 Exhaustive Good abc Triples (c $<$= 10\^{}9, q $>$= 1.40)}
+
+Of the 34 good abc triples up to 10\^{}9, 27/34 (79.4\%) lift to semistable Frey curves at p = 2 (k $>$= 4), and exactly 1 (abc \#18) attains good reduction (I\_0) at p = 2:
+
+\begin{verbatim}
+| *abc* Rk | *q* | *v*_2 | Kod_2 | *v*_2(*N*) | Orig. sigma(Delta) | Mod. sigma_mod | *h*_F (Fal) | *h*_st (Fal) | *h*_Del (Del) | phi_st | Triple (*a* + *b* = *c*) |
+| ---: | ---: | ---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| **1** | **1.62991** | 1 | III | 5 | **5.3965** | 8.2625 | 5.8280 | 5.4814 | 6.0538 | **0.8847** | 2 + 3^1^0*109 = 23^5 *(Reyssat #1)* |
+| **2** | **1.62599** | 21 | I_3_4 | 1 | 6.8759 | **9.7559** | 6.2045 | 6.2045 | 6.7768 | **1.1405** | 11^2 + 3^2*5^6*7^3 = 2^2^1*23 *(de Weger #2)* |
+| 3 | 1.56789 | 1 | III | 5 | 4.4714 | 7.2194 | 2.4134 | 2.0668 | 2.6392 | 0.5091 | 1 + 2*3^7 = 5^4*7 |
+| **4** | 1.54708 | 11 | I_1_4 | 1 | 7.0495 | **9.2800** | 3.1941 | 3.1941 | 3.7664 | 0.8991 | 7^3 + 3^1^0 = 2^1^1*29 |
+| 5 | 1.48887 | 11 | I_1_4 | 1 | 6.4391 | 8.9330 | 3.7885 | 3.7885 | 4.3609 | 0.9059 | 11^2 + 3^9*13 = 2^1^1*5^3 |
+| 6 | 1.48291 | 15 | I_2_2 | 1 | 6.1704 | 8.8970 | 2.8046 | 2.8046 | 3.3770 | 0.7999 | 37 + 2^1^5 = 3^8*5 |
+| 7 | 1.47445 | 3 | III* | 3 | 5.5284 | 8.5769 | 7.6373 | 7.0597 | 7.6320 | 0.9652 | 1 + 3^1^6*7 = 2^3*11*23*53^3 |
+| 8 | 1.47414 | 10 | I_1_2 | 1 | 6.0876 | 8.8448 | 5.9785 | 5.9785 | 6.5508 | 1.0206 | 7^2 + 2^1^0*11*53^2 = 3^4*5^8 |
+| 9 | 1.47130 | 3 | III* | 3 | 6.8550 | 8.5560 | 7.7657 | 7.1881 | 7.7605 | 0.9966 | 3^4*199 + 11^8 = 2^3*5^7*7^3 |
+| 10 | 1.46192 | 7 | I_6 | 1 | 6.8542 | 8.7714 | 5.2733 | 5.2733 | 5.8457 | 1.0019 | 2^7*5^2 + 7^6*41 = 13^6 |
+| 11 | 1.45567 | 5 | I_2 | 1 | 4.7855 | 8.7338 | 1.4479 | 1.4479 | 2.0202 | 0.5415 | 1 + 2^5*3*5^2 = 7^4 |
+| 12 | 1.45134 | 20 | I_3_2 | 1 | 6.7821 | 8.7076 | 4.5562 | 4.5562 | 5.1285 | 0.9540 | 3^5*7 + 5^6*67 = 2^2^0 |
+| 13 | 1.44965 | 18 | I_2_8 | 1 | 5.3214 | 8.6979 | 5.6693 | 5.6693 | 6.2417 | 0.9757 | 1 + 3*5^5*47^2 = 2^1^8*79 |
+| 14 | 1.44506 | 1 | III | 5 | 5.6425 | 7.3245 | 4.7231 | 4.3765 | 4.9489 | 0.7492 | 2*13^2 + 5^8 = 3*19^4 |
+| 15 | 1.44331 | 12 | I_1_6 | 1 | 5.1644 | 8.6598 | 3.9238 | 3.9238 | 4.4961 | 0.8616 | 1 + 2^1^2*5^3 = 3^5*7^2*43 |
+| 16 | 1.44328 | 17 | I_2_6 | 1 | 7.1193 | 8.6594 | 6.4639 | 6.4639 | 7.0363 | 1.0538 | 3^2*19^3 + 5^1^1 = 2^1^7*373 |
+| 17 | 1.44097 | 15 | I_2_2 | 1 | 7.0883 | 8.6454 | 6.2060 | 6.2060 | 6.7784 | 1.0416 | 3^4*23^2 + 31^5 = 2^1^5*5^3*7 |
+| **18** | 1.43906 | **4** | **I_0** | **0** | 5.6143 | **9.1805** | 5.6319 | 5.6319 | 6.2043 | 1.0279 | 1 + 2^4*3^7*547 = 5^8*7^2 *(Good @ 2!)* |
+| 19 | 1.43501 | 10 | I_1_2 | 1 | 7.2610 | 8.5797 | 3.5647 | 3.5647 | 4.1371 | 0.9011 | 2^1^0*7 + 5^7 = 3^8*13 |
+| 20 | 1.43304 | 5 | I_2 | 1 | 6.3197 | 8.5983 | 7.3409 | 7.3409 | 7.9132 | 1.0531 | 31^2 + 3^5*5^9 = 2^5*23^4*53 |
+| 21 | 1.42955 | 24 | I_4_0 | 1 | 7.2787 | 8.5767 | 7.2514 | 7.2514 | 7.8238 | 1.0798 | 3^9*29 + 7^6*43^2 = 2^2^4*13 |
+| 22 | 1.42832 | 1 | III | 5 | 5.1235 | 7.4689 | 6.0644 | 5.7178 | 6.2902 | 0.8153 | 11 + 7^3*167^2 = 2*3^1^4 |
+| 23 | 1.42712 | 9 | I_1_0 | 1 | 6.9618 | 8.5626 | 6.9108 | 6.9108 | 7.4832 | 1.0546 | 3^1^0 + 7^8*23 = 2^9*509^2 |
+| 24 | 1.42657 | 7 | I_6 | 1 | 4.7080 | 8.5390 | 0.2176 | 0.2176 | 0.7900 | 0.1280 | 3 + 5^3 = 2^7 |
+| 25 | 1.42158 | 15 | I_2_2 | 1 | 7.0962 | 8.5287 | 6.2174 | 6.2174 | 6.7898 | 1.0324 | 5^7 + 11^5*13^2 = 2^1^5*7^2*17 |
+| **26** | 1.41450 | 17 | I_2_6 | 1 | **7.8284** | 8.4549 | 8.0841 | 8.0841 | 8.6564 | **1.1275** | 3^1^1*5^4 + 7*11^6*43 = 2^1^7*17^3 |
+| 27 | 1.41370 | 6 | I_4 | 1 | 7.1074 | 8.4797 | 5.4216 | 5.4216 | 5.9940 | 0.9961 | 2^6*5*137 + 3^1^4 = 13^6 |
+| 28 | 1.41328 | 8 | I_8 | 1 | 5.7351 | 8.4797 | 5.0751 | 5.0751 | 5.6474 | 0.9324 | 5^2 + 3^7*13^3 = 2^8*137^2 |
+| 29 | 1.41268 | 10 | I_1_2 | 1 | 5.3788 | 8.4761 | 3.4849 | 3.4849 | 4.0573 | 0.8148 | 5 + 3^1^1 = 2^1^0*173 |
+| 30 | 1.40705 | 3 | III* | 3 | 7.2763 | 8.2157 | 8.1011 | 7.5234 | 8.0958 | 0.9957 | 3^9*163 + 2^3*11^6*17 = 5^1^2 |
+| **31** | 1.40610 | 16 | I_2_4 | 1 | **7.8148** | 8.3990 | 8.2634 | 8.2634 | 8.8358 | **1.1275** | 2^1^6*41*71 + 3^1^5*7^2 = 19^7 |
+| 32 | 1.40608 | 11 | I_1_4 | 1 | 6.0918 | 8.4365 | 5.6331 | 5.6331 | 6.2055 | 0.9651 | 5*7^2 + 13^2*43^3 = 2^1^1*3^8 |
+| 33 | 1.40578 | 9 | I_1_0 | 1 | 6.6504 | 8.4337 | 4.3930 | 4.3930 | 4.9654 | 0.9174 | 13^3 + 2^9*37^2 = 3^2*5^7 |
+| 34 | 1.40426 | 7 | I_6 | 1 | 5.2086 | 8.4256 | 6.7240 | 6.7240 | 7.2964 | 0.9907 | 1 + 3^9*7^2*197 = 2^7*5^7*19 |
+\end{verbatim}
+
+
+\subsection{6.2 The Great Four-Way Ranking Inversion}
+
+Sorting the exact same 34 triples by the four fundamental arithmetic-geometric invariants exposes four starkly different winners --- proving empirically why subtle distinctions in abc vs. Szpiro vs. Faltings geometry matter:
+
+\begin{verbatim}
+| Metric & Conjectured Asymptotic Ceiling | #1 Champion in *c* <= 10^9 | Value | #2 Runner-Up | #3 Third Place | Geometric Mechanism Driving the Winner |
+| :--- | :--- | :---: | :--- | :--- | :--- |
+| ***abc* Quality *q*** (lim sup <= 1) | **Reyssat #1** (`2 + 3^1^0*109 = 23^5`) | `1.62991` | de Weger #2 (`1.62599`) | #3 (`1.56789`) | Pure prime-power compression of *c* vs. rad(*abc*); blind to 2-adic wildness and balance. |
+| **Original Szpiro sigma** (lim sup <= 6) | **`abc` #26** (`3^1^1*5^4 + 7*11^6*43 = 2^1^7*17^3`) | **`7.8284`** | **`abc` #31** (`7.8148`) | #21 (`7.2787`) | Rewards **balanced** triples (*a*/*c*  ~=  0.2) AND semistable *p* = 2; Reyssat plunges to `5.3965 < 6`! |
+| **Modified Szpiro sigma_mod** (lim sup <= 6) | **de Weger #2** (`11^2 + 3^2*5^6*7^3 = 2^2^1*23`) | **`9.7559`** | #4 (`9.2800`) | **#18 (`9.1805`, I_0!)** | Exact 6 x  equivalent of *abc* modulo *v*_2(*N*); **#18 jumps 15 spots** via *k* = 4 Good Reduction at 2! |
+| **Faltings Ratio phi_st** (lim sup <= 1) | **de Weger #2** (`11^2 + 3^2*5^6*7^3 = 2^2^1*23`) | **`1.1405`** (`phi_Del=1.2457`) | #26 (`1.1275`) | #31 (`1.1275`) | Tracks smooth AGM period covolume; penalizes small *c* via -(1/2) ln ln(16*c*/*a*) and wild *p* = 2. |
+\end{verbatim}
+
+
+\subsection{6.3 Dataset 2: All 10/10 Known Primitive Fermat--Catalan Solutions}
+
+\begin{verbatim}
+| # | *q* | *v*_2 | Kod_2 | *v*_2(*N*) | Orig. sigma(Delta) | Mod. sigma_mod | *h*_st (Fal) | phi_st | phi_Del | Primitive Fermat--Catalan Identity |
+| ---: | ---: | ---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| 1 | 1.2263 | 3 | III* | 3 | 3.5638 | 6.6673 | -0.8764 | -0.5515 | -0.1913 | 1^m + 2^3 = 3^2 |
+| 2 | 1.1757 | 5 | I_2 | 1 | 4.8048 | 6.8351 | 0.1891 | 0.1012 | 0.4075 | 2^5 + 7^2 = 3^4 |
+| 3 | 1.1988 | 9 | I_1_0 | 1 | 5.5470 | 7.0485 | 1.1034 | 0.4241 | 0.6440 | 13^2 + 7^3 = 2^9 |
+| 4 | 1.0945 | 7 | I_6 | 1 | 4.9055 | 6.5575 | 2.0600 | 0.5290 | 0.6759 | 2^7 + 17^3 = 71^2 |
+| 5 | 1.1575 | 2 | I_1* | 3 | 5.3844 | 6.8049 | 2.8012 | 0.5783 | 0.6965 | 3^5 + 11^4 = 122^2 |
+| 6 | 1.0570 | 2 | I_1* | 3 | **6.0317** | 6.2979 | 12.7042 | 0.8825 | 0.9222 | 33^8 + 1,549,034^2 = 15,613^3 |
+| 7 | 1.1222 | 3 | III* | 3 | 5.9500 | 6.6961 | 12.2975 | 0.8968 | 0.9386 | 1,414^3 + 2,213,459^2 = 65^7 |
+| 8 | 1.0884 | 3 | III* | 3 | 5.9744 | 6.5067 | 14.3273 | 0.9013 | 0.9373 | 9,262^3 + 15,312,283^2 = 113^7 |
+| **9** | 1.1412 | 6 | I_4 | 1 | 5.7196 | 6.8475 | 14.1909 | **0.9604** | **0.9991** | 17^7 + 76,271^3 = 21,063,928^2 |
+| 10 | 1.0611 | 3 | III* | 3 | 5.9300 | 6.3504 | 15.0839 | 0.8915 | 0.9253 | 43^8 + 96,222^3 = 30,042,907^2 |
+\end{verbatim}
+
+Remarkable Finding: Every single one of the 10 known primitive Fermat--Catalan solutions in human history lies strictly below the asymptotic Faltings ceiling (phi\_st $<$ 1.00 AND phi\_Del $<$ 1.00, with \#9 touching phi\_Del = 0.9991), and 9 of 10 even lie strictly below Original Szpiro sigma $<$ 6.00 (with \#6 barely edging 6.0317 due to its balanced 37\%/63\% split).
+
+
+\subsection{6.4 Dataset 3: Top 14 Hall Conjecture Spikes (x $<$= 10\^{}9, r $>$= 1.00 + Rank 19)}
+
+\begin{verbatim}
+| Hall Rk | *q* | *v*_2 | Kod_2 | *v*_2(*N*) | Orig. sigma(Delta) | Mod. sigma_mod | *h*_st (Fal) | phi_st | phi_Del | Hall Spike (*x*^3 - *y*^2 = *k*) |
+| ---: | ---: | ---: | :---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| **1** | 1.0317 | 1 | III | 5 | **4.2280** | 6.0224 | 22.8850 | 0.8693 | 0.8910 | *x* = 28,187,351, *k* = -1,090 (*r* = 4.8708) |
+| 2 | 1.0597 | 3 | III* | 3 | 4.3390 | 6.3391 | 10.0726 | 0.7861 | 0.8308 | *x* = 5,234, *k* = -17 (*r* = 4.2557) |
+| 3 | 1.1179 | 3 | III* | 3 | 4.5561 | 6.6799 | 16.1658 | 0.9078 | 0.9399 | *x* = 720,114, *k* = -225 (*r* = 3.7715) |
+| 4 | 1.1220 | 1 | III | 5 | 4.1890 | 6.3181 | 9.9107 | 0.7928 | 0.8386 | *x* = 8,158, *k* = -24 (*r* = 3.7634) |
+| 5 | 1.0849 | 8 | I_8 | 1 | 4.4950 | 6.5095 | 17.5418 | 0.9225 | 0.9526 | *x* = 939,787, *k* = +307 (*r* = 3.1577) |
+| 6 | 1.0638 | 3 | III* | 3 | 4.3438 | 6.3678 | 15.1842 | 0.8564 | 0.8887 | *x* = 367,806, *k* = +207 (*r* = 2.9298) |
+| 7 | 1.2263 | 3 | III* | 3 | 3.5638 | 6.6673 | -0.8764 | -0.5515 | -0.1913 | *x* = 2, *k* = -1 (*r* = 1.4142) |
+| 8 | 1.0173 | 1 | III | 5 | 4.2015 | 5.9595 | 26.0579 | 0.8729 | 0.8921 | *x* = 384,242,766, *k* = -14,668 (*r* = 1.3364) |
+| 9 | 1.0048 | 3 | III* | 3 | 4.2908 | 6.0283 | 26.5443 | 0.8782 | 0.8972 | *x* = 390,620,082, *k* = -14,857 (*r* = 1.3303) |
+| 10 | 1.0037 | 3 | III* | 3 | 4.2848 | 6.0217 | 24.6858 | 0.8700 | 0.8902 | *x* = 110,781,386, *k* = -8,569 (*r* = 1.2283) |
+| 11 | 1.0944 | 2 | I_1* | 3 | 4.4837 | 6.5499 | 22.7265 | **0.9394** | **0.9631** | *x* = 154,319,269, *k* = -11,492 (*r* = 1.0810) |
+| 12 | 1.0541 | 1 | III | 5 | 4.3158 | 6.0922 | 16.7274 | 0.8442 | 0.8730 | *x* = 421,351, *k* = -618 (*r* = 1.0503) |
+| 13 | 1.0930 | 6 | I_4 | 1 | 4.5577 | 6.5577 | 14.1847 | 0.9027 | 0.9391 | *x* = 93,844, *k* = -297 (*r* = 1.0314) |
+| **19** | **1.3266** | 15 | I_2_2 | 1 | **5.0953** | **7.9594** | 2.7240 | 0.6951 | 0.8412 | *x* = 32, *k* = +7 (*r* = 0.8081, max *q*!) |
+\end{verbatim}
+
+Exact Structural Law for Hall Frey Curves: Because a Hall spike satisfies |k|  \~{}=  sqrtx/r  \~{}=  c\^{}(1/6)/r, its discriminant scales as |Delta\_min|   (abc)\^{}2  \~{}=  (c  c  c\^{}(1/6))\^{}2 = c\^{}(13/3) rather than c\^{}6! Consequently, its Original Szpiro ratio is compressed to sigma  \~{}=  (13/3)q  \~{}=  4.33q (4.2280 on Gebel--Peth --Zimmer Rank 1, well below 6!), whereas its Modified Szpiro ratio recovers the full 6q scale (6.0224, and 7.9594 on the 2\^{}5-compressed Rank 19 spike x = 32, k = +7).
+
+
+
+\section{Synthesis and Series V Horizons}
+
+Taken together, Series III and Series IV complete a unified conceptual arc:
+
+- In Series III, we tried to differentiate a + b = c inside Z itself and hit the No-Free-Lunch Wall: Buium's W\_p exploded to 10\^{}(155.5) at the Archimedean place while W\_arith broke addition.
+- In Series IV, lifting a + b = c to the canonical Frey--Hellegouarch curve E\_\{a,b\} completely resolved the Archimedean blowup: Gauss's AGM period covolume produces a smooth, exact logarithmic Faltings height h\_Del(E\_\{a,b\}) = (1/2) ln c - (1/2) ln ln(16c/a) - ln 2 + O(a/c) matching Dedekind's eta-function to 15 decimal places across all 58 benchmark curves, while Tate's Algorithm turns rad(abc) cleanly into the conductor N(E).
+
+Why, then, does the abc / Szpiro--Faltings Conjecture remain open even after crossing into elliptic-curve geometry? Because proving Fermat's Last Theorem required only level-lowering (Ribet + Wiles) --- showing a modular form of weight 2 and level 2 cannot exist --- whereas proving Szpiro--Faltings requires an effective upper bound on the Faltings height h\_F(E) purely in terms of the modular level N(E) (equivalently, bounding the degree of the modular parametrization phi : X\_0(N)  -$>$  E polynomially in N, known as the Degree Conjecture of Frey and Mai--Murty!).
+
+That points directly to the natural next frontier for Series V:
+1. Modular Parametrization \& L-Function Special Values of Frey Curves: For our smallest high-quality Frey curves (such as 24a, 15a, 3 + 5\^{}3 = 2\^{}7 at N = 30, and 1 + 2\^{}535\^{}2 = 7\^{}4 at N = 210), compute exact Frobenius traces a\_p = p + 1 - \#E( \_p), modular L-series L(E, 1), and the modular degree deg(phi : X\_0(N)  -$>$  E) directly --- empirically testing Frey's Degree Conjecture (deg phi $<$= C(eps)  N\^{}(2+eps)  =$>$  abc*!) alongside our Faltings heights.
+2. Scaling the Exhaustive abc \& Szpiro Observatory to c $<$= 10\^{}1\^{}0: Extend Series II's 10-window radical sieve to 100 windows (all 51 good abc triples up to 10\^{}1\^{}0) and pipe them directly into frey\_szpiro\_engine to hunt for even higher Original Szpiro (sigma $>$ 7.83) and Faltings--Conductor (phi\_st $>$ 1.14) champions.
+
+
+
+\section{References}
+
+1. Silverman, J. H. (1994). Advanced Topics in the Arithmetic of Elliptic Curves (Chapter IV,  9: Tate's Algorithm). Graduate Texts in Mathematics, Vol. 151, Springer-Verlag.
+2. Frey, G. (1986). Links between stable elliptic curves and certain Diophantine equations. Annales Universitatis Saraviensis, Series Mathematicae, 1, 1--40.
+3. Szpiro, L. (1981). Seminaire sur les pinceaux de courbes de genre au moins deux. Asterisque 86, Societe Mathematique de France.
+4. Szpiro, L. (1990). Discriminant et conducteur des courbes elliptiques. Asterisque 183, 7--18.
+5. Faltings, G. (1983). Endlichkeitssatze fur abelsche Varietaten uber Zahlkorpern. Inventiones Mathematicae, 73(3), 349--366.
+6. Deligne, P. (1985). Preuve des conjectures de Tate et de Shafarevitch (d'apres G. Faltings). Seminaire Bourbaki, Expose 616, Asterisque 121--122, 25--41.
+7. Masser, D. W. (1985). Open problems. In Proceedings of the Symposium on Analytic Number Theory (ed. W. W. L. Chen), Imperial College, London.
+8. Oesterle, J. (1988). Nouvelles approches du "theoreme" de Fermat. Seminaire Bourbaki, Expose 694, Asterisque 161--162, 165--186.
+9. Cohen, H. (1993). A Course in Computational Algebraic Number Theory (Algorithm 7.5.1: Tate's Algorithm). Graduate Texts in Mathematics, Vol. 138, Springer-Verlag.
+10. Cremona, J. E. (1997). Algorithms for Modular Elliptic Curves (2nd ed.). Cambridge University Press; and the LMFDB Collaboration (The L-functions and Modular Forms Database).
+11. Silverman, J. H. (1986). Heights and Elliptic Curves. In Arithmetic Geometry (eds. G. Cornell \& J. H. Silverman), Springer-Verlag, 253--265.
+12. SVH ---  The Philosophers (2026). Complex-Plane Infinite Descent and 2\^{}8-Slot Modular Cube Sieving for the Beal Conjecture. Companion SVH Monograph I.
+13. SVH ---  The Philosophers (2026). The abc--Hall--Fermat--Catalan Frontier: Exact Radical-Bounding Sieving, Billion-Cube Gap Discovery, and Hyperbolic Search Engines. Companion SVH Monograph II.
+14. SVH ---  The Philosophers (2026). Integer Wronskians and the No-Free-Lunch Wall of the abc Conjecture: Buium p-Derivations, Arithmetic Derivatives, and the Archimedean Obstruction. Companion SVH Monograph III.
+15. Reproducible C++20 source code and 58-curve dual-verified observatory: ~/Downloads/abc-hall-engine/frey\_szpiro\_engine.cpp.
+
+
+  The Silver Horses ride on.
+
+\end{document}

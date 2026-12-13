@@ -1,0 +1,1130 @@
+{
+  "gate1": {
+    "fc10_observatory": [
+      {
+        "label": "Catalan",
+        "eq": "1^7 + 2^3 = 3^2",
+        "log10_M": 0.954,
+        "log10_R": 0.778,
+        "log10_N": 1.681,
+        "q_abc": 1.2263,
+        "sigma_mod": 5.4735,
+        "sigma_D": 2.9257,
+        "f2": 4
+      },
+      {
+        "label": "FC-2",
+        "eq": "2^5 + 7^2 = 3^4",
+        "log10_M": 1.908,
+        "log10_R": 1.623,
+        "log10_N": 1.623,
+        "q_abc": 1.1757,
+        "sigma_mod": 6.8351,
+        "sigma_D": 4.8048,
+        "f2": 1
+      },
+      {
+        "label": "FC-3",
+        "eq": "7^3 + 13^2 = 2^9",
+        "log10_M": 2.709,
+        "log10_R": 2.26,
+        "log10_N": 3.163,
+        "q_abc": 1.1988,
+        "sigma_mod": 6.1781,
+        "sigma_D": 5.1053,
+        "f2": 4
+      },
+      {
+        "label": "FC-4",
+        "eq": "2^7 + 17^3 = 71^2",
+        "log10_M": 3.703,
+        "log10_R": 3.383,
+        "log10_N": 3.383,
+        "q_abc": 1.0945,
+        "sigma_mod": 6.5575,
+        "sigma_D": 4.9055,
+        "f2": 1
+      },
+      {
+        "label": "FC-5",
+        "eq": "3^5 + 11^4 = 122^2",
+        "log10_M": 4.173,
+        "log10_R": 3.605,
+        "log10_N": 4.508,
+        "q_abc": 1.1575,
+        "sigma_mod": 6.3504,
+        "sigma_D": 5.0249,
+        "f2": 4
+      },
+      {
+        "label": "FC-6",
+        "eq": "17^7 + 76271^3 = 21063928^2",
+        "log10_M": 14.647,
+        "log10_R": 12.834,
+        "log10_N": 12.834,
+        "q_abc": 1.1412,
+        "sigma_mod": 6.8475,
+        "sigma_D": 5.7196,
+        "f2": 1
+      },
+      {
+        "label": "FC-7",
+        "eq": "1414^3 + 2213459^2 = 65^7",
+        "log10_M": 12.69,
+        "log10_R": 11.308,
+        "log10_N": 11.91,
+        "q_abc": 1.1222,
+        "sigma_mod": 6.6961,
+        "sigma_D": 5.95,
+        "f2": 3
+      },
+      {
+        "label": "FC-8",
+        "eq": "9262^3 + 15312283^2 = 113^7",
+        "log10_M": 14.372,
+        "log10_R": 13.205,
+        "log10_N": 13.807,
+        "q_abc": 1.0884,
+        "sigma_mod": 6.5067,
+        "sigma_D": 5.9744,
+        "f2": 3
+      },
+      {
+        "label": "FC-9",
+        "eq": "43^8 + 96222^3 = 30042907^2",
+        "log10_M": 14.955,
+        "log10_R": 14.094,
+        "log10_N": 14.998,
+        "q_abc": 1.0611,
+        "sigma_mod": 6.2229,
+        "sigma_D": 5.811,
+        "f2": 4
+      },
+      {
+        "label": "FC-10",
+        "eq": "33^8 + 1549034^2 = 15613^3",
+        "log10_M": 12.58,
+        "log10_R": 11.902,
+        "log10_N": 12.805,
+        "q_abc": 1.057,
+        "sigma_mod": 6.1498,
+        "sigma_D": 5.8899,
+        "f2": 4
+      }
+    ],
+    "max_fc_q_abc": 1.2263,
+    "max_fc_sigma_mod": 6.8475,
+    "nearmiss_samples": [],
+    "bifurcation_curve": [
+      {
+        "log10_R": 2,
+        "log10_M_beal_min": 2.96,
+        "log10_M_target_szpiro": 6.41,
+        "log10_log10_M_stewart_yu": 2.29,
+        "target_closes_here": false
+      },
+      {
+        "log10_R": 5,
+        "log10_M_beal_min": 7.39,
+        "log10_M_target_szpiro": 10.41,
+        "log10_log10_M_stewart_yu": 4.49,
+        "target_closes_here": false
+      },
+      {
+        "log10_R": 10,
+        "log10_M_beal_min": 14.79,
+        "log10_M_target_szpiro": 17.07,
+        "log10_log10_M_stewart_yu": 7.06,
+        "target_closes_here": false
+      },
+      {
+        "log10_R": 15,
+        "log10_M_beal_min": 22.18,
+        "log10_M_target_szpiro": 23.74,
+        "log10_log10_M_stewart_yu": 9.25,
+        "target_closes_here": false
+      },
+      {
+        "log10_R": 20,
+        "log10_M_beal_min": 29.58,
+        "log10_M_target_szpiro": 30.41,
+        "log10_log10_M_stewart_yu": 11.29,
+        "target_closes_here": false
+      },
+      {
+        "log10_R": 25,
+        "log10_M_beal_min": 36.97,
+        "log10_M_target_szpiro": 37.07,
+        "log10_log10_M_stewart_yu": 13.25,
+        "target_closes_here": false
+      },
+      {
+        "log10_R": 30,
+        "log10_M_beal_min": 44.37,
+        "log10_M_target_szpiro": 43.74,
+        "log10_log10_M_stewart_yu": 15.16,
+        "target_closes_here": true
+      },
+      {
+        "log10_R": 38,
+        "log10_M_beal_min": 56.2,
+        "log10_M_target_szpiro": 54.41,
+        "log10_log10_M_stewart_yu": 18.13,
+        "target_closes_here": true
+      }
+    ],
+    "exact_failure_locus": "Exponential-vs-Polynomial Bifurcation: Stewart-Yu/Pasten upper bound scales as exp(R^alpha), diverging by >10^13 orders of magnitude in log(M) from polynomial C_0*N^(6+eta)."
+  },
+  "gate2": {
+    "kraus_deep": {
+      "max_q": 5000,
+      "primes_tested": 71,
+      "unsaturated_count": 4,
+      "max_unsaturated_q": 17,
+      "targets": [
+        {
+          "label": "864a1^(+2)",
+          "is_cm": false,
+          "killed_at": []
+        },
+        {
+          "label": "864a1^(-3)",
+          "is_cm": false,
+          "killed_at": []
+        },
+        {
+          "label": "864b1^(+2)",
+          "is_cm": false,
+          "killed_at": []
+        },
+        {
+          "label": "864b1^(-6)",
+          "is_cm": false,
+          "killed_at": []
+        },
+        {
+          "label": "864c1^(+1)",
+          "is_cm": false,
+          "killed_at": []
+        },
+        {
+          "label": "864c1^(+2)",
+          "is_cm": false,
+          "killed_at": []
+        },
+        {
+          "label": "27a1^(-2)",
+          "is_cm": true,
+          "killed_at": []
+        },
+        {
+          "label": "27a1^(+6)",
+          "is_cm": true,
+          "killed_at": []
+        },
+        {
+          "label": "288a1^(+1)",
+          "is_cm": true,
+          "killed_at": []
+        },
+        {
+          "label": "288a1^(+2)",
+          "is_cm": true,
+          "killed_at": []
+        }
+      ],
+      "saturation_curve": [
+        {
+          "q": 5,
+          "mod132": 5,
+          "n_c11": 5,
+          "traces": 8,
+          "orbits": 9
+        },
+        {
+          "q": 7,
+          "mod132": 7,
+          "n_c11": 7,
+          "traces": 6,
+          "orbits": 14
+        },
+        {
+          "q": 13,
+          "mod132": 13,
+          "n_c11": 13,
+          "traces": 10,
+          "orbits": 29
+        },
+        {
+          "q": 17,
+          "mod132": 17,
+          "n_c11": 17,
+          "traces": 9,
+          "orbits": 39
+        },
+        {
+          "q": 19,
+          "mod132": 19,
+          "n_c11": 19,
+          "traces": 11,
+          "orbits": 44
+        },
+        {
+          "q": 23,
+          "mod132": 23,
+          "n_c11": 3,
+          "traces": 11,
+          "orbits": 24
+        },
+        {
+          "q": 67,
+          "mod132": 67,
+          "n_c11": 7,
+          "traces": 11,
+          "orbits": 74
+        },
+        {
+          "q": 89,
+          "mod132": 89,
+          "n_c11": 9,
+          "traces": 11,
+          "orbits": 99
+        },
+        {
+          "q": 199,
+          "mod132": 67,
+          "n_c11": 19,
+          "traces": 11,
+          "orbits": 224
+        },
+        {
+          "q": 331,
+          "mod132": 67,
+          "n_c11": 31,
+          "traces": 11,
+          "orbits": 374
+        },
+        {
+          "q": 353,
+          "mod132": 89,
+          "n_c11": 33,
+          "traces": 11,
+          "orbits": 399
+        },
+        {
+          "q": 397,
+          "mod132": 1,
+          "n_c11": 37,
+          "traces": 11,
+          "orbits": 449
+        },
+        {
+          "q": 419,
+          "mod132": 23,
+          "n_c11": 39,
+          "traces": 11,
+          "orbits": 474
+        },
+        {
+          "q": 463,
+          "mod132": 67,
+          "n_c11": 43,
+          "traces": 11,
+          "orbits": 524
+        },
+        {
+          "q": 617,
+          "mod132": 89,
+          "n_c11": 57,
+          "traces": 11,
+          "orbits": 699
+        },
+        {
+          "q": 661,
+          "mod132": 1,
+          "n_c11": 61,
+          "traces": 11,
+          "orbits": 749
+        },
+        {
+          "q": 683,
+          "mod132": 23,
+          "n_c11": 63,
+          "traces": 11,
+          "orbits": 774
+        },
+        {
+          "q": 727,
+          "mod132": 67,
+          "n_c11": 67,
+          "traces": 11,
+          "orbits": 824
+        },
+        {
+          "q": 859,
+          "mod132": 67,
+          "n_c11": 79,
+          "traces": 11,
+          "orbits": 974
+        },
+        {
+          "q": 881,
+          "mod132": 89,
+          "n_c11": 81,
+          "traces": 11,
+          "orbits": 999
+        },
+        {
+          "q": 947,
+          "mod132": 23,
+          "n_c11": 87,
+          "traces": 11,
+          "orbits": 1074
+        },
+        {
+          "q": 991,
+          "mod132": 67,
+          "n_c11": 91,
+          "traces": 11,
+          "orbits": 1124
+        },
+        {
+          "q": 1013,
+          "mod132": 89,
+          "n_c11": 93,
+          "traces": 11,
+          "orbits": 1149
+        },
+        {
+          "q": 1123,
+          "mod132": 67,
+          "n_c11": 103,
+          "traces": 11,
+          "orbits": 1274
+        },
+        {
+          "q": 1277,
+          "mod132": 89,
+          "n_c11": 117,
+          "traces": 11,
+          "orbits": 1449
+        },
+        {
+          "q": 1321,
+          "mod132": 1,
+          "n_c11": 121,
+          "traces": 11,
+          "orbits": 1499
+        },
+        {
+          "q": 1409,
+          "mod132": 89,
+          "n_c11": 129,
+          "traces": 11,
+          "orbits": 1599
+        },
+        {
+          "q": 1453,
+          "mod132": 1,
+          "n_c11": 133,
+          "traces": 11,
+          "orbits": 1649
+        },
+        {
+          "q": 1607,
+          "mod132": 23,
+          "n_c11": 147,
+          "traces": 11,
+          "orbits": 1824
+        },
+        {
+          "q": 1783,
+          "mod132": 67,
+          "n_c11": 163,
+          "traces": 11,
+          "orbits": 2024
+        },
+        {
+          "q": 1871,
+          "mod132": 23,
+          "n_c11": 171,
+          "traces": 11,
+          "orbits": 2124
+        },
+        {
+          "q": 2003,
+          "mod132": 23,
+          "n_c11": 183,
+          "traces": 11,
+          "orbits": 2274
+        },
+        {
+          "q": 2069,
+          "mod132": 89,
+          "n_c11": 189,
+          "traces": 11,
+          "orbits": 2349
+        },
+        {
+          "q": 2113,
+          "mod132": 1,
+          "n_c11": 193,
+          "traces": 11,
+          "orbits": 2399
+        },
+        {
+          "q": 2179,
+          "mod132": 67,
+          "n_c11": 199,
+          "traces": 11,
+          "orbits": 2474
+        },
+        {
+          "q": 2267,
+          "mod132": 23,
+          "n_c11": 207,
+          "traces": 11,
+          "orbits": 2574
+        },
+        {
+          "q": 2311,
+          "mod132": 67,
+          "n_c11": 211,
+          "traces": 11,
+          "orbits": 2624
+        },
+        {
+          "q": 2333,
+          "mod132": 89,
+          "n_c11": 213,
+          "traces": 11,
+          "orbits": 2649
+        },
+        {
+          "q": 2377,
+          "mod132": 1,
+          "n_c11": 217,
+          "traces": 11,
+          "orbits": 2699
+        },
+        {
+          "q": 2399,
+          "mod132": 23,
+          "n_c11": 219,
+          "traces": 11,
+          "orbits": 2724
+        },
+        {
+          "q": 2531,
+          "mod132": 23,
+          "n_c11": 231,
+          "traces": 11,
+          "orbits": 2874
+        },
+        {
+          "q": 2663,
+          "mod132": 23,
+          "n_c11": 243,
+          "traces": 11,
+          "orbits": 3024
+        },
+        {
+          "q": 2707,
+          "mod132": 67,
+          "n_c11": 247,
+          "traces": 11,
+          "orbits": 3074
+        },
+        {
+          "q": 2729,
+          "mod132": 89,
+          "n_c11": 249,
+          "traces": 11,
+          "orbits": 3099
+        },
+        {
+          "q": 2861,
+          "mod132": 89,
+          "n_c11": 261,
+          "traces": 11,
+          "orbits": 3249
+        },
+        {
+          "q": 2927,
+          "mod132": 23,
+          "n_c11": 267,
+          "traces": 11,
+          "orbits": 3324
+        },
+        {
+          "q": 2971,
+          "mod132": 67,
+          "n_c11": 271,
+          "traces": 11,
+          "orbits": 3374
+        },
+        {
+          "q": 3037,
+          "mod132": 1,
+          "n_c11": 277,
+          "traces": 11,
+          "orbits": 3449
+        },
+        {
+          "q": 3169,
+          "mod132": 1,
+          "n_c11": 289,
+          "traces": 11,
+          "orbits": 3599
+        },
+        {
+          "q": 3191,
+          "mod132": 23,
+          "n_c11": 291,
+          "traces": 11,
+          "orbits": 3624
+        },
+        {
+          "q": 3257,
+          "mod132": 89,
+          "n_c11": 297,
+          "traces": 11,
+          "orbits": 3699
+        },
+        {
+          "q": 3301,
+          "mod132": 1,
+          "n_c11": 301,
+          "traces": 11,
+          "orbits": 3749
+        },
+        {
+          "q": 3323,
+          "mod132": 23,
+          "n_c11": 303,
+          "traces": 11,
+          "orbits": 3774
+        },
+        {
+          "q": 3389,
+          "mod132": 89,
+          "n_c11": 309,
+          "traces": 11,
+          "orbits": 3849
+        },
+        {
+          "q": 3433,
+          "mod132": 1,
+          "n_c11": 313,
+          "traces": 11,
+          "orbits": 3899
+        },
+        {
+          "q": 3499,
+          "mod132": 67,
+          "n_c11": 319,
+          "traces": 11,
+          "orbits": 3974
+        },
+        {
+          "q": 3631,
+          "mod132": 67,
+          "n_c11": 331,
+          "traces": 11,
+          "orbits": 4124
+        },
+        {
+          "q": 3697,
+          "mod132": 1,
+          "n_c11": 337,
+          "traces": 11,
+          "orbits": 4199
+        },
+        {
+          "q": 3719,
+          "mod132": 23,
+          "n_c11": 339,
+          "traces": 11,
+          "orbits": 4224
+        },
+        {
+          "q": 3851,
+          "mod132": 23,
+          "n_c11": 351,
+          "traces": 11,
+          "orbits": 4374
+        },
+        {
+          "q": 3917,
+          "mod132": 89,
+          "n_c11": 357,
+          "traces": 11,
+          "orbits": 4449
+        },
+        {
+          "q": 4027,
+          "mod132": 67,
+          "n_c11": 367,
+          "traces": 11,
+          "orbits": 4574
+        },
+        {
+          "q": 4049,
+          "mod132": 89,
+          "n_c11": 369,
+          "traces": 11,
+          "orbits": 4599
+        },
+        {
+          "q": 4093,
+          "mod132": 1,
+          "n_c11": 373,
+          "traces": 11,
+          "orbits": 4649
+        },
+        {
+          "q": 4159,
+          "mod132": 67,
+          "n_c11": 379,
+          "traces": 11,
+          "orbits": 4724
+        },
+        {
+          "q": 4357,
+          "mod132": 1,
+          "n_c11": 397,
+          "traces": 11,
+          "orbits": 4949
+        },
+        {
+          "q": 4423,
+          "mod132": 67,
+          "n_c11": 403,
+          "traces": 11,
+          "orbits": 5024
+        },
+        {
+          "q": 4621,
+          "mod132": 1,
+          "n_c11": 421,
+          "traces": 11,
+          "orbits": 5249
+        },
+        {
+          "q": 4643,
+          "mod132": 23,
+          "n_c11": 423,
+          "traces": 11,
+          "orbits": 5274
+        },
+        {
+          "q": 4951,
+          "mod132": 67,
+          "n_c11": 451,
+          "traces": 11,
+          "orbits": 5624
+        },
+        {
+          "q": 4973,
+          "mod132": 89,
+          "n_c11": 453,
+          "traces": 11,
+          "orbits": 5649
+        }
+      ]
+    },
+    "noncm_6_matrix": [
+      {
+        "curve": "864a1^(+2)",
+        "f2": 6,
+        "kod2": "I5*",
+        "v2D": 15,
+        "t2_mod8": 5,
+        "f3": 3,
+        "kod3": "II",
+        "v3D": 3,
+        "t3_mod3": 1,
+        "a11_mod11": 8,
+        "allows_2parA": true,
+        "forced_3_branch": "3 nmid ABC ONLY",
+        "symplectic_3_note": "Symplectic (+) on matching t3 branch (Freitas-Kraus p=3 Dic_12, (-1/11)=-1)"
+      },
+      {
+        "curve": "864a1^(-3)",
+        "f2": 5,
+        "kod2": "I0*",
+        "v2D": 9,
+        "t2_mod8": 5,
+        "f3": 3,
+        "kod3": "IV*",
+        "v3D": 9,
+        "t3_mod3": 1,
+        "a11_mod11": 8,
+        "allows_2parA": false,
+        "forced_3_branch": "3 nmid ABC ONLY",
+        "symplectic_3_note": "Symplectic (+) on matching t3 branch (Freitas-Kraus p=3 Dic_12, (-1/11)=-1)"
+      },
+      {
+        "curve": "864b1^(+2)",
+        "f2": 6,
+        "kod2": "II",
+        "v2D": 6,
+        "t2_mod8": 5,
+        "f3": 3,
+        "kod3": "II",
+        "v3D": 3,
+        "t3_mod3": -1,
+        "a11_mod11": 6,
+        "allows_2parA": true,
+        "forced_3_branch": "3|A ONLY",
+        "symplectic_3_note": "Symplectic (+) on matching t3 branch (Freitas-Kraus p=3 Dic_12, (-1/11)=-1)"
+      },
+      {
+        "curve": "864b1^(-6)",
+        "f2": 6,
+        "kod2": "II",
+        "v2D": 6,
+        "t2_mod8": 5,
+        "f3": 3,
+        "kod3": "IV*",
+        "v3D": 9,
+        "t3_mod3": -1,
+        "a11_mod11": 5,
+        "allows_2parA": true,
+        "forced_3_branch": "3|A ONLY",
+        "symplectic_3_note": "Symplectic (+) on matching t3 branch (Freitas-Kraus p=3 Dic_12, (-1/11)=-1)"
+      },
+      {
+        "curve": "864c1^(+1)",
+        "f2": 5,
+        "kod2": "III*",
+        "v2D": 12,
+        "t2_mod8": 5,
+        "f3": 3,
+        "kod3": "IV",
+        "v3D": 5,
+        "t3_mod3": -1,
+        "a11_mod11": 9,
+        "allows_2parA": false,
+        "forced_3_branch": "3|A ONLY",
+        "symplectic_3_note": "Symplectic (+) on matching t3 branch (Freitas-Kraus p=3 Dic_12, (-1/11)=-1)"
+      },
+      {
+        "curve": "864c1^(+2)",
+        "f2": 6,
+        "kod2": "II",
+        "v2D": 6,
+        "t2_mod8": 5,
+        "f3": 3,
+        "kod3": "IV",
+        "v3D": 5,
+        "t3_mod3": -1,
+        "a11_mod11": 2,
+        "allows_2parA": true,
+        "forced_3_branch": "3|A ONLY",
+        "symplectic_3_note": "Symplectic (+) on matching t3 branch (Freitas-Kraus p=3 Dic_12, (-1/11)=-1)"
+      }
+    ],
+    "cm_121b1_ladder": [
+      {
+        "n": 1,
+        "log10_denom": 0.0,
+        "h_naive": 1.386,
+        "h_over_n2": 1.3863
+      },
+      {
+        "n": 2,
+        "log10_denom": 0.0,
+        "h_naive": 0.693,
+        "h_over_n2": 0.1733
+      },
+      {
+        "n": 3,
+        "log10_denom": 0.6,
+        "h_naive": 1.609,
+        "h_over_n2": 0.1788
+      },
+      {
+        "n": 4,
+        "log10_denom": 0.0,
+        "h_naive": 0.693,
+        "h_over_n2": 0.0433
+      },
+      {
+        "n": 5,
+        "log10_denom": 0.95,
+        "h_naive": 2.197,
+        "h_over_n2": 0.0879
+      },
+      {
+        "n": 6,
+        "log10_denom": 1.2,
+        "h_naive": 3.219,
+        "h_over_n2": 0.0894
+      },
+      {
+        "n": 7,
+        "log10_denom": 2.23,
+        "h_naive": 5.908,
+        "h_over_n2": 0.1206
+      },
+      {
+        "n": 8,
+        "log10_denom": 1.69,
+        "h_naive": 5.787,
+        "h_over_n2": 0.0904
+      },
+      {
+        "n": 9,
+        "log10_denom": 2.0,
+        "h_naive": 8.474,
+        "h_over_n2": 0.1046
+      },
+      {
+        "n": 10,
+        "log10_denom": 3.51,
+        "h_naive": 9.155,
+        "h_over_n2": 0.0916
+      },
+      {
+        "n": 11,
+        "log10_denom": 5.1,
+        "h_naive": 12.357,
+        "h_over_n2": 0.1021
+      },
+      {
+        "n": 12,
+        "log10_denom": 5.25,
+        "h_naive": 12.099,
+        "h_over_n2": 0.084
+      }
+    ],
+    "exact_failure_locus": "Single-prime Kraus mod-11 saturates to 11/11 traces for every prime q > 17 (tested all 71 primes q==1 mod 11 up to 5000); all 6 non-CM pairs survive every local prime q, locking Gate 2 behind degree-36 Selmer-Chabauty class-group GRH removal (and rank-1 121b1 for CM)."
+  },
+  "gate3": {
+    "c7_bareiss_checks": [
+      {
+        "A": 1,
+        "B": 1,
+        "W": 2,
+        "digits": 12,
+        "exact_match": true
+      },
+      {
+        "A": 2,
+        "B": 1,
+        "W": 9,
+        "digits": 18,
+        "exact_match": true
+      },
+      {
+        "A": 2,
+        "B": 3,
+        "W": 251,
+        "digits": 34,
+        "exact_match": true
+      },
+      {
+        "A": 3,
+        "B": 2,
+        "W": 59,
+        "digits": 29,
+        "exact_match": true
+      }
+    ],
+    "c7_frobenius_traces": [
+      {
+        "q": 11,
+        "q_mod_7": 4,
+        "split_type": "Inert (deg-3 in Q(z7)+)",
+        "n_q": 12,
+        "a_q": 0
+      },
+      {
+        "q": 13,
+        "q_mod_7": 6,
+        "split_type": "Split (q==+-1 mod 7)",
+        "n_q": 11,
+        "a_q": 3
+      },
+      {
+        "q": 17,
+        "q_mod_7": 3,
+        "split_type": "Inert (deg-3 in Q(z7)+)",
+        "n_q": 18,
+        "a_q": 0
+      },
+      {
+        "q": 19,
+        "q_mod_7": 5,
+        "split_type": "Inert (deg-3 in Q(z7)+)",
+        "n_q": 20,
+        "a_q": 0
+      },
+      {
+        "q": 23,
+        "q_mod_7": 2,
+        "split_type": "Inert (deg-3 in Q(z7)+)",
+        "n_q": 24,
+        "a_q": 0
+      },
+      {
+        "q": 29,
+        "q_mod_7": 1,
+        "split_type": "Split (q==+-1 mod 7)",
+        "n_q": 31,
+        "a_q": -1
+      },
+      {
+        "q": 31,
+        "q_mod_7": 3,
+        "split_type": "Inert (deg-3 in Q(z7)+)",
+        "n_q": 32,
+        "a_q": 0
+      },
+      {
+        "q": 37,
+        "q_mod_7": 2,
+        "split_type": "Inert (deg-3 in Q(z7)+)",
+        "n_q": 38,
+        "a_q": 0
+      },
+      {
+        "q": 41,
+        "q_mod_7": 6,
+        "split_type": "Split (q==+-1 mod 7)",
+        "n_q": 23,
+        "a_q": 19
+      },
+      {
+        "q": 43,
+        "q_mod_7": 1,
+        "split_type": "Split (q==+-1 mod 7)",
+        "n_q": 48,
+        "a_q": -4
+      },
+      {
+        "q": 47,
+        "q_mod_7": 5,
+        "split_type": "Inert (deg-3 in Q(z7)+)",
+        "n_q": 48,
+        "a_q": 0
+      },
+      {
+        "q": 53,
+        "q_mod_7": 4,
+        "split_type": "Inert (deg-3 in Q(z7)+)",
+        "n_q": 54,
+        "a_q": 0
+      },
+      {
+        "q": 59,
+        "q_mod_7": 3,
+        "split_type": "Inert (deg-3 in Q(z7)+)",
+        "n_q": 60,
+        "a_q": 0
+      },
+      {
+        "q": 61,
+        "q_mod_7": 5,
+        "split_type": "Inert (deg-3 in Q(z7)+)",
+        "n_q": 62,
+        "a_q": 0
+      },
+      {
+        "q": 67,
+        "q_mod_7": 4,
+        "split_type": "Inert (deg-3 in Q(z7)+)",
+        "n_q": 68,
+        "a_q": 0
+      },
+      {
+        "q": 71,
+        "q_mod_7": 1,
+        "split_type": "Split (q==+-1 mod 7)",
+        "n_q": 62,
+        "a_q": 10
+      }
+    ],
+    "c7_inert_zeros": 11,
+    "c7_inert_total": 11,
+    "leakage_tensor": [
+      {
+        "curve": "C_3 (Hellegouarch-Frey, g=1)",
+        "rm_field": "Q (deg 1)",
+        "nodes_A": 1,
+        "thick_A": 3,
+        "disc_exp_A": 6,
+        "nodes_B": 1,
+        "thick_B": 5,
+        "disc_exp_B": 10,
+        "nodes_C": 1,
+        "thick_C": 7,
+        "disc_exp_C": 14,
+        "mod3_leaks": [
+          "B (thick=5)",
+          "C (thick=7)"
+        ],
+        "mod5_leaks": [
+          "A (thick=3)",
+          "C (thick=7)"
+        ],
+        "mod7_leaks": [
+          "A (thick=3)",
+          "B (thick=5)"
+        ]
+      },
+      {
+        "curve": "C_5 (Darmon genus-2, g=2)",
+        "rm_field": "Q(sqrt(5)) (deg 2)",
+        "nodes_A": 2,
+        "thick_A": 3,
+        "disc_exp_A": 6,
+        "nodes_B": 2,
+        "thick_B": 5,
+        "disc_exp_B": 10,
+        "nodes_C": 4,
+        "thick_C": 7,
+        "disc_exp_C": 28,
+        "mod3_leaks": [
+          "B (thick=5)",
+          "C (thick=7)"
+        ],
+        "mod5_leaks": [
+          "A (thick=3)",
+          "C (thick=7)"
+        ],
+        "mod7_leaks": [
+          "A (thick=3, disc A^6!)",
+          "B (thick=5, absorbed only if 5-inertia)"
+        ]
+      },
+      {
+        "curve": "C_7 (Darmon genus-3, g=3)",
+        "rm_field": "Q(zeta_7)^+ (deg 3)",
+        "nodes_A": 3,
+        "thick_A": 3,
+        "disc_exp_A": 9,
+        "nodes_B": 3,
+        "thick_B": 5,
+        "disc_exp_B": 15,
+        "nodes_C": 6,
+        "thick_C": 7,
+        "disc_exp_C": 42,
+        "mod3_leaks": [
+          "B (3 nodes x thick=5 -> disc=15 div by 3, BUT node thick 5 != 0 mod 3!)",
+          "C (6 nodes x thick=7 -> disc=42 div by 3, BUT node thick 7 != 0 mod 3!)"
+        ],
+        "mod5_leaks": [
+          "A (thick=3)",
+          "C (thick=7)"
+        ],
+        "mod7_leaks": [
+          "A (thick=3)",
+          "B (thick=5)"
+        ]
+      }
+    ],
+    "exact_failure_locus": "Node-Thickness Invariance Wall: on C_7, global discriminant exponents (9, 15, 42) are ALL divisible by 3, yet individual special-fiber A_1-nodes retain thicknesses (3, 5, 7) coprime pairwise \u2014 proving single-variable Chebyshev Darmon curves cannot simultaneously strip all three radicals of (3, 5, 7)."
+  }
+}

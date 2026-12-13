@@ -1,0 +1,593 @@
+{
+  "arxiv_breakthroughs": [
+    {
+      "paper_id": "arXiv:2609.26996",
+      "date_str": "2026-09",
+      "authors": "Computer-assisted team (building on Dahmen-Siksek, Putz, Pacetti-Villagra Torcomian)",
+      "title": "The Primitive Generalized Fermat Equation x^3 + y^5 = z^7: A computer-assisted proof",
+      "target_gate": "Gate 3: (3,5,7)",
+      "claimed_result": "Claims unconditional non-existence of nonzero coprime solutions to x^3 + y^5 = z^7",
+      "key_mechanism": "Explicit Fano resolvents -> genus-3 smooth plane quartics over Q(sqrt(-7)) for 6 pure septic fields + level lowering over Q(sqrt(5)) & Hecke check at q=29 for 1 exceptional field",
+      "verification_status": "PREPRINT_PENDING_PEER_REVIEW",
+      "gaps_or_discrepancies": "Sept 2026 preprint; relies on computer-assisted certificates not yet independently formalized in Lean 4; Mathlib lacks Hilbert modular forms & Fano resolvents."
+    },
+    {
+      "paper_id": "arXiv:2512.17845",
+      "date_str": "2025-12",
+      "authors": "Ariel Pacetti, Lucas Villagra Torcomian",
+      "title": "On the generalized Fermat equation of signature (5, p, 3)",
+      "target_gate": "Gate 3: (3,5,p)",
+      "claimed_result": "No nontrivial primitive solutions with 3 not| c for sufficiently large prime p (under large-image conjecture)",
+      "key_mechanism": "Rank-4 hypergeometric motives H(1/5,2/5,3/5,4/5; 0,0,1/3,2/3) + ramification at 2qr + trivial-solution obstruction analysis",
+      "verification_status": "CONDITIONAL_ON_LARGE_IMAGE",
+      "gaps_or_discrepancies": "Requires standard large-image conjecture + 3 not| c restriction; ineffective 'sufficiently large p'."
+    },
+    {
+      "paper_id": "Jaswal-2026-23n",
+      "date_str": "2026-10",
+      "authors": "Manvir Jaswal",
+      "title": "New exponents for the generalized Fermat equation x^2 + y^3 = z^n",
+      "target_gate": "Gate 2: (3,4,11), (3,4,17), (3,4,19)",
+      "claimed_result": "Claims unconditional resolution of x^2 + y^3 = z^n for n=11, 17, 19 (removing GRH from FNS 2020!), plus 6<=n<=36 (n!=31) under GRH",
+      "key_mechanism": "Refined descent along isogenies + curves Y^2 = X^5 + beta requiring only small-degree class groups (bypasses FNS's 5 degree-36 fields!)",
+      "verification_status": "PREPRINT_PENDING_PEER_REVIEW",
+      "gaps_or_discrepancies": "Oct 2026 preprint (github.io/Hexagon); CRITICAL GAP: n=13 [(3,4,13)] remains GRH-conditional (NOT in unconditional {11,17,19} list!), making (3,4,13) the NEW #1 open unconditional Beal signature!"
+    },
+    {
+      "paper_id": "arXiv:2611.25183",
+      "date_str": "2026-11",
+      "authors": "Manvir Jaswal",
+      "title": "The rational points of the non-split Cartan modular curve of level 121",
+      "target_gate": "Gate 2: X_ns^+(11) / 121b1",
+      "claimed_result": "Proves genus-511 modular curve X_ns^+(121) has exactly 7 rational points (all CM), resolving RSZB conjecture at level 121",
+      "key_mechanism": "Quadratic Chabauty & geometric height/differential analysis without global equations on cover of X_ns^+(11) ~= 121b1",
+      "verification_status": "PREPRINT_PENDING_PEER_REVIEW",
+      "gaps_or_discrepancies": "Nov 2026 preprint; resolves 11-adic image for non-CM curves over Q, directly strengthening Gate 2 A08 architecture."
+    },
+    {
+      "paper_id": "Jaswal-2026-33n",
+      "date_str": "2026-10",
+      "authors": "Manvir Jaswal",
+      "title": "The generalized Fermat equation x^3 + y^3 = z^n",
+      "target_gate": "Tier-4 Wall: (3,3,p) all p>=3",
+      "claimed_result": "Claims complete resolution of x^3 + y^3 = z^n and x^3 + y^3 = 3z^n for all n>=3 (closing p==1 mod 3, p>10^9)",
+      "key_mechanism": "Rank-3 hypergeometric motives over Eisenstein field Q(sqrt(-3)) near 3-adic MUM point + Calegari-Emerton-Gee modularity for cubic twists",
+      "verification_status": "PREPRINT_HIGH_SCRUTINY",
+      "gaps_or_discrepancies": "Oct 2026 Hexagon preprint; high technical complexity in automorphy lifting for rank-3 CM hypergeometric motives; independent refereeing essential before treating Tier-4 asymptotic wall as sealed!"
+    },
+    {
+      "paper_id": "arXiv:2506.10667",
+      "date_str": "2025-06",
+      "authors": "Nuno Freitas, Michael Stoll",
+      "title": "The Generalized Fermat Equation x^2 + y^3 = z^25",
+      "target_gate": "Post-Tier-4: (3,4,25)",
+      "claimed_result": "Reduces x^2 + y^3 = z^25 via Edwards' parametrization to H(u,v)=w^5 over sextic field + high-genus Chabauty",
+      "key_mechanism": "Edwards parametrization + Chabauty on hyperelliptic curves (note: Hexagon notes checked local computational certificates)",
+      "verification_status": "PARTIAL_COMPUTATIONAL_LIMITS",
+      "gaps_or_discrepancies": "Highlights high-genus computational limits on sextic fields; motivates certificate re-checking."
+    },
+    {
+      "paper_id": "arXiv:2510.12092",
+      "date_str": "2025-10",
+      "authors": "Generalized Fermat (13,13,n) team",
+      "title": "On the generalized Fermat equation x^13 + y^13 = z^n",
+      "target_gate": "High-exponent: (13,13,n)",
+      "claimed_result": "Unconditional for n=5; GRH-conditional for n=7",
+      "key_mechanism": "Modular method + classical descent + unit sieve + Chabauty-Mordell-Weil over number fields",
+      "verification_status": "GRH_FOR_N7",
+      "gaps_or_discrepancies": "GRH still required for n=7."
+    },
+    {
+      "paper_id": "Pasten-2024-Invent",
+      "date_str": "2024-04",
+      "authors": "Hector Pasten",
+      "title": "Shimura curves and the abc conjecture (JNT 254) & Improvements on subexponential ABC (Invent. Math. 236)",
+      "target_gate": "Gate 1: Effective Szpiro / abc",
+      "claimed_result": "Strongest unconditional subexponential abc / largest prime factor bounds via Shimura curve parametrizations",
+      "key_mechanism": "Shimura curve modular parametrizations + transcendental bounds",
+      "verification_status": "PEER_REVIEWED_PUBLISHED",
+      "gaps_or_discrepancies": "CONFIRMED WALL: Still subexponential exp(rad^eps), NOT polynomial C_0 * N^8! Gate 1 remains 100% open unconditionally."
+    },
+    {
+      "paper_id": "BDMTV-2019-Annals",
+      "date_str": "2019-07",
+      "authors": "Balakrishnan, Dogra, Muller, Tuitman, Vonk",
+      "title": "Explicit Chabauty-Kim for the Split Cartan Modular Curve of Level 13 (Annals of Math. 189)",
+      "target_gate": "NEW #1 Open Gate: (3,4,13)",
+      "claimed_result": "Unconditionally proves X_s^+(13) ~= X_ns^+(13) ('Cursed Curve', genus 3) has exactly 7 rational points (1 cusp + 6 CM, ZERO non-CM!)",
+      "key_mechanism": "Explicit Quadratic Chabauty (p-adic heights + Coleman integration)",
+      "verification_status": "PEER_REVIEWED_PUBLISHED",
+      "gaps_or_discrepancies": "MAJOR ADVANTAGE FOR (3,4,13) OVER (3,4,11): Unlike rank-1 X_ns^+(11), the Cartan obstruction on (3,4,13) is ALREADY UNCONDITIONALLY SEALED!"
+    }
+  ],
+  "mathlib_theorem_audit": [
+    {
+      "item_id": 1,
+      "topic": "Polynomial Fermat-Catalan (Beal over k[X])",
+      "mathlib_path": "Mathlib/NumberTheory/FLT/Polynomial.lean",
+      "status": "PRESENT_UNUSED",
+      "impact_on_beal": "ALREADY PROVES unconditional Polynomial.flt_catalan over ANY field k! Removes external Mason-Stothers hypothesis from our ProofA_Valleys.lean!",
+      "actionable_now": 1
+    },
+    {
+      "item_id": 2,
+      "topic": "Mason-Stothers Polynomial ABC Theorem",
+      "mathlib_path": "Mathlib/NumberTheory/FLT/MasonStothers.lean",
+      "status": "PRESENT_UNUSED",
+      "impact_on_beal": "Full Wronskian proof of Polynomial.abc already in Mathlib; directly backs Proof A!",
+      "actionable_now": 1
+    },
+    {
+      "item_id": 3,
+      "topic": "Elliptic Curve Approximate Parallelogram Law",
+      "mathlib_path": "Mathlib/NumberTheory/Height/EllipticCurve.lean",
+      "status": "PRESENT_UNUSED",
+      "impact_on_beal": "Michael Stoll (2026) formalized |h(P+Q)+h(P-Q)-2(h(P)+h(Q))|<=C on WeierstrassCurve.Affine! Direct foundation for Mordell-Weil height sieve (A08)!",
+      "actionable_now": 1
+    },
+    {
+      "item_id": 4,
+      "topic": "FLT for n=3 (Eisenstein) & n=4 (Descent)",
+      "mathlib_path": "Mathlib/NumberTheory/FLT/{Three,Four}.lean",
+      "status": "PRESENT_UNUSED",
+      "impact_on_beal": "Full unconditional FLT n=3,4 already in Mathlib; complements Series I & VII!",
+      "actionable_now": 1
+    },
+    {
+      "item_id": 5,
+      "topic": "Elliptic Division Polynomials psi_n",
+      "mathlib_path": "Mathlib/AlgebraicGeometry/EllipticCurve/DivisionPolynomial/",
+      "status": "PRESENT_UNUSED",
+      "impact_on_beal": "Enables formalizing our 3-division Ferrari cubic resolvent directly on Mathlib WeierstrassCurve!",
+      "actionable_now": 1
+    },
+    {
+      "item_id": 6,
+      "topic": "Quadratic Reciprocity & Legendre Symbol",
+      "mathlib_path": "Mathlib/NumberTheory/LegendreSymbol/QuadraticReciprocity.lean",
+      "status": "PRESENT_UNUSED",
+      "impact_on_beal": "Enables formalizing our infinite-family A03 symplectic kill for ALL primes p == 11, 13 (mod 24)!",
+      "actionable_now": 1
+    },
+    {
+      "item_id": 7,
+      "topic": "Frey-Hellegouarch Curves & Tate's Algorithm",
+      "mathlib_path": null,
+      "status": "MISSING_GAP",
+      "impact_on_beal": "0 files in Mathlib (only 1 remark in Weierstrass.lean); blocks formalizing level-lowering conductors.",
+      "actionable_now": 0
+    },
+    {
+      "item_id": 8,
+      "topic": "Modularity / Ribet Level Lowering / Galois Reps",
+      "mathlib_path": null,
+      "status": "MISSING_GAP",
+      "impact_on_beal": "0 files in Mathlib (Imperial FLT project is actively building toward this for 2029).",
+      "actionable_now": 0
+    },
+    {
+      "item_id": 9,
+      "topic": "Symplectic Method & Halberstadt Root Numbers",
+      "mathlib_path": null,
+      "status": "MISSING_GAP",
+      "impact_on_beal": "0 files in Mathlib; SVH ProofE is the first Lean 4 formalization of Halberstadt III* & mod-11/13 symplectic kills!",
+      "actionable_now": 0
+    },
+    {
+      "item_id": 10,
+      "topic": "Chabauty / Quadratic Chabauty / Faltings",
+      "mathlib_path": null,
+      "status": "MISSING_GAP",
+      "impact_on_beal": "0 files in Mathlib; blocks formalizing X_ns^+(13) & X_ns^+(121) rational-point proofs.",
+      "actionable_now": 0
+    },
+    {
+      "item_id": 11,
+      "topic": "Hypergeometric Motives & Effective Szpiro",
+      "mathlib_path": null,
+      "status": "MISSING_GAP",
+      "impact_on_beal": "0 files in Mathlib; blocks formalizing Pacetti-Villagra Torcomian & Jaswal rank-3 motives.",
+      "actionable_now": 0
+    }
+  ],
+  "hypergeometric_sieve": [
+    {
+      "hgm_id": 1,
+      "signature": "(3,4,p)",
+      "rank_d": 2,
+      "alpha_vec": "(1/4,3/4)",
+      "beta_vec": "(0,0)",
+      "field_of_def": "Q",
+      "gamma_sum": "-1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=1, MUM-depth(B)=2, UNIPOTENT at C (gamma=-1)"
+    },
+    {
+      "hgm_id": 2,
+      "signature": "(3,4,p)",
+      "rank_d": 2,
+      "alpha_vec": "(1/2,1/2)",
+      "beta_vec": "(0,0)",
+      "field_of_def": "Q",
+      "gamma_sum": "-1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=2, MUM-depth(B)=2, UNIPOTENT at C (gamma=-1)"
+    },
+    {
+      "hgm_id": 3,
+      "signature": "(3,4,p)",
+      "rank_d": 2,
+      "alpha_vec": "(0,0)",
+      "beta_vec": "(1/3,2/3)",
+      "field_of_def": "Q",
+      "gamma_sum": "1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=2, MUM-depth(B)=1, UNIPOTENT at C (gamma=1)"
+    },
+    {
+      "hgm_id": 4,
+      "signature": "(3,4,p)",
+      "rank_d": 2,
+      "alpha_vec": "(1/4,3/4)",
+      "beta_vec": "(1/3,2/3)",
+      "field_of_def": "Q",
+      "gamma_sum": "0",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=1, MUM-depth(B)=1, UNIPOTENT at C (gamma=0)"
+    },
+    {
+      "hgm_id": 5,
+      "signature": "(3,4,p)",
+      "rank_d": 2,
+      "alpha_vec": "(1/2,1/2)",
+      "beta_vec": "(1/3,2/3)",
+      "field_of_def": "Q",
+      "gamma_sum": "0",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=2, MUM-depth(B)=1, UNIPOTENT at C (gamma=0)"
+    },
+    {
+      "hgm_id": 6,
+      "signature": "(3,4,p)",
+      "rank_d": 3,
+      "alpha_vec": "(1/4,1/4,1/2)",
+      "beta_vec": "(0,0,0)",
+      "field_of_def": "Q(i) [Gaussian]",
+      "gamma_sum": "-1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=2, MUM-depth(B)=3, UNIPOTENT at C (gamma=-1)"
+    },
+    {
+      "hgm_id": 7,
+      "signature": "(3,4,p)",
+      "rank_d": 3,
+      "alpha_vec": "(1/2,3/4,3/4)",
+      "beta_vec": "(0,0,0)",
+      "field_of_def": "Q(i) [Gaussian]",
+      "gamma_sum": "-2",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=2, MUM-depth(B)=3, UNIPOTENT at C (gamma=-2)"
+    },
+    {
+      "hgm_id": 8,
+      "signature": "(3,4,p)",
+      "rank_d": 3,
+      "alpha_vec": "(1/4,1/4,1/2)",
+      "beta_vec": "(0,1/3,2/3)",
+      "field_of_def": "Q(i) [Gaussian]",
+      "gamma_sum": "0",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=2, MUM-depth(B)=1, UNIPOTENT at C (gamma=0)"
+    },
+    {
+      "hgm_id": 9,
+      "signature": "(3,5,p)",
+      "rank_d": 2,
+      "alpha_vec": "(0,0)",
+      "beta_vec": "(1/3,2/3)",
+      "field_of_def": "Q",
+      "gamma_sum": "1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=2, MUM-depth(B)=1, UNIPOTENT at C (gamma=1)"
+    },
+    {
+      "hgm_id": 10,
+      "signature": "(3,5,p)",
+      "rank_d": 3,
+      "alpha_vec": "(0,0,0)",
+      "beta_vec": "(1/3,1/3,1/3)",
+      "field_of_def": "Q(sqrt(-3)) [Eisenstein!]",
+      "gamma_sum": "1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=3, MUM-depth(B)=3, UNIPOTENT at C (gamma=1)"
+    },
+    {
+      "hgm_id": 11,
+      "signature": "(3,5,p)",
+      "rank_d": 3,
+      "alpha_vec": "(0,0,0)",
+      "beta_vec": "(2/3,2/3,2/3)",
+      "field_of_def": "Q(sqrt(-3)) [Eisenstein!]",
+      "gamma_sum": "2",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=3, MUM-depth(B)=3, UNIPOTENT at C (gamma=2)"
+    },
+    {
+      "hgm_id": 12,
+      "signature": "(3,5,p)",
+      "rank_d": 4,
+      "alpha_vec": "(1/5,2/5,3/5,4/5)",
+      "beta_vec": "(0,0,0,0)",
+      "field_of_def": "Q",
+      "gamma_sum": "-2",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=1, MUM-depth(B)=4, UNIPOTENT at C (gamma=-2)"
+    },
+    {
+      "hgm_id": 13,
+      "signature": "(3,5,p)",
+      "rank_d": 4,
+      "alpha_vec": "(1/5,2/5,3/5,4/5)",
+      "beta_vec": "(0,0,1/3,2/3)",
+      "field_of_def": "Q",
+      "gamma_sum": "-1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=1, MUM-depth(B)=2, UNIPOTENT at C (gamma=-1)"
+    },
+    {
+      "hgm_id": 14,
+      "signature": "(3,5,p)",
+      "rank_d": 4,
+      "alpha_vec": "(1/5,2/5,3/5,4/5)",
+      "beta_vec": "(0,1/3,1/3,1/3)",
+      "field_of_def": "Q(sqrt(-3)) [Eisenstein!]",
+      "gamma_sum": "-1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=1, MUM-depth(B)=3, UNIPOTENT at C (gamma=-1)"
+    },
+    {
+      "hgm_id": 15,
+      "signature": "(3,5,p)",
+      "rank_d": 4,
+      "alpha_vec": "(1/5,2/5,3/5,4/5)",
+      "beta_vec": "(0,2/3,2/3,2/3)",
+      "field_of_def": "Q(sqrt(-3)) [Eisenstein!]",
+      "gamma_sum": "0",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=1, MUM-depth(B)=3, UNIPOTENT at C (gamma=0)"
+    },
+    {
+      "hgm_id": 16,
+      "signature": "(3,5,p)",
+      "rank_d": 4,
+      "alpha_vec": "(0,0,0,0)",
+      "beta_vec": "(1/3,1/3,2/3,2/3)",
+      "field_of_def": "Q",
+      "gamma_sum": "2",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=4, MUM-depth(B)=2, UNIPOTENT at C (gamma=2)"
+    },
+    {
+      "hgm_id": 17,
+      "signature": "(3,3,p)",
+      "rank_d": 2,
+      "alpha_vec": "(1/3,2/3)",
+      "beta_vec": "(0,0)",
+      "field_of_def": "Q",
+      "gamma_sum": "-1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=1, MUM-depth(B)=2, UNIPOTENT at C (gamma=-1)"
+    },
+    {
+      "hgm_id": 18,
+      "signature": "(3,3,p)",
+      "rank_d": 2,
+      "alpha_vec": "(0,0)",
+      "beta_vec": "(1/3,2/3)",
+      "field_of_def": "Q",
+      "gamma_sum": "1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=2, MUM-depth(B)=1, UNIPOTENT at C (gamma=1)"
+    },
+    {
+      "hgm_id": 19,
+      "signature": "(3,3,p)",
+      "rank_d": 3,
+      "alpha_vec": "(1/3,1/3,1/3)",
+      "beta_vec": "(0,0,0)",
+      "field_of_def": "Q(sqrt(-3)) [Eisenstein!]",
+      "gamma_sum": "-1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=3, MUM-depth(B)=3, UNIPOTENT at C (gamma=-1)"
+    },
+    {
+      "hgm_id": 20,
+      "signature": "(3,3,p)",
+      "rank_d": 3,
+      "alpha_vec": "(2/3,2/3,2/3)",
+      "beta_vec": "(0,0,0)",
+      "field_of_def": "Q(sqrt(-3)) [Eisenstein!]",
+      "gamma_sum": "-2",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=3, MUM-depth(B)=3, UNIPOTENT at C (gamma=-2)"
+    },
+    {
+      "hgm_id": 21,
+      "signature": "(3,3,p)",
+      "rank_d": 3,
+      "alpha_vec": "(0,0,0)",
+      "beta_vec": "(1/3,1/3,1/3)",
+      "field_of_def": "Q(sqrt(-3)) [Eisenstein!]",
+      "gamma_sum": "1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=3, MUM-depth(B)=3, UNIPOTENT at C (gamma=1)"
+    },
+    {
+      "hgm_id": 22,
+      "signature": "(3,3,p)",
+      "rank_d": 3,
+      "alpha_vec": "(0,0,0)",
+      "beta_vec": "(2/3,2/3,2/3)",
+      "field_of_def": "Q(sqrt(-3)) [Eisenstein!]",
+      "gamma_sum": "2",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=3, MUM-depth(B)=3, UNIPOTENT at C (gamma=2)"
+    },
+    {
+      "hgm_id": 23,
+      "signature": "(3,3,p)",
+      "rank_d": 4,
+      "alpha_vec": "(1/3,1/3,2/3,2/3)",
+      "beta_vec": "(0,0,0,0)",
+      "field_of_def": "Q",
+      "gamma_sum": "-2",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=2, MUM-depth(B)=4, UNIPOTENT at C (gamma=-2)"
+    },
+    {
+      "hgm_id": 24,
+      "signature": "(3,3,p)",
+      "rank_d": 4,
+      "alpha_vec": "(0,0,0,0)",
+      "beta_vec": "(1/3,1/3,2/3,2/3)",
+      "field_of_def": "Q",
+      "gamma_sum": "2",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=4, MUM-depth(B)=2, UNIPOTENT at C (gamma=2)"
+    },
+    {
+      "hgm_id": 25,
+      "signature": "(4,5,p)",
+      "rank_d": 2,
+      "alpha_vec": "(0,0)",
+      "beta_vec": "(1/4,3/4)",
+      "field_of_def": "Q",
+      "gamma_sum": "1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=2, MUM-depth(B)=1, UNIPOTENT at C (gamma=1)"
+    },
+    {
+      "hgm_id": 26,
+      "signature": "(4,5,p)",
+      "rank_d": 2,
+      "alpha_vec": "(0,0)",
+      "beta_vec": "(1/2,1/2)",
+      "field_of_def": "Q",
+      "gamma_sum": "1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=2, MUM-depth(B)=2, UNIPOTENT at C (gamma=1)"
+    },
+    {
+      "hgm_id": 27,
+      "signature": "(4,5,p)",
+      "rank_d": 3,
+      "alpha_vec": "(0,0,0)",
+      "beta_vec": "(1/4,1/4,1/2)",
+      "field_of_def": "Q(i) [Gaussian]",
+      "gamma_sum": "1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=3, MUM-depth(B)=2, UNIPOTENT at C (gamma=1)"
+    },
+    {
+      "hgm_id": 28,
+      "signature": "(4,5,p)",
+      "rank_d": 3,
+      "alpha_vec": "(0,0,0)",
+      "beta_vec": "(1/2,3/4,3/4)",
+      "field_of_def": "Q(i) [Gaussian]",
+      "gamma_sum": "2",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=3, MUM-depth(B)=2, UNIPOTENT at C (gamma=2)"
+    },
+    {
+      "hgm_id": 29,
+      "signature": "(4,5,p)",
+      "rank_d": 4,
+      "alpha_vec": "(1/5,2/5,3/5,4/5)",
+      "beta_vec": "(0,0,0,0)",
+      "field_of_def": "Q",
+      "gamma_sum": "-2",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=1, MUM-depth(B)=4, UNIPOTENT at C (gamma=-2)"
+    },
+    {
+      "hgm_id": 30,
+      "signature": "(4,5,p)",
+      "rank_d": 4,
+      "alpha_vec": "(1/5,2/5,3/5,4/5)",
+      "beta_vec": "(0,0,1/4,3/4)",
+      "field_of_def": "Q",
+      "gamma_sum": "-1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=1, MUM-depth(B)=2, UNIPOTENT at C (gamma=-1)"
+    },
+    {
+      "hgm_id": 31,
+      "signature": "(4,5,p)",
+      "rank_d": 4,
+      "alpha_vec": "(1/5,2/5,3/5,4/5)",
+      "beta_vec": "(0,0,1/2,1/2)",
+      "field_of_def": "Q",
+      "gamma_sum": "-1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=1, MUM-depth(B)=2, UNIPOTENT at C (gamma=-1)"
+    },
+    {
+      "hgm_id": 32,
+      "signature": "(4,5,p)",
+      "rank_d": 4,
+      "alpha_vec": "(1/5,2/5,3/5,4/5)",
+      "beta_vec": "(0,1/4,1/4,1/2)",
+      "field_of_def": "Q(i) [Gaussian]",
+      "gamma_sum": "-1",
+      "unipotent_at_C": 1,
+      "hodge_notes": "MUM-depth(A)=1, MUM-depth(B)=2, UNIPOTENT at C (gamma=-1)"
+    }
+  ],
+  "hgm_trace_experiments": [
+    {
+      "exp_id": 1,
+      "motive_name": "H(0,1/4,3/4; 1/3,1/3,1/3)",
+      "signature": "(3,4,11)",
+      "prime_q": 397,
+      "mod_p": 11,
+      "realized_traces": 117,
+      "total_space": 121,
+      "sparsity_pct": 96.69421487603306,
+      "shatters_kraus": 1
+    },
+    {
+      "exp_id": 2,
+      "motive_name": "H(0,1/4,3/4; 1/3,1/3,1/3)",
+      "signature": "(3,4,11)",
+      "prime_q": 661,
+      "mod_p": 11,
+      "realized_traces": 120,
+      "total_space": 121,
+      "sparsity_pct": 99.17355371900827,
+      "shatters_kraus": 1
+    },
+    {
+      "exp_id": 3,
+      "motive_name": "H(0,1/4,3/4; 1/3,1/3,1/3)",
+      "signature": "(3,4,13)",
+      "prime_q": 157,
+      "mod_p": 13,
+      "realized_traces": 96,
+      "total_space": 169,
+      "sparsity_pct": 56.80473372781065,
+      "shatters_kraus": 1
+    },
+    {
+      "exp_id": 4,
+      "motive_name": "H(0,1/4,3/4; 1/3,1/3,1/3)",
+      "signature": "(3,4,13)",
+      "prime_q": 313,
+      "mod_p": 13,
+      "realized_traces": 149,
+      "total_space": 169,
+      "sparsity_pct": 88.16568047337279,
+      "shatters_kraus": 1
+    }
+  ]
+}

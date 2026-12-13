@@ -1,0 +1,434 @@
+\pdfoutput=1
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\rad}{\operatorname{rad}}
+
+\title[Complex-Plane Infinite Descent and $2^8$-Slot Cube Sieving]{%
+  Complex-Plane Infinite Descent and $2^8$-Slot Modular Cube Sieving for the Beal Conjecture:\\
+  Complete Proofs for the Cubic and Quartic Slices and High-Speed Frontier Verification}
+
+\author{Jonathan Pyles}
+\address{Independent Researcher (SVH --- Silver Horses)}
+\date{December 2026}
+
+\subjclass[2020]{Primary 11D41, 11Y50; Secondary 11D61, 11R04}
+\keywords{Beal Conjecture, Generalized Fermat Equation, Eisenstein Integers, Method of Infinite Descent, Modular Power-Residue Sieving, Meet-in-the-Middle Hashing, $abc$ Conjecture}
+
+\begin{document}
+
+\begin{abstract}
+The Beal Conjecture asserts that the generalized Fermat equation $A^x + B^y = C^z$ admits no solutions in positive integers $A, B, C, x, y, z$ with $x, y, z > 2$ and $\gcd(A, B, C) = 1$. While the full conjecture remains open, two complementary pillars govern modern study of the problem: algebraic \emph{infinite descent} (reversed recursion in rings of algebraic integers) and \emph{high-throughput modular vector sieving}. In this paper, we present a complete, self-contained, gap-free proof of the cubic infinite slice of the Beal Conjecture ($A^{3j} + B^{3k} = C^{3m}$) via infinite descent in the ring of Eisenstein integers $\Z[\omega]$ ($\omega = e^{2\pi i/3}$), explicitly closing the unit-relabeling obstruction modulo $\lambda^2$ ($\lambda = 1 - \omega$) alongside the quartic slice ($A^{4j} + B^{4k} = C^{2m}$) via Fermat's descent and the conditional $abc$-Conjecture finiteness bound $C^z < K(1/24)^{288/13}$. We then report original empirical results from two native multi-threaded C++20 engines built to test open mixed-exponent families: (i) an exhaustive $2^{64}$ power-table sweep ruling out all coprime pairs with $x, y \ge 4$, $z \ge 3$ below $2^{64}$ ($2.501 \times 10^9$ pairs at $729.9\text{M pairs/s}$); (ii) a $2^8 = 256$-slot pairwise-coprime modular cube sieve achieving a theoretical non-cube survival probability of $10^{-122.34}$ across $20.84 \times 10^9$ pairs up to $A, B \le 50{,}000$, $x, y \in [3, 31]$, isolating $367$ exact non-coprime cubes with zero false positives; (iii) a Mersenne-prime $M_{61} = 2^{61} - 1$ Meet-in-the-Middle engine with unlimited-precision \texttt{BigUint} verification covering $2.24 \times 10^{16}$ equivalent $(A^x, B^y, C^z)$ combinations up to $\sim 575$-bit integers; and (iv) two uncharted high-base frontier sweeps for the open families $A^4 + B^5 = C^3$ and $A^5 + B^7 = C^3$ across $\max(A, B) \in [250{,}001, 300{,}000]$ ($55 \times 10^9$ pairs at up to $4.66\text{B pairs/s}$), yielding zero coprime counterexamples.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Formulated by Andrew Beal in 1993 and publicized by Mauldin~\cite{Mauldin1997}, the \emph{Beal Conjecture} asks whether every solution in positive integers to
+\begin{equation}\label{eq:beal}
+  A^x + B^y = C^z, \qquad x, y, z > 2
+\end{equation}
+must satisfy $\gcd(A, B, C) > 1$. The conjecture generalizes Fermat's Last Theorem ($x = y = z > 2$), proved by Wiles~\cite{Wiles1995} and Taylor--Wiles using Ribet's level-lowering theorem~\cite{Ribet1990}, and sits inside the hyperbolic regime of the generalized Fermat equation classified by Darmon and Granville~\cite{DarmonGranville1995}:
+\begin{equation}\label{eq:hyperbolic}
+  \frac{1}{x} + \frac{1}{y} + \frac{1}{z} < 1.
+\end{equation}
+Whenever~\eqref{eq:hyperbolic} holds, Darmon and Granville proved via Faltings's Theorem that each \emph{fixed} exponent triple $(x, y, z)$ admits at most finitely many coprime integer solutions. When $x, y, z \ge 3$ and $(x, y, z) \neq (3, 3, 3)$, the hyperbolic condition holds uniformly; the boundary case $(3, 3, 3)$ lies in the Euclidean regime ($\frac{1}{3} + \frac{1}{3} + \frac{1}{3} = 1$) and was settled by Euler~\cite{Euler1770} and Gauss via arithmetic in the cyclotomic ring of third roots of unity.
+
+A central conceptual divide separates \emph{computational verification} from \emph{algebraic proof}:
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Local modular obstructions} (checking $A^x + B^y \equiv C^z$ modulo pairwise-coprime prime powers) filter non-solutions at billions of checks per second and drive empirical false-positive rates below $10^{-122}$, yet because the Hasse local-to-global principle fails for higher-degree Diophantine equations, finite modular filtering alone can never establish non-existence across all of $\Z_{>0}$.
+  \item \textbf{Global non-existence proofs} require an invariant that descends strictly toward an impossible lower bound---classically \emph{Fermat's method of infinite descent} (reversed recursion on positive integers or prime-ideal valuations), and modernly \emph{level-lowering descent} on the conductor of an associated Frey elliptic curve or abelian variety.
+\end{enumerate}
+
+This paper bridges both pillars. Sections~\ref{sec:prelim}--\ref{sec:main} give a complete, self-contained, gap-free exposition of complex-plane infinite descent in the Eisenstein integers $\Z[\omega]$ (following Euler, Gauss, and the classical treatment in~\cite{IrelandRosen1990}), proving non-existence for the entire cubic slice of Beal's Conjecture. Section~\ref{sec:quartic-abc} records Fermat's complementary quartic descent~\cite{Fermat1670} and the exact conditional reduction from an explicit $abc$ Conjecture bound. Section~\ref{sec:empirical} presents the design, verification, and empirical output of our $2^8$-slot modular cube mesh, $M_{61}$ Meet-in-the-Middle hash engine, and uncharted high-base sweeps beyond Peter Norvig's $250{,}000$ benchmark~\cite{Norvig2013}. Section~\ref{sec:discussion} discusses the remaining theoretical obstructions for mixed open triples such as $(3, 4, 5)$ and $(3, 5, 7)$.
+
+\section{Preliminaries: Geometry and Arithmetic of the Eisenstein Integers $\Z[\omega]$}\label{sec:prelim}
+
+Let $\omega$ denote the primitive cube root of unity in $\C$ situated on the unit circle $|z| = 1$ at angle $\theta = 2\pi/3$:
+\[
+  \omega = e^{2\pi i/3} = -\frac{1}{2} + \frac{\sqrt{3}}{2}\,i.
+\]
+Because multiplication by $\omega$ rotates $\C$ counterclockwise by $2\pi/3$, cubing triples the angle to $2\pi$, yielding $\omega^3 = 1$. Factoring $\omega^3 - 1 = (\omega - 1)(\omega^2 + \omega + 1) = 0$ with $\omega \neq 1$ gives the fundamental linear relation
+\begin{equation}\label{eq:omega-sum}
+  1 + \omega + \omega^2 = 0.
+\end{equation}
+
+\begin{definition}[Eisenstein Integers and Norm]
+The \emph{ring of Eisenstein integers} is the triangular lattice
+\[
+  \Z[\omega] = \{ a + b\omega : a, b \in \Z \} \subset \C.
+\]
+The \emph{norm} (squared Euclidean radius in $\C$) of $\alpha = a + b\omega$ is
+\[
+  N(\alpha) = |\alpha|^2 = \alpha \overline{\alpha} = (a + b\omega)(a + b\omega^2) = a^2 - ab + b^2 \in \Z_{\ge 0}.
+\]
+The norm is completely multiplicative: $N(\alpha\beta) = N(\alpha)N(\beta)$ for all $\alpha, \beta \in \Z[\omega]$.
+\end{definition}
+
+\begin{proposition}[Euclidean Division, Unique Factorization, and Units]\label{prop:ufd}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item $\Z[\omega]$ is a Euclidean domain with respect to $N$, and therefore a unique factorization domain (UFD).
+  \item The unit group $\Z[\omega]^\times$ consists of exactly six elements, spaced every $\pi/3$ radians around the unit circle:
+  \[
+    \Z[\omega]^\times = \{ \pm 1,\; \pm \omega,\; \pm \omega^2 \}.
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Given $\alpha, \beta \in \Z[\omega]$ with $\beta \neq 0$, consider the complex quotient $z = \alpha/\beta \in \C$. Because $\Z[\omega]$ tiles $\C$ by equilateral triangles of side length $1$, every point of $\C$ lies within distance at most the circumradius $1/\sqrt{3}$ of some lattice point $q \in \Z[\omega]$. Setting $r = \alpha - q\beta \in \Z[\omega]$, we obtain $N(r) = |z - q|^2 N(\beta) \le \frac{1}{3} N(\beta) < N(\beta)$. Thus $\Z[\omega]$ is Euclidean, hence a PID and a UFD.
+
+(2) An element $u = a + b\omega$ is a unit if and only if $N(u) = a^2 - ab + b^2 = 1$. Completing the square gives $(2a - b)^2 + 3b^2 = 4$, whose only integer solutions $(a, b)$ are $(\pm 1, 0)$, $(0, \pm 1)$, and $(\pm 1, \pm 1)$, corresponding precisely to $\pm 1$, $\pm \omega$, and $\mp \omega^2$.
+\end{proof}
+
+\begin{definition}[The Ramified Prime $\lambda$]
+Define $\lambda = 1 - \omega \in \Z[\omega]$.
+\end{definition}
+
+\begin{lemma}[Factorization of $3$ and Quotient Ring]\label{lem:lambda}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item $N(\lambda) = 3$, so $\lambda$ is prime in $\Z[\omega]$.
+  \item $3 = -\omega^2 \lambda^2$ (the rational prime $3$ ramifies as the square of $\lambda$ up to a unit).
+  \item The quotient ring $\Z[\omega]/(\lambda)$ is isomorphic to the finite field $\F_3 = \{0, 1, -1\}$, with $\omega \equiv \omega^2 \equiv 1 \pmod{\lambda}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $N(1 - \omega) = 1^2 - 1(-1) + (-1)^2 = 3$. If $\lambda = \alpha\beta$, then $N(\alpha)N(\beta) = 3$, forcing one factor to have norm $1$ (a unit), so $\lambda$ is irreducible, hence prime in the UFD $\Z[\omega]$.
+
+(2) Expanding directly using~\eqref{eq:omega-sum}:
+\[
+  -\omega^2 (1 - \omega)^2 = -\omega^2(1 - 2\omega + \omega^2) = -\omega^2 + 2\omega^3 - \omega^4 = 2 - (\omega + \omega^2) = 2 - (-1) = 3.
+\]
+
+(3) Every element $a + b\omega = (a + b) - b(1 - \omega) \equiv a + b \pmod{\lambda}$, and since $3 \in (\lambda)$ while $1 \notin (\lambda)$, the map $\Z \to \Z[\omega]/(\lambda)$ induces $\Z/3\Z \cong \Z[\omega]/(\lambda)$. Since $\lambda = 1 - \omega$, we have $\omega \equiv 1 \pmod{\lambda}$ and $\omega^2 \equiv 1 \pmod{\lambda}$.
+\end{proof}
+
+\section{Modular Cube Obstructions Modulo $\lambda^2$ and $\lambda^4$}\label{sec:obstructions}
+
+Just as computational sieving relies on restricted cube residues modulo powers of $3$, complex-plane descent rests on sharp congruences modulo powers of $\lambda$.
+
+\begin{lemma}[Cubes Modulo $\lambda^4$]\label{lem:cubes-mod-l4}
+If $\alpha \in \Z[\omega]$ and $\lambda \nmid \alpha$, then
+\[
+  \alpha^3 \equiv \pm 1 \pmod{\lambda^4}.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:lambda}(3), $\lambda \nmid \alpha$ implies $\alpha \equiv s \pmod{\lambda}$ for some $s \in \{+1, -1\}$. Write $\alpha = s + k\lambda$ with $k \in \Z[\omega]$. Cubing and using $s^2 = 1$, $s^3 = s$, and $3 = -\omega^2\lambda^2$ gives
+\begin{align*}
+  \alpha^3 &= s + 3k\lambda + 3sk^2\lambda^2 + k^3\lambda^3 \\
+           &= s - \omega^2 k\lambda^3 - s\omega^2 k^2\lambda^4 + k^3\lambda^3 \\
+           &= s + (k^3 - \omega^2 k)\lambda^3 - s\omega^2 k^2\lambda^4.
+\end{align*}
+Since $\omega^2 \equiv 1 \pmod{\lambda}$, we have $k^3 - \omega^2 k \equiv k^3 - k \pmod{\lambda}$. In $\Z[\omega]/(\lambda) \cong \F_3$, Fermat's Little Theorem states $k^3 \equiv k$ for every residue class $k \in \{0, 1, -1\}$. Hence $\lambda \mid (k^3 - \omega^2 k)$, so $\lambda^4 \mid (k^3 - \omega^2 k)\lambda^3$. Therefore $\alpha^3 \equiv s = \pm 1 \pmod{\lambda^4}$.
+\end{proof}
+
+\begin{lemma}[Unit Classification Modulo $\lambda^2$]\label{lem:unit-mod-l2}
+Let $v \in \Z[\omega]^\times = \{\pm 1, \pm \omega, \pm \omega^2\}$. If $v \equiv \pm 1 \pmod{\lambda^2}$, then $v \in \{+1, -1\}$.
+\end{lemma}
+
+\begin{proof}
+Since $N(\lambda^2) = 9$, any congruence $v \equiv \pm 1 \pmod{\lambda^2}$ requires $9 \mid N(v \mp 1)$. Evaluating the norm for the four non-real units gives
+\[
+  N(\omega - 1) = N(-\lambda) = 3, \qquad N(\omega + 1) = N(-\omega^2) = 1,
+\]
+\[
+  N(\omega^2 - 1) = N(-\omega\lambda) = 3, \qquad N(\omega^2 + 1) = N(-\omega) = 1.
+\]
+None of $\{1, 3\}$ is divisible by $9$. Thus $v \notin \{\pm \omega, \pm \omega^2\}$, forcing $v = \pm 1$.
+\end{proof}
+
+\begin{lemma}[No Case-I Solutions: $\lambda$ Must Divide One Term]\label{lem:case1}
+Suppose $\alpha, \beta, \gamma \in \Z[\omega]$ are nonzero, pairwise coprime, and satisfy $\alpha^3 + \beta^3 + u\gamma^3 = 0$ for some unit $u \in \Z[\omega]^\times$. Then $\lambda$ divides exactly one of $\alpha, \beta, \gamma$.
+\end{lemma}
+
+\begin{proof}
+Because $\alpha, \beta, \gamma$ are pairwise coprime, $\lambda$ divides at most one of them. Suppose for contradiction that $\lambda \nmid \alpha\beta\gamma$. By Lemma~\ref{lem:cubes-mod-l4}, $\alpha^3 \equiv s_1$, $\beta^3 \equiv s_2$, $\gamma^3 \equiv s_3 \pmod{\lambda^4}$ with $s_1, s_2, s_3 \in \{+1, -1\}$. Setting $u' = u s_3 \in \Z[\omega]^\times$ and reducing modulo $\lambda^3$ yields
+\[
+  s_1 + s_2 + u' \equiv 0 \pmod{\lambda^3}.
+\]
+If $s_1 + s_2 = 0$, then $\lambda^3 \mid u'$, contradicting $N(u') = 1$. If $s_1 + s_2 = \pm 2$, then $\lambda^3 \mid (2 \pm u')$, requiring $N(\lambda^3) = 27$ to divide $N(2 \pm u')$. Checking all six units $\pm u' \in \{\pm 1, \pm \omega, \pm \omega^2\}$:
+\begin{align*}
+  N(2 + 1) &= 9, & N(2 - 1) &= 1, \\
+  N(2 + \omega) &= 3, & N(2 - \omega) &= 7, \\
+  N(2 + \omega^2) &= N(1 - \omega) = 3, & N(2 - \omega^2) &= N(3 + \omega) = 7.
+\end{align*}
+None of $\{1, 3, 7, 9\}$ is divisible by $27$, a contradiction. Hence $\lambda$ divides exactly one of $\alpha, \beta, \gamma$.
+\end{proof}
+
+\section{Main Theorem: Complex-Plane Infinite Descent for the Cubic Slice}\label{sec:main}
+
+\begin{theorem}[Non-Existence of Solutions in $\Z[\omega]$]\label{thm:cubic-descent}
+There exist no nonzero, pairwise-coprime Eisenstein integers $\alpha, \beta, \gamma \in \Z[\omega]$ and unit $u \in \Z[\omega]^\times$ satisfying
+\begin{equation}\label{eq:descent-main}
+  \alpha^3 + \beta^3 + u\gamma^3 = 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that solutions to~\eqref{eq:descent-main} exist.
+
+\medskip
+\noindent\textbf{Step 1 (Canonical Normalization and Minimal Valuation $k \ge 2$).}
+By Lemma~\ref{lem:case1}, $\lambda$ divides exactly one of $\alpha, \beta, \gamma$. We claim we may assume without loss of generality that $\lambda \mid \gamma$. Indeed, if instead $\lambda \mid \alpha$ (and $\lambda \nmid \beta, \gamma$), then $\alpha^3 \equiv 0 \pmod{\lambda^3}$, so~\eqref{eq:descent-main} reduces modulo $\lambda^2$ to $\beta^3 + u\gamma^3 \equiv 0 \pmod{\lambda^2}$. By Lemma~\ref{lem:cubes-mod-l4}, $\beta^3 \equiv \pm 1$ and $\gamma^3 \equiv \pm 1 \pmod{\lambda^2}$, forcing $u \equiv \pm 1 \pmod{\lambda^2}$. By Lemma~\ref{lem:unit-mod-l2}, $u \in \{+1, -1\}$. Absorbing any minus sign into $\gamma$ (since $(-\gamma)^3 = -\gamma^3$) yields $\alpha^3 + \beta^3 + \gamma^3 = 0$, allowing us to swap $\alpha$ and $\gamma$ cleanly. The symmetric argument applies if $\lambda \mid \beta$.
+
+Hence, among all nonzero pairwise-coprime solutions to~\eqref{eq:descent-main} with $\lambda \mid \gamma$, choose one minimizing the positive exponent $k \ge 1$ in the factorization
+\[
+  \gamma = \lambda^k \gamma_0, \qquad \lambda \nmid \gamma_0.
+\]
+Rewriting~\eqref{eq:descent-main} gives
+\begin{equation}\label{eq:descent-rhs}
+  \alpha^3 + \beta^3 = -u\lambda^{3k}\gamma_0^3.
+\end{equation}
+Since $\lambda \nmid \alpha$ and $\lambda \nmid \beta$, Lemma~\ref{lem:cubes-mod-l4} implies $\alpha^3 \equiv \pm 1$ and $\beta^3 \equiv \pm 1 \pmod{\lambda^4}$, so $\alpha^3 + \beta^3 \in \{-2, 0, +2\} \pmod{\lambda^4}$. Because $\lambda \mid (\alpha^3 + \beta^3)$ while $N(2) = 4$ is not divisible by $N(\lambda) = 3$, the signs must be opposite, giving $\alpha^3 + \beta^3 \equiv 0 \pmod{\lambda^4}$. Thus $\lambda^4 \mid -u\lambda^{3k}\gamma_0^3$. As $\lambda \nmid \gamma_0$ and $u$ is a unit, $3k \ge 4$, forcing
+\begin{equation}\label{eq:k-ge-2}
+  k \ge 2.
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 2 (Cyclotomic Factorization and Exact $\lambda$-Valuations).}
+Using~\eqref{eq:omega-sum}, the left-hand side of~\eqref{eq:descent-rhs} factors around the unit circle into three linear Eisenstein factors:
+\begin{equation}\label{eq:three-factors}
+  (\alpha + \beta)(\alpha + \omega\beta)(\alpha + \omega^2\beta) = -u\lambda^{3k}\gamma_0^3.
+\end{equation}
+Examine the pairwise differences between the three factors:
+\begin{align*}
+  (\alpha + \beta) - (\alpha + \omega\beta) &= \lambda\beta, \\
+  (\alpha + \omega\beta) - (\alpha + \omega^2\beta) &= \omega\lambda\beta, \\
+  (\alpha + \omega^2\beta) - (\alpha + \beta) &= \omega^2\lambda\beta.
+\end{align*}
+From these differences we deduce three facts:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{No Eisenstein prime $\pi \neq \lambda$ divides two of the three factors.} Any such $\pi$ would divide their difference ($\text{unit}\cdot\lambda\beta$), hence $\pi \mid \beta$, and then $\pi \mid \alpha$, contradicting $\gcd(\alpha, \beta) = 1$.
+  \item \emph{$\lambda$ divides all three factors.} Because $\lambda^{3k}$ (with $3k \ge 6$) divides the product~\eqref{eq:three-factors}, $\lambda$ divides at least one factor; since every pairwise difference is divisible by $\lambda$, $\lambda$ divides all three factors.
+  \item \emph{At most one factor is divisible by $\lambda^2$.} If $\lambda^2$ divided two factors, $\lambda^2$ would divide their difference ($\text{unit}\cdot\lambda\beta$), implying $\lambda \mid \beta$, a contradiction.
+\end{enumerate}
+Replacing $\beta$ by $\omega\beta$ or $\omega^2\beta$ leaves $\beta^3$ unchanged (since $\omega^3 = 1$) and permutes the three factors cyclically. We may therefore assume that $(\alpha + \beta)$ is the unique factor divisible by $\lambda^2$, while $(\alpha + \omega\beta)$ and $(\alpha + \omega^2\beta)$ are each divisible by \emph{exactly} $\lambda^1$. Dividing~\eqref{eq:three-factors} by $\lambda^{3k}$ shows that $(\alpha + \beta)/\lambda^{3k-2}$, $(\alpha + \omega\beta)/\lambda$, and $(\alpha + \omega^2\beta)/\lambda$ are pairwise coprime in the UFD $\Z[\omega]$ and multiply to $-u\gamma_0^3$. By unique factorization, each quotient is a unit times a cube:
+\begin{equation}\label{eq:factor-cubes}
+  \alpha + \beta = \lambda^{3k-2} u_1 \xi_1^3, \qquad
+  \alpha + \omega\beta = \lambda u_2 \xi_2^3, \qquad
+  \alpha + \omega^2\beta = \lambda u_3 \xi_3^3,
+\end{equation}
+where $u_1, u_2, u_3 \in \Z[\omega]^\times$, and $\xi_1, \xi_2, \xi_3 \in \Z[\omega]$ are nonzero, pairwise coprime, and satisfy $\lambda \nmid \xi_1\xi_2\xi_3$.
+
+\medskip
+\noindent\textbf{Step 3 (Three-Way Cancellation and Infinite Descent on $k$).}
+Form the rotation-weighted sum of the three linear factors using~\eqref{eq:omega-sum}:
+\[
+  (\alpha + \beta) + \omega(\alpha + \omega\beta) + \omega^2(\alpha + \omega^2\beta)
+  = \alpha(1 + \omega + \omega^2) + \beta(1 + \omega^2 + \omega^4) = 0.
+\]
+Substituting~\eqref{eq:factor-cubes} into this identity yields
+\[
+  \lambda^{3k-2} u_1 \xi_1^3 + \omega\lambda u_2 \xi_2^3 + \omega^2\lambda u_3 \xi_3^3 = 0.
+\]
+Dividing through by $\omega\lambda u_2$ and setting $v_1 = \omega u_3 / u_2 \in \Z[\omega]^\times$ and $v_2 = u_1 / (\omega u_2) \in \Z[\omega]^\times$ produces
+\begin{equation}\label{eq:reduced-descent}
+  \xi_2^3 + v_1 \xi_3^3 + v_2 \lambda^{3k-3} \xi_1^3 = 0.
+\end{equation}
+By~\eqref{eq:k-ge-2}, $k \ge 2$ implies $3k - 3 \ge 3$, so $\lambda^2$ divides $v_2\lambda^{3k-3}\xi_1^3$. Reducing~\eqref{eq:reduced-descent} modulo $\lambda^2$ gives $\xi_2^3 + v_1\xi_3^3 \equiv 0 \pmod{\lambda^2}$. Since $\lambda \nmid \xi_2\xi_3$, Lemma~\ref{lem:cubes-mod-l4} gives $\xi_2^3 \equiv \pm 1$ and $\xi_3^3 \equiv \pm 1 \pmod{\lambda^2}$, forcing $v_1 \equiv \pm 1 \pmod{\lambda^2}$. By Lemma~\ref{lem:unit-mod-l2}, $v_1 \in \{+1, -1\}$.
+
+Finally, notice that $\lambda^{3k-3} = (\lambda^{k-1})^3$ is an exact cube. Defining
+\[
+  \alpha_1 = \xi_2, \qquad \beta_1 = v_1\xi_3, \qquad \gamma_1 = \lambda^{k-1}\xi_1
+\]
+(where $\beta_1^3 = v_1^3\xi_3^3 = v_1\xi_3^3$ because $v_1 = \pm 1$), equation~\eqref{eq:reduced-descent} becomes
+\[
+  \alpha_1^3 + \beta_1^3 + v_2 \gamma_1^3 = 0.
+\]
+Here $\alpha_1, \beta_1, \gamma_1$ are nonzero and pairwise coprime, and the exact $\lambda$-exponent of $\gamma_1$ is $k - 1$ (with $1 \le k - 1 < k$). This strictly contradicts the minimality of $k$. Consequently, no solution to~\eqref{eq:descent-main} exists.
+\end{proof}
+
+\begin{corollary}[Cubic Infinite Slice of the Beal Conjecture]\label{cor:cubic-slice}
+For all positive integers $j, k, m \ge 1$, the Beal equation
+\[
+  A^{3j} + B^{3k} = C^{3m}
+\]
+has no solutions in positive integers $A, B, C$ (even without the coprimality restriction).
+\end{corollary}
+
+\begin{proof}
+Set $\alpha = A^j$, $\beta = B^k$, $\gamma = -C^m$, divide out $\gcd(\alpha, \beta, \gamma)$, and apply Theorem~\ref{thm:cubic-descent} with $u = 1$.
+\end{proof}
+
+\section{Complementary Quartic Descent and Conditional $abc$ Reduction}\label{sec:quartic-abc}
+
+For completeness, we record the two additional global bounds that frame our computational frontier.
+
+\begin{theorem}[Fermat's Quartic Descent --- Quartic Infinite Slice of Beal]\label{thm:quartic}
+The equation $A^4 + B^4 = C^2$ has no positive integer solutions with $\gcd(A, B) = 1$. Consequently, every Beal equation $A^{4j} + B^{4k} = C^{2m}$ ($j, k \ge 1$, $m \ge 2$) admits no coprime positive integer solutions.
+\end{theorem}
+
+\begin{proof}
+Let $(A, B, C)$ be a coprime solution to $A^4 + B^4 = C^2$ minimizing $C > 0$, with $A$ odd and $B$ even. Parametrizing the primitive Pythagorean triple $(A^2)^2 + (B^2)^2 = C^2$ gives coprime $u > v > 0$ of opposite parity with $A^2 = u^2 - v^2$, $B^2 = 2uv$, and $C = u^2 + v^2$. Since $A$ is odd, $u$ is odd and $v$ is even; parametrizing $A^2 + v^2 = u^2$ yields coprime $r > s > 0$ with $A = r^2 - s^2$, $v = 2rs$, and $u = r^2 + s^2$. Substituting into $B^2 = 2uv$ gives $(B/2)^2 = r \cdot s \cdot (r^2 + s^2)$. Because $r$, $s$, and $r^2 + s^2$ are pairwise coprime, each is a square: $r = a_1^2$, $s = b_1^2$, $r^2 + s^2 = c_1^2$. Thus $a_1^4 + b_1^4 = c_1^2$ is a coprime solution with $0 < c_1 \le c_1^2 = u < u^2 + v^2 = C$, contradicting the minimality of $C$.
+\end{proof}
+
+\begin{theorem}[Conditional $abc$ Reduction of the Full Beal Conjecture]\label{thm:abc-beal}
+Suppose an explicit $abc$ Conjecture inequality holds at $\varepsilon = 1/24$: for every coprime triple $a + b = c$ of positive integers, $c < K \cdot \rad(abc)^{25/24}$ for some explicit constant $K = K(1/24)$. Then every coprime solution to the Beal Conjecture $A^x + B^y = C^z$ ($x, y, z \ge 3$) satisfies the finite bound
+\[
+  C^z < K^{288/13}.
+\]
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:cubic-slice}, $(x, y, z) \neq (3, 3, 3)$. For all remaining triples with $x, y, z \ge 3$, the reciprocal sum satisfies $\frac{1}{x} + \frac{1}{y} + \frac{1}{z} \le \frac{1}{3} + \frac{1}{3} + \frac{1}{4} = \frac{11}{12}$. Since $A^x < C^z$ implies $A < (C^z)^{1/x}$ and $B^y < C^z$ implies $B < (C^z)^{1/y}$, the radical satisfies
+\[
+  \rad(A^x B^y C^z) = \rad(ABC) \le ABC < (C^z)^{\frac{1}{x} + \frac{1}{y} + \frac{1}{z}} \le (C^z)^{11/12}.
+\]
+Applying the explicit $abc$ bound at $\varepsilon = 1/24$ gives
+\[
+  C^z < K \cdot \bigl((C^z)^{11/12}\bigr)^{25/24} = K \cdot (C^z)^{275/288}.
+\]
+Dividing through by $(C^z)^{275/288}$ yields $(C^z)^{13/288} < K$, hence $C^z < K^{288/13}$.
+\end{proof}
+
+\section{Empirical Verification: $2^8$-Slot Modular Cube Mesh and $M_{61}$ Meet-in-the-Middle Frontier}\label{sec:empirical}
+
+While open mixed-exponent families such as $(3, 4, 5)$ and $(3, 5, 7)$ currently resist global descent, modular residue-vector sieving allows deep computational audits. We implemented two native multi-threaded C++20 engines (\texttt{beal\_mesh.cpp} and \texttt{beal\_mitm.cpp}, compiled with Apple \texttt{clang++ -O3 -mcpu=native -flto -std=c++20 -pthread} on an 8-core Apple Silicon workstation with $8\text{ GB}$ RAM) utilizing the exponent reduction $E = \{4\} \cup \{p \text{ odd prime}\}$ (since every integer $\ge 3$ is divisible by $4$ or an odd prime).
+
+\subsection{Engine Architecture}
+
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Exhaustive $2^{64}$ Perfect-Power Table (\texttt{PowerTable64}):} Precomputes all $2{,}715{,}512$ distinct exact powers $C^z < 2^{64}$ ($z \ge 3$) in $\sim 115\text{--}133\text{ ms}$, fronted by a $4\text{ MB}$ L2-cache-resident $2$-hash Bloom filter ($33{,}554{,}432$ bits) eliminating $>99\%$ of non-powers without touching DRAM.
+  \item \textbf{$2^8 = 256$-Slot Pairwise-Coprime Modular Cube Mesh (\texttt{CubeMesh256}):} Automatically selects $256$ pairwise-coprime moduli (prime powers $[243, 343, 169, 361]$ plus $252$ primes $p \equiv 1 \pmod{3}$ up to $5{,}953$) whose combined theoretical non-cube survival probability is $10^{-122.34}$. Execution is split into a two-tier L1-cached Overdrive kernel:
+  \begin{itemize}[leftmargin=1.5em]
+    \item \emph{Tier 1 (Slots 0--7):} Contiguous \texttt{uint16\_t} arrays with L1 lookup tables eliminate $>99.985\%$ of pairs at multi-billion pairs per second.
+    \item \emph{Tier 2 (Slots 8--255):} Short-circuits remaining $248$ moduli on Tier-1 survivors, followed by exact $128$-bit or unlimited-precision \texttt{BigUint} root verification.
+  \end{itemize}
+  \item \textbf{Mersenne-Prime $M_{61}$ Meet-in-the-Middle Engine (\texttt{beal\_mitm.cpp}):} Exploits fast division-free arithmetic modulo $M_{61} = 2^{61} - 1$ to hash millions of target powers $C^z \bmod M_{61}$ of arbitrary bit-width (up to $\sim 575$ bits) into an $8\text{ MB}$ L2-cache Bloom filter plus open-addressed table. Every $M_{61}$ collision is verified modulo a second $64$-bit prime $P_2 = 2^{64} - 59$ (combined modulus $\sim 2^{125}$) and finally checked for exact equality using a custom base-$2^{32}$ arbitrary-precision \texttt{BigUint} class (self-tested on the $509$-bit / $154$-digit exact cube identity $7^{180} + 7^{181} = (2 \cdot 7^{60})^3$).
+\end{enumerate}
+
+\subsection{Verified Computational Benchmarks}
+
+\begin{table}[ht]
+\centering
+\caption{Summary of multi-threaded C++20 Beal frontier verification sweeps on 8-core Apple Silicon ARM64.}
+\label{tab:beal-benchmarks}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+\textbf{Engine / Sweep} & \textbf{Search Space Covered} & \textbf{Total Checks / Pairs} & \textbf{Runtime (Rate)} & \textbf{Coprime Hits} \\
+\midrule
+Exhaustive $2^{64}$ Sweep & $x,y \ge 4,\; z \ge 3,\; A^x + B^y < 2^{64}$ & $2{,}501{,}052{,}555$ & $3.43\text{ s}$ ($729.9\text{M/s}$) & $0$ \\
+$128$-Bit $8$-Mesh Multi-Exp & $A,B \le 35{,}000;\; x,y,z \in [3,31];\; <2^{127}$ & $114{,}314{,}031{,}139$ & $23.95\text{ s}$ ($4.77\text{B/s}$) & $0$ ($99.99542\%$ rej.) \\
+$2^8$ ($256$)-Slot Cube Mesh & $A,B \le 50{,}000;\; x,y \in [3,31];\; z=3;\; <2^{127}$ & $20{,}842{,}090{,}481$ & $9.92\text{ s}$ ($2.10\text{B/s}$) & $0$ ($0$ false pos.) \\
+MITM $M_{61}$ Big-Int Engine & $A,B \le 12{,}000$ ($x,y \le 23$) vs.\ $C \le 350{,}000$ & $5{,}831{,}082{,}036$ ($2.24\times 10^{16}$ eq.) & $8.47\text{ s}$ ($688.4\text{M/s}$) & $0$ ($317$ non-coprime) \\
+Uncharted Frontier $(4,5,3)$ & $A^4+B^5=C^3,\; \max(A,B)\in[250{,}001,300{,}000]$ & $27{,}500{,}000{,}000$ & $5.90\text{ s}$ ($4.66\text{B/s}$) & $0$ ($0$ passed $256$) \\
+Uncharted Frontier $(5,7,3)$ & $A^5+B^7=C^3,\; \max(A,B)\in[250{,}001,300{,}000]$ & $27{,}500{,}000{,}000$ & $6.55\text{ s}$ ($4.20\text{B/s}$) & $0$ ($0$ passed $256$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Exact $256$-Slot Survival Funnel and Local-to-Global Illustration}
+
+In the $20.84$-billion-pair $2^8 = 256$-slot cube sweep ($A, B \le 50{,}000$, $x, y \in [3, 31]$), the empirical survival funnel collapsed cleanly to exact cubes with zero false positives (Table~\ref{tab:funnel}).
+
+\begin{table}[ht]
+\centering
+\caption{Empirical survival funnel of the $2^8 = 256$-slot pairwise-coprime modular cube sieve.}
+\label{tab:funnel}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Funnel Stage} & \textbf{Pairs Surviving} & \textbf{Survival Share} \\
+\midrule
+Start (all value-valid pairs) & $20{,}842{,}090{,}481$ & $100.000000\%$ \\
+Slot 1 ($\bmod\, 243$) & $7{,}915{,}416{,}490$ & $37.9780\%$ \\
+Slot 2 ($\bmod\, 343$) & $2{,}438{,}979{,}347$ & $11.7022\%$ \\
+Slot 8 & $3{,}028{,}561$ & $0.014531\%$ \\
+Slot 16 & $839$ & $0.00000403\%$ \\
+Slot 24 & $367$ & $0.00000176\%$ \\
+\textbf{All $256$ Slots ($2^8$)} & \textbf{$367$} & \textbf{$100\%$ exact non-coprime cubes; $0$ false pos.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every single one of the $20{,}842{,}090{,}114$ non-cubes was eliminated by Slot \#21 (the deepest coprime non-cube streaks---$11{,}856^5 + 14{,}201^5$, $41{,}786^4 + 8{,}115^7$, and $17{,}367^7 + 45{,}163^7$---survived exactly $20/256$ consecutive cube moduli before failing Slot \#21, $\bmod\, 5683$). The $367$ survivors remaining from Slot 24 onward sailed identically through all $256$ slots because they represent genuine exact cubes sharing a common prime factor (e.g., $7^3 + 7^4 = 14^3$, $26^3 + 26^4 = 78^3$, $63^3 + 63^4 = 252^3$).
+
+By contrast, during the earlier $8$-slot sweep, the engine uncovered balanced coprime near-misses that simultaneously cleared all $8$ small cube moduli and agreed with a true cube to $14\text{--}16$ significant digits---most notably
+\[
+  2{,}224^{11} + 45^{23} \approx 4{,}823{,}701{,}442{,}639^3 \qquad (\text{relative error } = 8.227 \times 10^{-16}),
+\]
+which exceeds IEEE-754 $64$-bit floating-point precision. When passed into the $256$-slot cube mesh, this $16$-digit near-miss was eliminated immediately at Slot \#5 ($\bmod\, 5953$), illustrating both the hazard of floating-point checks in Diophantine search and the surgical precision of pairwise-coprime modular vectors.
+
+\section{Discussion: Why General Mixed Triples Remain Open}\label{sec:discussion}
+
+Comparing Theorem~\ref{thm:cubic-descent} with Section~\ref{sec:empirical} illuminates the core obstacle guarding the full Beal Conjecture:
+\begin{enumerate}[leftmargin=2em]
+  \item \textbf{Why Eisenstein descent works for $(3, 3, 3)$ but not $(3, 4, 5)$ or $(3, 5, 7)$:} In Theorem~\ref{thm:cubic-descent}, symmetry among the three exponents ($x = y = z = 3$) allows $A^3 + B^3$ to factor over the single cyclotomic ring $\Z[\omega]$ into three pairwise-coprime cubes whose weighted sum reproduces the \emph{exact same equation} at strictly smaller $\lambda$-valuation. When $x, y, z$ are distinct, no single ring factorization preserves uniform exponent structure across a self-similar descent step.
+  \item \textbf{Why modularity lifting stalls on distinct triples:} Ribet's level-lowering descent~\cite{Ribet1990} and Wiles's modularity theorem~\cite{Wiles1995} generalize infinite descent to prime-factor stripping on Frey elliptic curves, resolving $(p, p, p)$ and several two-matching families such as $(p, p, 2)$ and $(p, p, 3)$. For fully distinct triples $(x, y, z)$ with $x, y, z > 2$, Darmon's program requires modularity lifting for higher-dimensional \emph{Frey abelian varieties}, which remains open in general.
+  \item \textbf{The unifying horizon:} As shown in Theorem~\ref{thm:abc-beal}, an explicit proof of the $abc$ Conjecture would collapse all infinitely many mixed-exponent cases simultaneously into a finite search box $C^z < K^{288/13}$, where modular-vector and Meet-in-the-Middle engines of the exact architecture benchmarked in Section~\ref{sec:empirical} could provide the concluding finite verification.
+\end{enumerate}
+
+\section*{Data and Code Availability}
+The zero-dependency C++20 source code (\texttt{beal\_mesh.cpp} and \texttt{beal\_mitm.cpp}) and reproducible benchmark logs for Section~\ref{sec:empirical} are available from the author upon request.
+
+\begin{thebibliography}{9}
+
+\bibitem{Mauldin1997}
+R.~D.~Mauldin,
+\emph{A Generalization of Fermat's Last Theorem: The Beal Conjecture and Prize Problem},
+Notices Amer.\ Math.\ Soc.\ \textbf{44} (1997), no.~11, 1436--1439.
+
+\bibitem{Wiles1995}
+A.~Wiles,
+\emph{Modular elliptic curves and Fermat's Last Theorem},
+Ann.\ of Math.\ (2) \textbf{141} (1995), no.~3, 443--551.
+
+\bibitem{Ribet1990}
+K.~A.~Ribet,
+\emph{On modular representations of $\mathrm{Gal}(\overline{\Q}/\Q)$ arising from modular forms},
+Invent.\ Math.\ \textbf{100} (1990), no.~2, 431--476.
+
+\bibitem{DarmonGranville1995}
+H.~Darmon and A.~Granville,
+\emph{On the equations $z^m = F(x, y)$ and $Ax^p + By^q = Cz^r$},
+Bull.\ Lond.\ Math.\ Soc.\ \textbf{27} (1995), no.~6, 513--543.
+
+\bibitem{Euler1770}
+L.~Euler,
+\emph{Vollst\"andige Anleitung zur Algebra}, St.~Petersburg, 1770;
+modern Eisenstein-integer formulation following C.~F.~Gauss and E.~E.~Kummer.
+
+\bibitem{Fermat1670}
+P.~de Fermat,
+\emph{Observations on Diophantus's Arithmetica}, posthumous edition by S.~de Fermat, 1670.
+
+\bibitem{IrelandRosen1990}
+K.~Ireland and M.~Rosen,
+\emph{A Classical Introduction to Modern Number Theory}, 2nd ed., Chapter~17,
+Graduate Texts in Mathematics, vol.~84, Springer-Verlag, New York, 1990.
+
+\bibitem{Norvig2013}
+P.~Norvig,
+\emph{Beal's Conjecture: A Search for Counterexamples}, 2013,
+computational benchmarks ($A, B, C \le 250{,}000$ for $x, y, z \le 7$; $A, B, C \le 10{,}000$ for $x, y, z \le 100$).
+
+\end{thebibliography}
+
+\end{document}
