@@ -6,9 +6,9 @@
 
 Formal **Lean 4 + Mathlib** verification modules (**65/65 CI-passing theorems**), reproducible **C++20 / ARM64 NEON** and **Python** computational engines (`482T+` checks), **11 arXiv-ready LaTeX** manuscripts (SVH Monograph Series I–XI), step-by-step **study guides & Mathlib/arXiv roadmaps**, and an offline **9-chamber 3D Proof-Collision & Gate-Breaker interactive visualizer** for the Beal Conjecture:
 
-$$
+```math
 A^x + B^y = C^z, \qquad x, y, z \ge 3, \qquad \gcd(A, B, C) = 1.
-$$
+```
 
 ---
 
@@ -19,6 +19,12 @@ $$
 - **Cryptographic Priority Timestamp:** [OFFICIAL_TIMESTAMP.txt](OFFICIAL_TIMESTAMP.txt) & DigiCert RFC 3161 TSA token (`OFFICIAL_TIMESTAMP.tsr`, `Dec 13 17:11:11 2026 GMT`, Serial `0xCE794BB472225EC78C7B287426F8A7E3`).
 
 ---
+
+### Visual Blueprint: 65 Verified Lean 4 Theorems → 3 Final Doors to $\mathbb{Z}$
+
+![SVH Beal Conjecture Visual Blueprint](guides-and-roadmaps/diagrams/fig12_stage11_12_mathlib_roadmap_two_doors.png)
+
+> *Full 12-figure Visual Lesson Atlas (`fig01`–`fig12`, 2400×1350 Retina PNGs) is embedded throughout [`ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md), [`ALGEBRAIC_JOURNEY_MASTER_NOTES.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_MASTER_NOTES.md), and [`MATHLIB_ARXIV_ROADMAP.md`](guides-and-roadmaps/MATHLIB_ARXIV_ROADMAP.md).*
 
 ## Honest Verification Scope
 
