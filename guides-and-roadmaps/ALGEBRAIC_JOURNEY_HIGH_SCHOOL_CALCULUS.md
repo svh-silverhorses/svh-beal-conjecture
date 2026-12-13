@@ -13,7 +13,9 @@
 
 ![Master 12-Stage Visual Map of the SVH Algebraic Journey](diagrams/fig00_master_12_stage_visual_map.png)
 
-> **Master Visual Map (Stages 0 to 12):** Complete 12-stage journey from Mandelbrot boundary intuition and Eisenstein integers $`\mathbb{Z}[\omega]`$ through Calc 1 polynomial closure (`Polynomial.flt_catalan`), Frey curves, the Proof-Collision Vise, Symplectic `A03`, and our zero-wall Rank-3 Eisenstein hypergeometric motive for `(3, 4, 13)`.
+> **How to Read the Master Visual Map (Stages 0 to 12):**
+> - **Visual Intuition:** Read left-to-right across three color-coded phases. **Phase I (Stages 0–3)** builds the elementary toolkit (complex plane, hexagonal Eisenstein factoring, modular clocks, and hyperbolic reciprocal sums). **Phase II (Stages 4–7)** crosses from Calculus polynomial closure into Frey elliptic curves, the Proof-Collision Vise, and modularity. **Phase III (Stages 8–12)** breaks Kraus saturation with global symplectic signs and returns full circle to Stage 1's hexagonal ring $`\mathbb{Z}[\omega]`$ via zero-wall hypergeometric motives.
+> - **The Core Arc:** Every arrow represents an actual wall we hit and the algebraic upgrade required to break past it — culminating in 65 machine-verified Lean 4 theorems and the exact three final doors separating polynomial closure ($`k[X]`$) from full integer closure ($`\mathbb{Z}`$).
 
 > **The Promise of This Guide**
 > Research number theory sounds intimidating because mathematicians compress simple ideas into heavy vocabulary (*Galois representations, Kodaira fibers, hypergeometric motives, Wronskians*). Underneath almost every single stage of our Beal Conjecture journey sits **Algebra 1/2** (factoring, FOIL, remainders, slopes, logarithms, completing the square) and **Calculus 1/2** (derivatives, tangent lines, critical points, Taylor series, limits, and L'Hôpital's rule).
@@ -50,7 +52,10 @@
 
 ![Stage 0 Visual Diagram: Mandelbrot Iteration and Derivative Sensitivity Funnel](diagrams/fig01_stage0_mandelbrot_funnel.png)
 
-> **Figure 1 (Stage 0):** Left — Mandelbrot set showing a trapped interior orbit vs. an escaping orbit. Right — Calculus 1 derivative stretch factor $`\lvert f'(z)\rvert = 2\lvert z\rvert`$ separating shrinking nudges from escaping nudges.
+> **How to Read Figure 1 (Stage 0 — Mandelbrot Boundary & Derivative Sensitivity):**
+> - **Left Panel (Complex-Plane Orbits):** Each point $`c`$ in the 2D complex plane is tested by feeding $`z_{n+1} = z_n^2 + c`$ back into itself starting at $`z_0 = 0`$. The green spiral stays trapped inside the dark Mandelbrot cardioid forever ($`\lvert z_n\rvert \le 2`$), whereas the red orbit crosses the escape radius $`2`$ and accelerates irreversibly to $`\infty`$.
+> - **Right Panel (The Calculus Move):** Differentiating $`f(z) = z^2 + c`$ gives $`f'(z) = 2z`$, which measures how much a tiny nudge $`\varepsilon`$ stretches at each step. Inside the green zone ($`\lvert z\rvert < 0.5`$), $`\lvert f'(z)\rvert < 1`$ shrinks nudges into a stable attracting funnel; outside in the red zone ($`\lvert z\rvert > 0.5`$), $`\lvert f'(z)\rvert > 1`$ amplifies nudges into escape.
+> - **Why It Matters for Beal:** Instead of storing gigabytes of candidate triples, we built stateless, 24-byte register filters that let impossible $`(A, B, C)`$ candidates escape in nanoseconds — and stepped off the 1D number line into 2D complex geometry.
 
 ### High-School Algebra Idea
 Take a simple quadratic rule—just like plugging a number into $`f(x) = x^2 + c`$ and feeding the answer right back into the same formula over and over:
@@ -93,7 +98,20 @@ Try $`c = 1`$: $`z_0 = 0 \to z_1 = 1 \to z_2 = 2 \to z_3 = 5 \to z_4 = 26 \to \i
 
 ![Stage 1 Visual Diagram: Eisenstein Hexagonal Lattice and Cube Factoring](diagrams/fig02_stage1_eisenstein_lattice.png)
 
-> **Figure 2 (Stage 1):** Left — The 60-degree hexagonal Eisenstein lattice $`\mathbb{Z}[\omega]`$ with its 6 units, three-way symmetry $`1 + \omega + \omega^2 = 0`$, and prime $`\lambda = 1 - \omega`$. Right — Complete cubic factorization $`A^3 + B^3 = (A+B)(A+\omega B)(A+\omega^2 B)`$ and Calc 1 minimum proving $`N(a+b\omega) \ge \frac{3}{4}b^2 > 0`$.
+> **How to Read Figure 2 (Stage 1 — Hexagonal Lattice $`\mathbb{Z}[\omega]`$, $`1 + \omega + \omega^2 = 0`$, & Complete Cubic Factoring):**
+> - **Left Panel (Why $`1 + \omega + \omega^2 = 0`$ Creates Hexagonal Geometry):** Moving from $`90^\circ`$ squares ($`i^2 = -1`$) to $`120^\circ`$ cubes introduces the complex cube root of unity $`\omega = e^{2\pi i/3} = \frac{-1 + i\sqrt{3}}{2}`$, which solves $`t^3 - 1 = (t - 1)(t^2 + t + 1) = 0`$. Because the three blue vectors $`1, \omega, \omega^2`$ have equal length $`1`$ and point symmetrically $`120^\circ`$ apart around the origin, placing them head-to-tail closes an exact equilateral triangle back at zero: $`1 + \omega + \omega^2 = 0`$. Multiplying by $`-1`$ gives the 6 hexagonal units $`\{\pm 1, \pm \omega, \pm \omega^2\}`$ forming the green unit hexagon. The red arrow shows the crucial Eisenstein prime $`\lambda = 1 - \omega`$ (squared length $`N(\lambda) = 3`$), which splits the ordinary prime $`3`$ into $`3 = -\omega^2 \lambda^2`$.
+> - **Right Panel Top (Full Breakdown of the Cubic Factoring Move):** In ordinary integers $`\mathbb{Z}`$, $`A^3 + B^3 = (A + B)(A^2 - AB + B^2)`$ cannot factor any further because $`A^2 - AB + B^2`$ has no real roots. Inside $`\mathbb{Z}[\omega]`$, applying FOIL with $`\omega + \omega^2 = -1`$ and $`\omega^3 = 1`$ splits that stubborn quadratic cleanly into two linear pieces:
+>   $`(A + \omega B)(A + \omega^2 B) = A^2 + (\omega + \omega^2)AB + \omega^3 B^2 = A^2 - AB + B^2`$,
+>   giving the full three-way factorization $`A^3 + B^3 = (A + B)(A + \omega B)(A + \omega^2 B)`$. Notice that these three factors inherit the exact $`120^\circ`$ balance: $`(A + B) + \omega(A + \omega B) + \omega^2(A + \omega^2 B) = A(1 + \omega + \omega^2) + B(1 + \omega^2 + \omega) = 0`$.
+> - **Right Panel Bottom (Calc 1 Proof of the Hard Floor):** Every Eisenstein integer $`a + b\omega`$ has squared distance $`N(a + b\omega) = a^2 - ab + b^2`$. Setting the Calc 1 derivative $`f'(a) = 2a - b = 0`$ proves the parabola reaches its global minimum at $`a = b/2`$ with height $`N_{\min} = \frac{3}{4}b^2 > 0`$ for every $`b \ne 0`$. Because norms are positive whole numbers with unique prime factorization (UFD), any strictly shrinking sequence of Eisenstein cubes must crash into a zero wall.
+
+![Stage 1 Visual Diagram 2B: Equation (4.5) Asymmetric Lambda-Split and Infinite Descent Move](diagrams/fig02b_stage1_lambda_descent_move.png)
+
+> **How to Read Figure 2B (Stage 1 — Decoding Equation (4.5) & The Exact $`\lambda`$-Descent Move):**
+> - **What Equation (4.5) Says:** Suppose $`\alpha^3 + \beta^3 = \gamma^3`$ has a coprime Eisenstein solution where the special prime $`\lambda = 1 - \omega`$ divides $`\gamma`$ exactly $`k \ge 1`$ times, so $`\gamma = \lambda^k \gamma_0`$ (with $`\lambda \nmid \gamma_0`$) and $`(\alpha + \beta)(\alpha + \omega\beta)(\alpha + \omega^2\beta) = \lambda^{3k}\gamma_0^3`$. Equation (4.5) asserts that the three linear factors must take the asymmetric form:
+>   $`\alpha + \beta = \lambda^{3k-2} u_1 \xi_1^3`$, $`\alpha + \omega\beta = \lambda u_2 \xi_2^3`$, and $`\alpha + \omega^2\beta = \lambda u_3 \xi_3^3`$.
+> - **Left Panel (Why $`3k`$ Must Split as $`(3k - 2) + 1 + 1`$):** Subtracting any two factors always produces a unit times $`\lambda\beta`$ (for example, $`(\alpha + \beta) - (\alpha + \omega\beta) = (1 - \omega)\beta = \lambda\beta`$). Because $`\gcd(\alpha, \beta) = 1`$ and $`\lambda \nmid \beta`$, the square $`\lambda^2`$ can **never** divide two factors simultaneously — otherwise $`\lambda^2`$ would divide their difference $`\lambda\beta`$, forcing $`\lambda \mid \beta`$. Thus two factors are capped at **at most one copy of $`\lambda`$ each** ($`\lambda^1`$), forcing the third "heavy" factor to absorb all remaining $`3k - 2`$ copies ($`(3k - 2) + 1 + 1 = 3k`$). Once the $`\lambda`$ powers are pulled out, the remaining cofactors are pairwise coprime in the UFD $`\mathbb{Z}[\omega]`$ and multiply to $`\gamma_0^3`$, so each cofactor must be a hexagonal unit $`u_i \in \{\pm 1, \pm \omega, \pm \omega^2\}`$ times a pure Eisenstein cube $`\xi_i^3`$.
+> - **Right Panel (The Exact Math Move That Forces $`k \to k - 1`$):** Multiply the three rows of Equation (4.5) by $`1, \omega, \omega^2`$ and add them together. By $`1 + \omega + \omega^2 = 0`$, the original variables $`\alpha`$ and $`\beta`$ **vanish completely**, leaving $`\lambda^{3k-2} u_1 \xi_1^3 + \omega \lambda u_2 \xi_2^3 + \omega^2 \lambda u_3 \xi_3^3 = 0`$. Dividing every term by $`\lambda`$ peels one copy of $`\lambda`$ off all three terms, turning $`\lambda^{3k-2}`$ into $`\lambda^{3k-3} = (\lambda^{k-1})^3`$. Checking the leftover equation modulo $`\lambda^2`$ (which is mod $`3`$) locks the relative unit ratio to $`\pm 1`$, producing a brand-new solution $`\xi_2^3 + (\pm\xi_3)^3 = u'(\lambda^{k-1}\xi_1)^3`$ whose $`\lambda`$-exponent dropped strictly from $`k`$ to $`k - 1`$. Repeating this descent ladder $`k \to k - 1 \to k - 2 \to \dots`$ hits the zero wall — proving unconditionally that no nonzero cubic solution exists.
 
 ### High-School Algebra Idea
 In Algebra 2, you factor a sum of cubes as:
@@ -162,7 +180,9 @@ Any prime dividing *two* factors must divide $`\lambda`$ (since $`\gcd(A, B) = 1
 
 ![Stage 2 Visual Diagram: Mod-13 Clock Math and Gen-8 CRT Sieve Funnel](diagrams/fig03_stage2_clock_math_crt_sieve.png)
 
-> **Figure 3 (Stage 2):** Left — Mod-13 clock showing only 5 of 13 hours are perfect cubes $`\{0, 1, 5, 8, 12\}`$. Right — Stacked CRT prime sieve funnel driving our verified floor to $`10^{38.5}`$ to $`10^{54}`$ across 174/174 open Beal signatures.
+> **How to Read Figure 3 (Stage 2 — Clock Math Power Sparsity & Stacked CRT Funnel):**
+> - **Left Panel (Why Clock Math Kills Over 85% of Triples in One Step):** On a 13-hour modular clock, cubing every number $`0, 1, \dots, 12`$ only ever lands on the **5 gold hours** $`\{0, 1, 5, 8, 12\}`$ (just $`38.5\%`$ of the clock). The 8 gray hours $`\{2, 3, 4, 6, 7, 9, 10, 11\}`$ can never be a cube, so whenever $`A^3 + B^3 \pmod{13}`$ lands on a gray hour, the candidate is dead instantly with zero big-integer arithmetic.
+> - **Right Panel (How CRT Multiplies Rejection Power):** By the Chinese Remainder Theorem (CRT), stacking several primes where $`x, y, z`$ divide $`q - 1`$ multiplies their tiny survival fractions together ($`< 10^{-9}`$ overall survival). Combined with division-free 256-bit ARM64 NEON SIMD arithmetic, our Gen-8 engine eliminated over `482 trillion` candidates across all `174 / 174` open Beal signatures up to $`10^{38.5}`$ to $`10^{54}`$ — building the bottom jaw of the Stage 6 Proof-Collision Vise.
 
 ### High-School Algebra Idea
 - **Remainder (Clock) Arithmetic (`mod m`):** Two integers have the same remainder when divided by $`m`$. For example, every integer's square mod $`4`$ can ONLY be $`0`$ or $`1`$ ($`0^2=0, 1^2=1, 2^2=4\equiv 0, 3^2=9\equiv 1`$). It can **never** be $`2`$ or $`3`$.
@@ -192,7 +212,9 @@ What if $`A`$ is even ($`A = 2a`$) and $`B, C`$ are odd? Then $`A^4 = 16a^4 \equ
 
 ![Stage 3 Visual Diagram: Reciprocal Sum S and Hyperbolic Radical Collapse](diagrams/fig04_stage3_reciprocal_sum_hyperbolic.png)
 
-> **Figure 4 (Stage 3):** Left — Geometric classification by reciprocal sum $`S = \frac{1}{x} + \frac{1}{y} + \frac{1}{z}`$ (Spherical $`S > 1`$, Euclidean $`S = 1`$, Hyperbolic Beal $`S < 1`$). Right — Log-scale size collapse on `(3, 5, 7)` showing the massive gap $`M^{1-S}`$ separating $`M`$ from $`\mathrm{rad}(ABC)`$.
+> **How to Read Figure 4 (Stage 3 — Reciprocal Sum $`S`$ & Hyperbolic Radical Collapse):**
+> - **Left Panel (Three Geometric Worlds Controlled by $`S = \frac{1}{x} + \frac{1}{y} + \frac{1}{z}`$):** When $`S > 1`$ (like Pythagorean $`(2, 2, 2)`$, $`S = 1.5`$), the geometry is spherical and admits infinitely many coprime solutions. At $`S = 1`$ (like $`(3, 3, 3)`$), we sit on the flat Euclidean knife-edge closed in Stage 1. Every remaining Beal signature has $`S < 1`$ (hyperbolic negative curvature), where Darmon–Granville and Faltings's Theorem guarantee at most finitely many coprime solutions for each fixed exponent triple.
+> - **Right Panel (Why Small $`S`$ Forces an Unnatural Prime-Factor Collapse):** Letting $`M = \max(A^x, B^y, C^z)`$, taking roots gives $`A \le M^{1/x}`$, $`B \le M^{1/y}`$, and $`C \le M^{1/z}`$. Multiplying forces the radical (product of distinct primes) to satisfy $`\mathrm{rad}(ABC) \le ABC \le M^S`$. On $`(3, 5, 7)`$ at $`M = 10^{38.5}`$, the blue bar towers $`12.5`$ orders of magnitude ($`M^{1-S}`$) above the green/amber bars — forcing an extreme `abc` quality $`q \ge 1/S = 1.479`$.
 
 ### High-School Algebra Idea
 Take $`A^x + B^y = C^z`$ and let $`M`$ be the biggest of the three terms (where $`M = \max(A^x, B^y, C^z)`$). Solve for the size of each base using fractional exponents (Algebra 2):
@@ -241,7 +263,9 @@ Compare $`(3, 5, 7)`$ vs. $`(3, 4, 13)`$:
 
 ![Stage 4 Visual Diagram: Calc 1 Derivative Closure over Polynomials vs Integer Z Wall](diagrams/fig05_stage4_calculus_mason_stothers.png)
 
-> **Figure 5 (Stage 4):** Left — Calc 1 flat tangent at a repeated root $`f(r) = f'(r) = 0`$ powering the 3-line Wronskian closure of Polynomial Beal (`Polynomial.flt_catalan` in Lean 4). Right — Why base $`p`$ carrying breaks the sum rule $`(a+b)' \ne a'+b'`$ on ordinary integers $`\mathbb{Z}`$.
+> **How to Read Figure 5 (Stage 4 — Why Calculus Closes Polynomials $`k[X]`$ While Integers $`\mathbb{Z}`$ Resist):**
+> - **Left Panel (The Flat-Tangent Derivative Miracle):** Compare the dashed line (a simple root $`(X - r)^1`$ crossing steeply with nonzero slope) against the green curve (a repeated root $`(X - r)^k`$ lying completely flat along the horizontal amber tangent at $`r`$). Because both $`f(r) = 0`$ and $`f'(r) = 0`$, the Power and Chain Rules guarantee that $`(X - r)^{k-1}`$ divides $`f'(X)`$ — forcing $`A^{x-1} B^{y-1} C^{z-1}`$ to divide the Wronskian $`W(a, b) = ab' - a'b`$. Comparing polynomial degrees then yields the immediate contradiction $`D < S \cdot D < D`$, which closes Polynomial Beal unconditionally inside Lean 4 (`Polynomial.flt_catalan`).
+> - **Right Panel (The No-Free-Lunch Wall on $`\mathbb{Z}`$):** Polynomial addition never carries across powers of $`X`$, so $`d/dX`$ obeys both the Sum Rule and the Product Rule simultaneously. In ordinary integers $`\mathbb{Z}`$, base-$`p`$ carrying destroys the Sum Rule for any product-rule derivative (checking $`2 + 3 = 5`$ gives $`2' + 3' = 2 \ne 1 = 5'`$). That single breakdown explains why closing integers $`\mathbb{Z}`$ requires trading Calc 1 derivatives for Frey curves and modularity (Stages 5–10).
 
 ### High-School Algebra + Pure Calc 1 Powerhouse
 Suppose $`A(X), B(X), C(X)`$ are **polynomials** (not constants) with no common factor satisfying:
@@ -313,7 +337,9 @@ Because integers are **isolated dots** ($`1, 2, 3, \dots`$)—you **cannot take 
 
 ![Stage 5 Visual Diagram: Smooth Frey Elliptic Curve vs Nodal Pinch and Cusp Mod q](diagrams/fig06_stage5_frey_elliptic_pinch.png)
 
-> **Figure 6 (Stage 5):** Left — Smooth Frey elliptic curve $`y^2 = x(x - A^x)(x + B^y)`$ with tangent-secant group addition $`P + Q`$. Right — Singular reduction mod $`q \mid C`$: semistable nodal pinch ($`\mathrm{I}_n`$, depth $`z \cdot v_q(C)`$) vs. additive cusp ($`\mathrm{II}`$), creating the Modified Szpiro tension.
+> **How to Read Figure 6 (Stage 5 — Smooth Frey Geometry vs. Singular Pinches Mod $`q \mid C`$):**
+> - **Left Panel (Smooth Curve & Implicit Tangent Law):** Whenever $`A^x, B^y, C^z`$ are nonzero and distinct, the Frey cubic $`y^2 = x(x - A^x)(x + B^y)`$ has three distinct roots and nonzero discriminant $`\Delta = 16(A^x B^y C^z)^2`$. Any line through two rational points $`P, Q`$ hits the cubic at a third point $`R`$, whose vertical reflection defines $`P + Q`$ — turning the curve's rational points into an algebraic group via Calc 1 implicit differentiation $`\frac{dy}{dx} = \frac{3x^2+p}{2y}`$.
+> - **Right Panel (Pinches, Cusps, & The Szpiro Tension):** Reducing modulo any prime $`q \mid C`$ forces two roots to collide into a sharp nodal pinch (multiplicative $`\mathrm{I}_n`$ reduction of depth $`z \cdot v_q(C)`$), while bad reduction at $`2, 3`$ can collapse all three roots into a sharp additive cusp ($`\mathrm{II}`$). Crucially, the global discriminant $`\lvert \Delta_{\min}\rvert`$ explodes like $`M^6`$ while the conductor $`N_E`$ counts each bad prime only once ($`N_E \le M^S`$), creating the Modified Szpiro tension $`\lvert \Delta_{\min}\rvert \le C_0 N_E^{6+\eta}`$ that collides whenever $`S < \frac{6}{6+\eta}`$.
 
 ### High-School Algebra Idea
 Instead of differentiating $`A^x + B^y = C^z`$ directly, **plug $`A, B, C`$ into the coefficients of a cubic curve** (an **elliptic curve**):
@@ -355,7 +381,9 @@ If a Beal counterexample existed, its Frey curve would have a **gigantic discrim
 
 ![Stage 6 Visual Diagram: Calc 1 AM-GM Minimum and the SVH Proof-Collision Vise](diagrams/fig07_stage6_proof_collision_vise.png)
 
-> **Figure 7 (Stage 6):** Left — Calc 1 parabola $`Q(a) = a^2 - Ma + M^2`$ proving the exact zero $`O(\cdot)`$ floor $`Q_{\min} = \frac{3}{4}M^2`$. Right — The Proof-Collision Vise plotting Computational Floor vs. Modified Szpiro Ceiling: any $`C_0 \le 10^{21.15}`$ closes ALL of Beal.
+> **How to Read Figure 7 (Stage 6 — Exact Calc 1 Optimization & The Proof-Collision Vise):**
+> - **Left Panel (Eliminating Every Hidden Big-$`O`$ Constant):** Writing $`a + b = M`$, the Frey invariant depends on $`Q(a) = a^2 - Ma + M^2`$. Setting the Calc 1 derivative $`Q'(a) = 2a - M = 0`$ (with $`Q''(a) = 2 > 0`$) locks the exact global minimum at $`a = M/2`$, proving $`Q(a)`$ can never enter the red zone below $`\frac{3}{4}M^2`$ and locking the exact constant $`Q^3 \ge \frac{27}{64}M^6`$ with zero asymptotic slop.
+> - **Right Panel (How the Two Vise Jaws Collide):** Taking base-10 logarithms converts powers into straight lines. The horizontal blue line is our Gen-8 **Computational Floor** ($`M = 10^{38.5}`$ on Tier 3, $`10^{54}`$ on Tier 4) pushing upward, while the sloped crimson/amber lines are the **Modified Szpiro Ceilings** plunging downward as $`C_0`$ shrinks. Anywhere inside the shaded **green triangle**, the analytic ceiling sits *below* the verified computational floor — meaning no solution can exist above OR below. Any effective Szpiro constant $`C_0 \le 10^{21.15}`$ (Tier 3) or $`C_0 \le 10^{27.14}`$ (post-2026 `(3,4,13)`) closes all remaining Beal signatures instantaneously.
 
 ### High-School Algebra + Calc 1 Optimization
 Suppose $`a + b = M`$ with $`a, b > 0`$ (representing $`A^x + B^y = C^z = M`$). The Frey curve invariant $`c_4 = 16(a^2 + ab + b^2)`$ depends on $`Q(a) := a^2 + a(M - a) + (M - a)^2`$.
@@ -415,7 +443,9 @@ Even a huge constant $`C_0 \le 10^{21.15}`$ (or $`10^{27.14}`$) still needs some
 
 ![Stage 7 Visual Diagram: Ribet Level Lowering Funnel and Kolyvagin BSD Rank-0 Collapse](diagrams/fig08_stage7_modularity_level_lowering_bsd.png)
 
-> **Figure 8 (Stage 7):** Left — Modularity and Ribet Level Lowering stripping every prime $`q \mid C`$ to shrink $`N_E`$ into tiny finite levels. Right — Smooth $`L`$-function plot showing $`L(E_{396}, 1) = 1.76327 \ne 0`$, forcing $`\mathrm{rank}\,E_{396}(\mathbb{Q}) = 0`$ and closing `(3, 4, 4)` unconditionally.
+> **How to Read Figure 8 (Stage 7 — Ribet Level Lowering & Kolyvagin Rank-0 Collapse):**
+> - **Left Panel (Shrinking an Infinite Search to a Finite Table):** A hypothetical solution $`A^3 + B^4 = C^p`$ builds a Frey curve $`E`$ whose conductor $`N_E`$ could be astronomically large. Wiles–BCDT Modularity matches $`E`$'s point-counting traces $`a_q(E)`$ to a weight-2 modular form $`f`$, and because $`p \mid v_q(\Delta)`$ for every prime $`q \mid C`$, **Ribet Level Lowering** strips every prime dividing $`C`$ completely off the level — forcing $`E`$ to match one of a handful of small levels $`N_0 \in \{24, 32, 36, 96, 288, 396\}`$ modulo $`p`$.
+> - **Right Panel (Why Non-Zero $`L(E_{396}, 1)`$ Kills Rational Points):** The green curve plots the $`L`$-function $`L(E_{396}, s)`$ across the critical vertical axis $`s = 1`$, where it passes well above zero at $`L(E_{396}, 1) = 1.76327 \ne 0`$ (unlike the dashed rank-$`\ge 1`$ curve that crosses zero at $`s = 1`$). By Kolyvagin's theorem, vanishing order $`0`$ forces $`\mathrm{rank}\,E_{396}(\mathbb{Q}) = 0`$ (finitely many rational points), collapsing the bi-elliptic cover $`Z_0(11)`$ purely to trivial cusps.
 
 ### High-School Algebra Idea
 - Point-Counting Fingerprint ($`a_q`$): For any prime $`q`$, count how many pairs $`(x, y) \in \{0, \dots, q-1\}^2`$ satisfy $`y^2 \equiv x^3 + 3Ax - 2B^2 \pmod q`$, and define the **trace**:
@@ -451,7 +481,9 @@ Check `54a1` at $`q = 7`$: its trace is $`a_7(54\text{a}1) = -1`$. Compute $`a_7
 
 ![Stage 8 Visual Diagram: Root-Number Parity and A03 Global Symplectic Cut (6 to 3)](diagrams/fig09_stage8_symplectic_root_number_a03.png)
 
-> **Figure 9 (Stage 8):** Left — Even ($`w_E = +1`$) vs. Odd ($`w_E = -1`$) symmetry of the completed $`L`$-function around $`s = 1`$. Right — Global symplectic Legendre collision $`\sigma_2 = -1 \ne +1 = \sigma_3`$ cutting `A03` obstructions unconditionally from 6 classes down to 3 for all $`p \equiv 11, 13 \pmod{24}`$.
+> **How to Read Figure 9 (Stage 8 — Root-Number Parity & Global Symplectic Collision `6 → 3`):**
+> - **Left Panel (Calc 1 Even vs. Odd Symmetry):** The completed $`L`$-function obeys $`\Lambda(E, 2 - s) = w_E \Lambda(E, s)`$ mirrored across $`s = 1`$. An even sign ($`w_E = +1`$, blue arch) can stay nonzero at $`s = 1`$, whereas an odd sign ($`w_E = -1`$, red line) is forced through zero. Because the local 2-adic root number $`w_2(E^{(t)})`$ must agree across all four quadratic twists $`t \in \{\pm 1, \pm 2\}`$, comparing mod-8 Halberstadt invariants eliminates twists that local Kraus point-counting could never touch.
+> - **Right Panel (Global Symplectic Incompatibility):** Any mod-$`p`$ isomorphism $`E[p] \cong f[p]`$ carries a single global Weil-pairing sign $`\sigma \in \{\pm 1\}`$ that must agree at every prime. Comparing the quaternion normalizer at $`p = 2`$ ($`\sigma_2 = \left(\frac{2}{p}\right) = -1`$) against $`p = 3`$ ($`\sigma_3 = \left(\frac{3}{p}\right) = +1`$) produces an unavoidable contradiction for every prime $`p \equiv 11, 13 \pmod{24}`$ — cutting `A03` unconditionally in half from **6 classes down to 3** (red eliminated cards vs. amber surviving cards) and transferring verbatim from $`p = 11`$ to $`p = 13`$.
 
 ### High-School Algebra Idea
 - **Quadratic Twist ($`u`$-Substitution):** Multiply the $`y^2`$ side by a squarefree integer $`t`$ (e.g. $`t = -2`$): $`t y^2 = x^3 + 3Ax - 2B^2`$. Substitute $`X = t x, Y = t^2 y`$ to clear $`t`$ from $`y^2`$:
@@ -496,7 +528,9 @@ The local sign $`w_2(E) \in \{+1, -1\}`$ at $`p = 2`$ (given by Halberstadt's mo
 
 ![Stage 9 Visual Diagram: Chebyshev Critical Peaks and C7 Node-Thickness Invariance](diagrams/fig10_stage9_higher_genus_chebyshev_node_wall.png)
 
-> **Figure 10 (Stage 9):** Left — Scaled Chebyshev curve $`P_5(x) = x^5 - 5x^3 + 5x`$ hitting exact equal peaks $`\pm 2`$, forcing pure-power discriminants. Right — Why genus-3 $`C_7`$'s global $`C^{42}`$ splits across 6 distinct $`A_1`$-nodes of local thickness $`7 v_q(C)`$.
+> **How to Read Figure 10 (Stage 9 — Chebyshev Equal-Height Peaks & The Node-Thickness Wall):**
+> - **Left Panel (Why Chebyshev Polynomials Collapse Discriminants):** Because $`P_5(2\cos\theta) = 2\cos(5\theta)`$, setting the Calc 1 derivative to zero ($`-10\sin(5\theta) = 0`$) forces **every single peak** (red dots) to height exactly $`+2`$ and **every single valley** (teal dots) to height exactly $`-2`$. Plugging $`\pm 2`$ into Darmon's curve $`y^2 = C^7 P_5(x) + 2(A^3 - B^5)`$ collapses every critical value cleanly into $`4A^3`$ or $`-4B^5`$, yielding exact pure-power Bareiss discriminants with zero stray prime factors.
+> - **Right Panel (Why Higher Genus Alone Cannot Erase Local Leaks):** On genus-3 $`C_7`$, the global discriminant carries $`C^{42}`$ (and $`A^9`$), which looks divisible by higher multiples of $`7`$ and $`3`$. However, the diagram shows how $`C^{42}`$ actually distributes evenly across **6 separate $`A_1`$-nodes** ($`42 / 6 = 7 v_q(C)`$ each), and $`A^9`$ splits across 3 separate nodes of thickness $`3 v_q(A)`$ each. Because local monodromy sees one node at a time, raising the genus never thickens an individual node — motivating our pivot to Stage 10's zero-wall hypergeometric motives.
 
 ### High-School Algebra + Pre-Calc Trigonometry
 Remember multiple-angle trig identities from Pre-Calculus?
@@ -532,7 +566,10 @@ Every critical value collapses into a pure power of $`A`$ or $`B`$ — yielding 
 
 ![Stage 10 Visual Diagram: A2 Cusp Wall vs Zero-Wall Rank-3 Eisenstein Hypergeometric Motive](diagrams/fig11_stage10_cusp_wall_vs_hypergeometric_3413.png)
 
-> **Figure 11 (Stage 10):** Left — Contrasting the Picard $`A_2`$ cusp wall against our discovered zero-wall Rank-3 Eisenstein hypergeometric motive $`H(0,\frac{1}{4},\frac{3}{4}; \frac{1}{3},\frac{1}{3},\frac{1}{3})`$ with $`\gamma = 0 \in \mathbb{Z}`$. Right — Verified SVH residue sparsity ($`\le 9.1\%`$ at $`q=13`$, $`\le 20.7\%`$ at $`q=37`$, $`56.8\%`$ at $`q=157`$).
+> **How to Read Figure 11 (Stage 10 — Breaking the $`A_2`$ Cusp Wall with Our Zero-Wall Eisenstein Motive):**
+> - **Left Panel Top (Cusp Beak vs. Clean Crossing):** On the Eisenstein Picard curve $`\mathcal{P}_{3,4,11}`$ ($`y^3 = t^2 + q^{11m}`$), smoothing the sharp red $`A_2`$ cusp requires both a square root and a cube root ($`\mathrm{lcm}(2,3) = 6`$), leaving a fractional $`q^{11m/6}`$ tame monodromy wall. By contrast, a unipotent zero-wall singularity (green X-crossing) requires no fractional root extraction at $`q \mid C`$.
+> - **Left Panel Bottom (Our Zero-Wall Sphere):** Evaluating our discovered Rank-3 Eisenstein hypergeometric motive $`H(0, \frac{1}{4}, \frac{3}{4};\, \frac{1}{3}, \frac{1}{3}, \frac{1}{3})`$ at $`t = -A^3/B^4`$ puts $`q \mid C`$ cleanly at $`t = 1`$ ($`1 - t = C^p/B^4`$). Because the Frobenius ODE exponent is an exact integer $`\gamma = (\frac{1}{3}+\frac{1}{3}+\frac{1}{3}) - (0+\frac{1}{4}+\frac{3}{4}) = 1 - 1 = 0 \in \mathbb{Z}`$, local monodromy at $`t = 1`$ is purely unipotent — destroying the $`A_2`$ cusp wall while bringing Frobenius traces full circle right back into Stage 1's ring $`\mathbb{Z}[\omega]`$ (`1.14e-12` accuracy).
+> - **Right Panel (Real SVH Sparsity Data):** Unlike elliptic curves that saturated to `100%` trace coverage by $`q = 53`$, our Rank-3 Eisenstein motive lives in a $`p^2`$-element trace space $`\mathbb{Z}[\omega]/(p)`$. By Pigeonhole, surviving trace fractions collapse to $`\le 9.1\%`$ at $`q = 13`$, $`\le 20.7\%`$ at $`q = 37`$, and exact `96 / 169 = 56.8%` at $`q = 157`$ — giving a direct modern strike on the `#1` open unconditional signature `(3, 4, 13)`.
 
 ### High-School Algebra + Pure Calc 2 Taylor Series
 To build brand-new curves whose discriminant is a pure power of $`A^3 + B^4`$ or $`A^3 + B^5`$, we used **Calc 1 critical points + Calc 2 Taylor expansions** in reverse.
@@ -584,7 +621,10 @@ A^5 F_5\left(\frac{2B^2 + At}{A}\right) = 16(3A^3 + 2B^5) C^7 + 80 A B^3 C^7\, t
 
 ![Stages 11-12 Visual Blueprint: 65 Verified Lean 4 Theorems, 5 Missing Mathlib4 Pillars, and 3 Doors to Z](diagrams/fig12_stage11_12_mathlib_roadmap_two_doors.png)
 
-> **Figure 12 (Stages 11–12):** Complete architectural blueprint connecting our 65 machine-verified Lean 4 theorems (`0 sorryAx`, `k[X]` unconditionally closed) across the 5 missing Mathlib4 pillars to the 3 final doors for full integer closure over $`\mathbb{Z}`$.
+> **How to Read Figure 12 (Stages 11–12 — Complete Architectural Blueprint from $`k[X]`$ to $`\mathbb{Z}`$):**
+> - **Bottom Emerald Layer (Machine-Verified Today):** Everything standing on solid green ground is already checked with zero `sorryAx` in live GitHub CI (`65 / 65` Lean 4 theorems, unconditional polynomial Beal closure via `Polynomial.flt_catalan`, `174 / 174` CRT floors up to $`10^{54}`$, `11 / 11` sanitized arXiv papers, Zenodo DOI `10.5281/zenodo.25140123`, and DigiCert RFC 3161 timestamp).
+> - **Middle Amber Layer (The 5-Pillar Mathlib4 Chasm):** Mining all `8,762` compiled modules of Mathlib `v4.37.0-rc2` showed `0` existing files for these 5 arithmetic-geometry libraries: Tate's algorithm, modularity/Ribet level lowering, Chabauty–Coleman, effective `abc`/Szpiro, and hypergeometric motives.
+> - **Top Row (The 3 Final Doors to Full Integer Closure over $`\mathbb{Z}`$):** **Door A** strikes the `#1` open unconditional signature `(3, 4, 13)` via our Stage 10 Rank-3 Eisenstein motive; **Door B** breaks Pasten's subexponential wall down to any polynomial Szpiro bound $`C_0 \le 10^{21.15}`$ to close all exponents simultaneously via the Stage 6 Vise; and **Door C** builds the 5 missing pillars in Mathlib4 so Lean 4 certifies $`\mathbb{Z}`$ just as it certifies $`k[X]`$ today.
 
 ### High-School Algebra Idea
 Imagine an infinitely strict math teacher who refuses to let you skip *even one* algebra step ("divide by $`x`$? Prove $`x \ne 0`$ first"). **Lean 4** is that teacher running as a computer kernel:
@@ -612,3 +652,4 @@ Everything left between today's **unconditional polynomial Beal closure (`k[X]`)
    Even if late-2026 arXiv preprints pass peer review for `(3,5,7)`, `(3,4,11)`, and `(3,3,p)`, signature **`(3, 4, 13)` is still open unconditionally** — with $`X_{\mathrm{ns}}^+(13)`$ already sealed and only **3** twists at level $`N = 1728`$ left after our `A03` transfer. Proving modularity for our Stage 10 **Rank-3 Eisenstein hypergeometric motive $`H(0, \frac{1}{4}, \frac{3}{4}; \frac{1}{3}, \frac{1}{3}, \frac{1}{3})`$** is the cleanest direct strike at `(3, 4, 13)`.
 3. **Door 3 — Building the 5 Missing Mathlib4 Pillars:**
    Right now Mathlib4 (`v4.37.0-rc2`) has `0` files on Tate's algorithm, modularity/Ribet, symplectic/Halberstadt, Chabauty/Faltings, and hypergeometric motives. Building those 5 libraries (starting by upstreaming our 65 verified theorems and adding finite-field BCM Gauss sums over `ZMod q`) bridges Lean 4 from `Polynomial.flt_catalan` ($`k[X]`$) all the way into $`\mathbb{Z}`$.
+

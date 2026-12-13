@@ -24,7 +24,7 @@ A^x + B^y = C^z, \qquad x, y, z \ge 3, \qquad \gcd(A, B, C) = 1.
 
 ![SVH Beal Conjecture Visual Blueprint](guides-and-roadmaps/diagrams/fig12_stage11_12_mathlib_roadmap_two_doors.png)
 
-> *Full 13-figure Visual Lesson Atlas (`fig00`–`fig12`, 2400×1350 Retina PNGs) is embedded throughout [`ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md), [`ALGEBRAIC_JOURNEY_MASTER_NOTES.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_MASTER_NOTES.md), and [`MATHLIB_ARXIV_ROADMAP.md`](guides-and-roadmaps/MATHLIB_ARXIV_ROADMAP.md).*
+> *Full 14-figure Visual Lesson Atlas (`fig00`–`fig12`, including `fig02b` Equation 4.5), 2400×1350 Retina PNGs) is embedded throughout [`ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md), [`ALGEBRAIC_JOURNEY_MASTER_NOTES.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_MASTER_NOTES.md), and [`MATHLIB_ARXIV_ROADMAP.md`](guides-and-roadmaps/MATHLIB_ARXIV_ROADMAP.md).*
 
 ## Honest Verification Scope
 
