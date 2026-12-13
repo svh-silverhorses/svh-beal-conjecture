@@ -26,6 +26,26 @@
 
 ---
 
+### Quick Symbol Guide (How to Read Every Math Symbol in Plain English)
+
+| Symbol | How to Read It Out Loud | Plain-English Meaning |
+| :--- | :--- | :--- |
+| $`a \mid b`$ | "$`a`$ divides $`b`$" | $`b \div a`$ leaves remainder $`0`$ (for example, $`3 \mid 12`$) |
+| $`a \nmid b`$ | "$`a`$ does not divide $`b`$" | $`b \div a`$ leaves a nonzero remainder (for example, $`3 \nmid 10`$) |
+| $`a \equiv b \pmod m`$ | "$`a`$ is congruent to $`b`$ mod $`m`$" | $`a`$ and $`b`$ leave the exact same remainder on an $`m`$-hour clock |
+| $`\gcd(A, B, C) = 1`$ | "greatest common divisor is $`1`$" | $`A, B, C`$ share no common prime factor (coprime) |
+| $`v_q(C)`$ | "$`q`$-adic valuation of $`C`$" | How many times prime $`q`$ divides evenly into $`C`$ (e.g., $`v_2(24) = 3`$) |
+| $`\mathrm{rad}(n)`$ | "radical of $`n`$" | Product of the distinct prime factors of $`n`$ (e.g., $`\mathrm{rad}(72) = 2 \cdot 3 = 6`$) |
+| $`\mathbb{Z},\; \mathbb{Q},\; \mathbb{C}`$ | "integers, rationals, complex numbers" | Whole numbers, fractions, and 2D numbers $`a + bi`$ |
+| $`\mathbb{Z}[\omega]`$ | "Eisenstein integers" | 2D hexagonal grid $`a + b\omega`$ built from cube root $`\omega = e^{2\pi i/3}`$ |
+| $`f'(x),\; f''(x)`$ | "first and second derivative" | Calc 1 slope (rate of change) and curvature (min/max test) |
+| $`\implies,\; \iff`$ | "implies" / "if and only if" | Logical arrow: "therefore" / "means the exact same thing as" |
+| $`\cong`$ | "isomorphic to" | Two mathematical objects have the exact same structure |
+| $`\left(\frac{a}{p}\right)`$ | "Legendre symbol $`a`$ over $`p`$" | $`+1`$ if $`a`$ is a perfect square mod $`p`$, or $`-1`$ if not |
+| $`\#\{ \dots \}`$ | "count of elements in the set" | How many solutions exist inside the braces |
+
+---
+
 ## Stage 0 — The Spark: Mandelbrot Iteration ($`z_{n+1} = z_n^2 + c`$) & The Boundary Funnel
 
 ![Stage 0 Visual Diagram: Mandelbrot Iteration and Derivative Sensitivity Funnel](diagrams/fig01_stage0_mandelbrot_funnel.png)
@@ -184,7 +204,7 @@ A \le M^{1/x}, \qquad B \le M^{1/y}, \qquad C \le M^{1/z}.
 Multiply them together using the exponent addition rule $`M^u \cdot M^v \cdot M^w = M^{u+v+w}`$:
 
 ```math
-A \cdot B \cdot C \;\le\; M^{\frac{1}{x} + \frac{1}{y} + \frac{1}{z}} \;=\; M^{S(x,y,z)}!!
+A \cdot B \cdot C \le M^{\frac{1}{x} + \frac{1}{y} + \frac{1}{z}} = M^{S(x,y,z)}!!
 ```
 
 Notice the **magic number $`S = \frac{1}{x} + \frac{1}{y} + \frac{1}{z}`$**:
@@ -254,28 +274,28 @@ a' = x \cdot A^{x-1} \cdot A'.
 
    Look! **$`A^{x-1}`$ divides BOTH $`a`$ AND $`a'`$**, so $`A^{x-1}`$ divides $`W(a, b) = a b' - a' b`$!
    By the exact same rule, **$`B^{y-1}`$ divides $`W(a, b)`$** and **$`C^{z-1}`$ divides $`W(b, c) = W(a, b)`$**!
-   Since $`A, B, C`$ share no factors, their product divides $`W(a, b)`$:
+   Since $`A, B, C`$ share no factors, their product divides $`W(a, b)`$ evenly (written with the vertical "divides" bar $`\mid`$):
 
 ```math
-A^{x-1} B^{y-1} C^{z-1} \;\mid\; W(a, b).
+A^{x-1} B^{y-1} C^{z-1} \mid W(a, b)
 ```
 
 5. **Compare Degrees (Algebra 1!):** The degree of a divisor can't exceed the degree of $`W(a, b)`$, and taking a derivative drops degree by at least $`1`$, so $`\deg(W) \le \deg(a) + \deg(b) - 1 = x\deg A + y\deg B - 1`$:
 
 ```math
-(x-1)\deg A + (y-1)\deg B + (z-1)\deg C \;\le\; x\deg A + y\deg B - 1.
+(x-1)\deg A + (y-1)\deg B + (z-1)\deg C \le x\deg A + y\deg B - 1.
 ```
 
    Cancel $`x\deg A + y\deg B`$ from both sides:
 
 ```math
-z\deg C \;\le\; \deg A + \deg B + \deg C - 1 \;<\; \deg A + \deg B + \deg C!
+z\deg C \le \deg A + \deg B + \deg C - 1 < \deg A + \deg B + \deg C!
 ```
 
    By symmetry, the same holds for $`x\deg A`$ and $`y\deg B`$. Divide by $`x, y, z`$ and add the three inequalities:
 
 ```math
-\deg A + \deg B + \deg C \;<\; \left(\frac{1}{x} + \frac{1}{y} + \frac{1}{z}\right)(\deg A + \deg B + \deg C) \;\le\; 1\cdot(\deg A + \deg B + \deg C)!!
+\deg A + \deg B + \deg C < \left(\frac{1}{x} + \frac{1}{y} + \frac{1}{z}\right)(\deg A + \deg B + \deg C) \le 1\cdot(\deg A + \deg B + \deg C)!!
 ```
 
    **CONTRADICTION!!** Therefore $`\deg A = \deg B = \deg C = 0`$ — **BEAL OVER EVERY POLYNOMIAL RING $`k[X]`$ IS 100% PROVED!!**
@@ -285,7 +305,7 @@ Try the same trick on ordinary integers! Why does it fail?
 Because integers are **isolated dots** ($`1, 2, 3, \dots`$)—you **cannot take a continuous limit** $`\lim_{h \to 0}\frac{f(x+h) - f(x)}{h}`$!
 - If you fake a derivative via the **arithmetic derivative** ($`p' = 1`$, $`(ab)' = a'b + ab'`$), test $`(2 + 3)' = 5' = 1`$, while $`2' + 3' = 1 + 1 = 2 \ne 1`$! **Additivity breaks**, so $`W(a, b) \ne W(b, c)`$!
 - If you fake a derivative via **Buium's $`p`$-derivation** $`\delta_p(x) = \frac{x - x^p}{p}`$, raising $`x`$ to the $`p`$-th power makes numbers **skyrocket** instead of dropping degree!
-- **That is the No-Free-Lunch Wall: Calculus closes Beal over $`k[X]`$ effortlessly (`Polynomial.flt_catalan` in Mathlib4!), but over $`\mathbb{Z}`$ we MUST trade derivatives for Elliptic Curves**!
+- **That is the No-Free-Lunch Wall:** Calculus closes Beal over $`k[X]`$ effortlessly (`Polynomial.flt_catalan` in Mathlib4!), but over $`\mathbb{Z}`$ we **must** trade derivatives for Elliptic Curves!
 
 ---
 
@@ -322,12 +342,12 @@ Look at that miracle: **the cubic's discriminant is literally a pure $`p`$-th po
 
    Draw the tangent line at a rational point $`P`$; it hits the cubic at a third point whose reflection is $`2P`$! That tangent-line slope literally builds a **group law** on the curve!
 2. **When Does the Curve Break (Singular Point = $`\Delta = 0`$)?**
-   A point $`(x_0, 0)`$ is a sharp pinch/cusp iff **both $`f(x_0) = 0`$ and** $`f'(x_0) = 0`$ (a repeated root!).
-   Modulo any prime $`q \mid C`$, $`\Delta = -1728 C^p \equiv 0 \pmod q`$, so the curve develops a **pinch of extreme depth (depth $`p \cdot v_q(C)`$), while its conductor** $`N_E`$ only counts each bad prime *once* (or at most twice)!
+   A point $`(x_0, 0)`$ is a sharp pinch/cusp if and only if **both** $`f(x_0) = 0`$ **and** $`f'(x_0) = 0`$ (a repeated root!).
+   Modulo any prime $`q \mid C`$, $`\Delta = -1728 C^p \equiv 0 \pmod q`$, so the curve develops a **pinch of extreme depth** $`p \cdot v_q(C)`$, while its conductor $`N_E`$ only counts each bad prime *once* (or at most twice)!
 3. **Faltings Height = Elliptic Integral (Calc 2!):** The "size" of the curve is measured by the real period integral $`\Omega = \int_{e_1}^\infty \frac{dx}{\sqrt{x^3 + px + q}}`$, computed to 16 digits via Gauss's Arithmetic-Geometric Mean (AGM).
 
 ### Thinking Pivot to Stage 6
-If a Beal counterexample existed, its Frey curve would have a **gigantic discriminant** $`\Delta \sim M^6`$ but a **microscopic conductor $`N_E \le M^S`$. Szpiro's Conjecture says $`\lvert \Delta_{\min}\rvert \le C_0 N_E^{6+\eta}`$. Can we combine that inequality with our `482T+` computational floor using pure Calc 1 optimization? YES—Stage 6!**
+If a Beal counterexample existed, its Frey curve would have a **gigantic discriminant** $`\Delta \sim M^6`$ but a **microscopic conductor** $`N_E \le M^S`$. Szpiro's Conjecture says $`\lvert \Delta_{\min}\rvert \le C_0 N_E^{6+\eta}`$. Can we combine that inequality with our `482T+` computational floor using pure Calc 1 optimization? **YES — Stage 6!**
 
 ---
 
@@ -361,13 +381,13 @@ Q_{\min} = \frac{M^2}{4} - \frac{M^2}{2} + M^2 = \frac{3}{4} M^2 \implies Q^3 \g
    Combining $`Q^3 \ge \frac{27}{64} M^6`$, exact $`2^{12}`$ parity cancellation (Stage 2), and Modified Szpiro $`\lvert \Delta_{\min}\rvert \le C_0 N_E^{6+\eta}`$ ($`N_E \le M^S`$) gives:
 
 ```math
-M^{6 - S(6+\eta)} \;\le\; \frac{64}{27}\cdot 4^\eta \cdot C_0.
+M^{6 - S(6+\eta)} \le \frac{64}{27}\cdot 4^\eta \cdot C_0.
 ```
 
    Take $`\log_{10}`$ of both sides ($`\log(u^v) = v \log u`$ and $`\log(uv) = \log u + \log v`$!):
 
 ```math
-\bigl(6 - S(6 + \eta)\bigr)\log_{10}(M) \;\le\; \log_{10} C_0 + \log_{10}\left(\frac{64}{27}\cdot 4^\eta\right).
+\bigl(6 - S(6 + \eta)\bigr)\log_{10}(M) \le \log_{10} C_0 + \log_{10}\left(\frac{64}{27}\cdot 4^\eta\right).
 ```
 
    **THE COLLISION:** Since our Gen-8 computer search proved NO solution exists with $`M \le M_{\mathrm{floor}}`$, plugging $`M = M_{\mathrm{floor}}`$ solves directly for the largest $`C_0`$ that closes the ENTIRE conjecture!
@@ -405,10 +425,10 @@ a_q(E) := q - \#\{(x, y) \text{ mod } q\}.
 ```
 
   *(This is literally a single `for` loop in high-school algebra!)*
-- **Modularity & Ribet Level Lowering (The Fingerprint Match): Wiles proved every elliptic curve's fingerprint $`\{a_q(E)\}`$ matches a special wave function called a modular form $`f`$ of level $`N_E`$. When $`\Delta = -1728 C^p`$ is a $`p`$-th power, Ribet's Theorem** strips every prime factor of $`C`$ away—meaning our mystery curve's fingerprint MUST match one of a **tiny finite list of known curves $`f`$** modulo $`p`$:
+- **Modularity & Ribet Level Lowering (The Fingerprint Match):** Wiles proved every elliptic curve's fingerprint $`\{a_q(E)\}`$ matches a special wave function called a modular form $`f`$ of level $`N_E`$. When $`\Delta = -1728 C^p`$ is a $`p`$-th power, **Ribet's Theorem** strips every prime factor of $`C`$ away — meaning our mystery curve's fingerprint MUST match one of a **tiny finite list of known curves** $`f`$ modulo $`p`$ :
 
 ```math
-a_q(E) \;\equiv\; a_q(f) \pmod p \qquad \text{(for every good prime } q\text{)!}
+a_q(E) \equiv a_q(f) \pmod p \qquad \text{(for every good prime } q\text{)!}
 ```
 
 - Bi-Elliptic Collapse ($`Z_0(11) \to E_{396}`$): By plugging a clever algebraic substitution $`u = \text{rational function of } s`$ into the degree-12 modular curve equation, a giant curve splits into a product of two tiny elliptic curves ($`11\text{a}1 \times E_{396}`$), where $`E_{396}`$ only has 3 rational points (all with $`X = -8 < 0`$, which fails $`\sqrt{1188} \notin \mathbb{Q}`$!).
@@ -448,10 +468,10 @@ Y^2 = X^3 + (3t^2 A) X - 2 t^3 B^2.
 ```
 
   Compute its discriminant: $`\Delta_{\mathrm{good}} = -27(64k^3 + (2m+1)^4)`$. Since $`64k^3`$ is even and $`(2m+1)^4`$ is odd, $`\Delta_{\mathrm{good}}`$ is ALWAYS ODD! So the curve isn't even singular at $`p = 2`$!
-- **Perfect-Square Test Mod $`p`$ — Legendre Symbol $`\left(\frac{a}{p}\right)`$ —:** Ask in Algebra 1: Does $`x^2 \equiv a \pmod p`$ have a solution? (`+1` if yes, `-1` if no!)
+- **Perfect-Square Test Mod $`p`$ (Legendre Symbol $`\left(\frac{a}{p}\right)`$):** Ask in Algebra 1: Does $`x^2 \equiv a \pmod p`$ have a solution? (`+1` if yes, `-1` if no!)
   - At $`p = 11`$: $`1^2 = 1`$ (`+1`), $`5^2 = 25 \equiv 3`$ (`+1`), but checking $`0^2, 1^2, \dots, 10^2 \bmod 11`$ NEVER hits $`2`$ (`-1`)!
   - At $`p = 13`$: $`1^2 = 1`$ (`+1`), $`4^2 = 16 \equiv 3`$ (`+1`), and NO square mod $`13`$ ever hits $`2`$ (`-1`)!
-  - That single mismatch (`-1 ≠ +1`) creates an unavoidable global sign contradiction (**Symplectic Kill #1**) eliminating `864a1^(-3)` for **BOTH `(3, 4, 11)` AND `(3, 4, 13)`** (and every prime $`p \equiv 11, 13 \pmod{24}`$)!
+  - That single mismatch (`-1 ≠ +1`) creates an unavoidable global sign contradiction (**Symplectic Kill #1**) eliminating $`864\text{a}1^{(-3)}`$ for **BOTH `(3, 4, 11)` AND `(3, 4, 13)`** (and every prime $`p \equiv 11, 13 \pmod{24}`$)!
 
 ### Calculus Embedded In — Even vs. Odd Functions (Root Numbers $`w_E = \pm 1`$)
 Remember **even and odd functions** from Pre-Calculus & Calc 1?
@@ -464,8 +484,8 @@ The completed $`L`$-function $`\Lambda(E, s)`$ obeys the **functional equation**
 ```
 
 The local sign $`w_2(E) \in \{+1, -1\}`$ at $`p = 2`$ (given by Halberstadt's mod-8 formula on $`u_4, u_6`$) MUST match across all four twists $`t \in \{+1, -1, +2, -2\}`$.
-- On `864b1^(+2)`: for every odd $`B = 2m+1`$, $`(2m+1)^2 = 4m(m+1) + 1 \equiv 1 \pmod 8`$, so $`u_6 = 27 B^2 \equiv 27 \equiv 3 \pmod 8 \implies w_2 = -1`$, directly contradicting `864b1^(+1)` ($`u_6 = -81 \equiv 7 \pmod 8 \implies w_2 = +1`$)! **Kill #3!**
-- On `864c1^(+1)`: all 40 classes give $`w_2(+2) = -1 \ne +1`$! **Kill #2!**
+- On $`864\text{b}1^{(+2)}`$: for every odd $`B = 2m+1`$, $`(2m+1)^2 = 4m(m+1) + 1 \equiv 1 \pmod 8`$, so $`u_6 = 27 B^2 \equiv 27 \equiv 3 \pmod 8 \implies w_2 = -1`$, directly contradicting $`864\text{b}1^{(+1)}`$ ($`u_6 = -81 \equiv 7 \pmod 8 \implies w_2 = +1`$)! **Kill #3!**
+- On $`864\text{c}1^{(+1)}`$: all 40 classes give $`w_2(+2) = -1 \ne +1`$! **Kill #2!**
 
 ### Thinking Pivot to Stage 9 & 10
 *Wall hit:* We cut Gate 2's non-CM twists in half (`6 → 3`), and proved the last 3 at $`N = 1728`$ are locally indistinguishable on any single elliptic curve. Meanwhile, on Gate 3 `(3, 5, 7)`, **no elliptic curve over $`\mathbb{Q}`$ works at all**—forcing us up to **higher-degree curves (Stage 9)** and **higher-rank motives (Stage 10)**!
@@ -542,7 +562,7 @@ A^5 F_5\left(\frac{2B^2 + At}{A}\right) = 16(3A^3 + 2B^5) C^7 + 80 A B^3 C^7\, t
 {}_d F_{d-1}\left(\begin{matrix}\alpha_1, \dots, \alpha_d \\ \beta_1, \dots, \beta_{d-1}\end{matrix};\; t\right) = \sum_{n=0}^\infty \frac{(\alpha_1)_n \cdots (\alpha_d)_n}{(\beta_1)_n \cdots (\beta_{d-1})_n} \frac{t^n}{n!}
 ```
 
-solves an ordinary differential equation with singular points ONLY at **$`t = 0`$, $`t = 1`$, and $`t = \infty`$**!
+   This power series solves an ordinary differential equation whose singular points sit ONLY at $`t = 0`$, $`t = 1`$, and $`t = \infty`$!
    - Plug in $`t = -\frac{A^3}{B^4}`$ so $`1 - t = \frac{A^3 + B^4}{B^4} = \frac{C^p}{B^4}`$!
    - Near $`t = 1`$, Calculus (Frobenius's method for ODEs!) tells you the solution behaves like $`(1 - t)^\gamma`$, where the exponent is literally just a fraction sum:
 
@@ -581,7 +601,7 @@ Imagine an infinitely strict math teacher who refuses to let you skip *even one*
 Everything left between today's **unconditional polynomial Beal closure (`k[X]`)** and **unconditional integer Beal closure ($`\mathbb{Z}`$)** boils down to three crystal-clear doors:
 
 1. **Door 1 — L'Hôpital's Rule Wall (Gate 1: Exponential vs. Polynomial Szpiro):**
-   Right now, the strongest unconditional `abc`/Szpiro theorem on Earth (Pasten 2024) grows **subexponentially** like $`e^{R^\varepsilon}`$, whereas our Proof-Collision Inversion needs a **polynomial bound $`C_0 R^8`$ (with $`C_0 \le 10^{21.15}`$, or $`10^{27.14}`$ on `(3,4,13)`). By Calc 1 L'Hôpital's Rule**:
+   Right now, the strongest unconditional `abc`/Szpiro theorem on Earth (Pasten 2024) grows **subexponentially** like $`e^{R^\varepsilon}`$, whereas our Proof-Collision Inversion needs a **polynomial bound** $`C_0 R^8`$ (with $`C_0 \le 10^{21.15}`$, or $`10^{27.14}`$ on `(3, 4, 13)`). By **Calc 1 L'Hôpital's Rule**:
 
 ```math
 \lim_{R \to \infty} \frac{e^{R^\varepsilon}}{C_0 R^8} = \infty \qquad (\text{for EVERY } \varepsilon > 0\text{ and EVERY } C_0 > 0!).
@@ -589,6 +609,6 @@ Everything left between today's **unconditional polynomial Beal closure (`k[X]`)
 
    No matter how tiny $`\varepsilon`$ is or how huge $`C_0`$ is, an exponential *always* eventually beats a polynomial—so breaking Gate 1 means replacing $`e^{R^\varepsilon}`$ with $`C_0 R^8`$!
 2. **Door 2 — Closing `(3, 4, 13)` Unconditionally:**
-   Even if late-2026 arXiv preprints pass peer review for `(3,5,7)`, `(3,4,11)`, and `(3,3,p)`, signature **`(3, 4, 13)` is still open unconditionally—with $`X_{\mathrm{ns}}^+(13)`$ already sealed and only 3** $`N = 1728`$ twists left after our `A03` transfer. Proving modularity for our Stage 10 **Rank-3 Eisenstein hypergeometric motive $`H(0, \frac{1}{4}, \frac{3}{4}; \frac{1}{3}, \frac{1}{3}, \frac{1}{3})`$** is the cleanest direct strike at `(3, 4, 13)`.
+   Even if late-2026 arXiv preprints pass peer review for `(3,5,7)`, `(3,4,11)`, and `(3,3,p)`, signature **`(3, 4, 13)` is still open unconditionally** — with $`X_{\mathrm{ns}}^+(13)`$ already sealed and only **3** twists at level $`N = 1728`$ left after our `A03` transfer. Proving modularity for our Stage 10 **Rank-3 Eisenstein hypergeometric motive $`H(0, \frac{1}{4}, \frac{3}{4}; \frac{1}{3}, \frac{1}{3}, \frac{1}{3})`$** is the cleanest direct strike at `(3, 4, 13)`.
 3. **Door 3 — Building the 5 Missing Mathlib4 Pillars:**
    Right now Mathlib4 (`v4.37.0-rc2`) has `0` files on Tate's algorithm, modularity/Ribet, symplectic/Halberstadt, Chabauty/Faltings, and hypergeometric motives. Building those 5 libraries (starting by upstreaming our 65 verified theorems and adding finite-field BCM Gauss sums over `ZMod q`) bridges Lean 4 from `Polynomial.flt_catalan` ($`k[X]`$) all the way into $`\mathbb{Z}`$!
