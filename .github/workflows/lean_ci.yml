@@ -14,7 +14,7 @@ jobs:
       - name: Build and verify Lean 4 proofs (with Mathlib cache)
         uses: leanprover/lean-action@v1
         with:
-          lean-package-path: lean4
+          lake-package-directory: lean4
 
       - name: Kernel axiom audit (zero sorryAx, standard Lean axioms only)
         working-directory: lean4
