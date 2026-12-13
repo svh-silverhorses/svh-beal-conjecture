@@ -1,0 +1,55 @@
+================================================================================
+SVH BEAL CONJECTURE PROGRAM — OFFICIAL CRYPTOGRAPHIC PRIORITY TIMESTAMP
+================================================================================
+UTC Timestamp        : 2026-12-13T17:10:06Z
+Author / Affiliation : Jonathan Pyles (Independent Researcher, SVH — Silver Horses)
+Permanent Zenodo DOI : 10.5281/zenodo.25140123 (https://doi.org/10.5281/zenodo.25140123)
+GitHub Repository    : https://github.com/svh-silverhorses/svh-beal-conjecture
+GitHub Release Tag   : v1.0.0  (Commit SHA: 9c7d483e6402358257cc70d04677e92a19e1b87b)
+GitHub HEAD Commit   : main    (Commit SHA: 4c3d95000db88b89daa64d0a8eba6da32b883d7a)
+GitHub Actions CI    : https://github.com/svh-silverhorses/svh-beal-conjecture/actions/runs/49050713473
+Lean 4 Kernel Proof  : 65/65 theorems verified (0 sorryAx, standard Lean axioms only)
+Master SHA-256 Root  : aaecd85d27526f0944c50c22a609eaf94ea16f3a137bed89e76eec806b618f93
+
+--- LEAN 4 FORMAL VERIFICATION MODULES (SHA-256) ---
+  41b37760b383c26385345f1675b38e7bec8d844bdc9257b7a66eeb1faf3b831f  lean4/SvhBeal/ProofA_Valleys.lean
+  77ab9eea58418eb67cea46ccdabb4a5a302d0a114d8582619d66b42cf55dc4f5  lean4/SvhBeal/ProofB_Z0_11.lean
+  cb8c6f83c507934b29f1b5e2b76b9b7d07da0b4225e79b8238d6d1a3813ac52b  lean4/SvhBeal/ProofC_DarmonC5.lean
+  1f703e22152e9b8b5cece8e36524308c882dbcc0858522028287d3b5901c825f  lean4/SvhBeal/ProofD_Collision.lean
+  6a71100e6ddb5d7d0f895f1255e2faf8a74174a4bb41f26e0ab66eefe419e0bd  lean4/SvhBeal/ProofE_A03_EisensteinPicard.lean
+  f806b58814343b221cac84b696f96a1de7e2704a98761a448841384414a19704  lean4/SvhBeal/ProofF_MathlibFLT_Hypergeometric.lean
+  90fe8b0729dd07620f6e359cffc7dbeeaa2cb7120f696bcc9c37470e56d167b3  lean4/SvhBeal/SeriesI_Eisenstein.lean
+  8e9f9402984ce5cad166a6564e768d644df07372e298195368c3b762c8ba23a8  lean4/SvhBeal.lean
+  02a785bb83cdefe69479c152993e785895d130d1b2f6ced515c7dc94dd3d5878  lean4/AuditAxioms.lean
+  8dffc247e56481365ea7bd92bdce6825a7aa63ae50c8b86e1fbb27e604dff43e  .github/workflows/lean_ci.yml
+
+--- SANITIZED ARXIV LATEX SOURCES IN REPO (11/11, SHA-256) ---
+  fc81a90a0cc338104ebcec4ca5a1c57ca97e254fb354cec72f4cfa1ef2021b80  papers/series10_tier4_beal_frontier/main.tex
+  69ef08c7098c91075a8f99682f8c2afdb65274168268dd4ff25854b3b31555c5  papers/series11_a03_eisenstein_picard_gen8/main.tex
+  f6e68d01ec9d325c933b98b86407c835b9ee72415fc98016687f44602d7cd77c  papers/series1_beal_eisenstein_descent/main.tex
+  67085ac2145d81395984fe5a1c232705ed33e72a657f26f9f0f7cd72f9442cef  papers/series2a_abc_hall_fc_frontier/main.tex
+  8f621bbd5e978b369bfbcfb4803540d2df8683d76a506705255e769f1638a394  papers/series2b_cayley_gauss_hall/main.tex
+  69723d0f96ff2b9abce8523376503bb59825dbf97bda5a0b39ea0193a92e2d6a  papers/series3_integer_wronskians/main.tex
+  3c24ce8a6c2e18bf2aea9b7a40c7f8776666410f7a611ef539f46bb04b991f19  papers/series4_frey_szpiro_faltings/main.tex
+  90b3b5c140e7eadddff5c34a30447c328c18a3db3de7cc47fc7921ca3157db99  papers/series5_modular_degree_bsd/main.tex
+  2a0ae0b87f0131419dae82eeb03b8ebe960ae609d07628773ac52be3b75de215  papers/series7_effective_szpiro_frey_beal/main.tex
+  d753d6d320615ea07f2d86cd01b018789bd14681ca9c3eb1c1e51c4bd0738168  papers/series8_beal_347_357_frontier/main.tex
+  ed4ae2f05f01f0b8f90e2aa8c2a6b7b701b6d4585ee670aa1b7990f6bca7b8e9  papers/series9_beal_3411_modularity_prong_a/main.tex
+
+--- ARXIV UPLOAD .TAR.GZ BUNDLES (11/11, SHA-256) ---
+  3ce9824f4d611af35a8b21f7805999a1efcffa28c41c4532ad0eed83fbde475b  series10_tier4_beal_frontier.tar.gz
+  6460208934b8166b4ca100653c88933e4d7706610d967773756d737d7f7a255c  series11_a03_eisenstein_picard_gen8.tar.gz
+  3b0c09a9ee21e8d2dc5b147e43f86e2c8708ae575680e45bd1d05ed44fd4e909  series1_beal_eisenstein_descent.tar.gz
+  0195da320dba7d658b634627c5ca32684754ab339f438817f0f04d2bd6e5542a  series2a_abc_hall_fc_frontier.tar.gz
+  c3976930228ad5fda573633ac4ef20c5caed90c8b4de919aa00863dd8cd56b32  series2b_cayley_gauss_hall.tar.gz
+  d9da659358a66f2992d83e861b2609a0af6d441c3f2460ae1fc97781ed70b803  series3_integer_wronskians.tar.gz
+  a54203628f897bc632b034d31e2cf66db501bfc99f1e525e644bdff8fc698383  series4_frey_szpiro_faltings.tar.gz
+  cf21896833ee1f54366b04a360349f1abebd8b6eae9dcef0db1471b746de13b2  series5_modular_degree_bsd.tar.gz
+  b0540cae8f1d6875b125c47d0120d42a6d5eed85a169fd47a595183d81aa61ba  series7_effective_szpiro_frey_beal.tar.gz
+  7591eac4d61ab0e8776bc2999ccbe6ac69031a9efd9ff5ab70529f32d0b74943  series8_beal_347_357_frontier.tar.gz
+  b8662d1d4474e551cc583204be54832ba4980a0654120f867d14815c375692c5  series9_beal_3411_modularity_prong_a.tar.gz
+
+================================================================================
+Verification: Recompute SHA-256 of any file above or verify RFC 3161 TSA token
+(OFFICIAL_TIMESTAMP.tsr) against OFFICIAL_TIMESTAMP.txt.
+================================================================================
