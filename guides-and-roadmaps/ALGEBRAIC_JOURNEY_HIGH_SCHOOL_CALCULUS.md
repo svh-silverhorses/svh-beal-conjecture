@@ -24,19 +24,31 @@
 
 ### High-School Algebra Idea
 Take a simple quadratic rule—just like plugging a number into $f(x) = x^2 + c$ and feeding the answer right back into the same formula over and over:
-$$z_0 = 0, \qquad z_1 = c, \qquad z_2 = c^2 + c, \qquad z_3 = (c^2 + c)^2 + c, \;\dots$$
-In Algebra 2, you learn complex numbers $z = a + bi$ where $i^2 = -1$ and distance from the origin is $|z| = \sqrt{a^2 + b^2}$ (Pythagorean Theorem!).
-- **Escape Rule (Triangle Inequality):** If $|z_n| > 2$ and $|z_n| \ge |c|$, then squaring $z_n$ makes it grow faster than adding $c$ can ever pull it back, so $|z_n| \to \infty$.
+
+$$
+z_0 = 0, \qquad z_1 = c, \qquad z_2 = c^2 + c, \qquad z_3 = (c^2 + c)^2 + c, \;\dots
+$$
+
+In Algebra 2, you learn complex numbers $z = a + bi$ where $i^2 = -1$ and distance from the origin is $\lvert z\rvert = \sqrt{a^2 + b^2}$ (Pythagorean Theorem!).
+- **Escape Rule (Triangle Inequality):** If $\lvert z_n\rvert > 2$ and $|z_n| \ge |c|$, then squaring $z_n$ makes it grow faster than adding $c$ can ever pull it back, so $\lvert z_n\rvert \to \infty$.
 - **Boundary Funnel:** Almost every point escapes quickly; only points inside the **Mandelbrot set** stay trapped forever. And to test a point, you only hold **two numbers** $(a, b)$ in memory—never a giant table!
 
 ### Calculus Embedded In — Derivative as "Nudge Sensitivity"
 Take the Calc 1 derivative of $f(z) = z^2 + c$:
-$$f'(z) = 2z.$$
-Suppose $z^*$ is a fixed point ($f(z^*) = z^*$) and you nudge it by a tiny amount $\varepsilon$. By linear approximation (the definition of the derivative!):
-$$f(z^* + \varepsilon) \approx f(z^*) + f'(z^*)\,\varepsilon = z^* + (2z^*)\,\varepsilon.$$
-- If **$|f'(z^*)| = |2z^*| < 1$**, tiny nudges **shrink** every step (the point gets sucked into an **attracting funnel**!).
-- If **$|f'(z^*)| > 1$**, tiny nudges **explode** (chaos and escape!).
-- Solving $|2z^*| = 1$ with $z^* = (z^*)^2 + c$ literally traces the **exact main cardioid boundary** of the Mandelbrot set!
+
+$$
+f'(z) = 2z.
+$$
+
+Suppose $z^{\ast}$ is a fixed point ($f(z^{\ast}) = z^{\ast}$) and you nudge it by a tiny amount $\varepsilon$. By linear approximation (the definition of the derivative!):
+
+$$
+f(z^{\ast} + \varepsilon) \approx f(z^{\ast}) + f'(z^{\ast})\,\varepsilon = z^{\ast} + (2z^{\ast})\,\varepsilon.
+$$
+
+- If $|f'(z^{\ast})| = |2z^{\ast}| < 1$, tiny nudges **shrink** every step (the point gets sucked into an **attracting funnel**!).
+- If $\lvert f'(z^{\ast})\rvert > 1$, tiny nudges **explode** (chaos and escape!).
+- Solving $\lvert 2z^{\ast}\rvert = 1$ with $z^{\ast} = (z^{\ast})^2 + c$ literally traces the **exact main cardioid boundary** of the Mandelbrot set!
 
 ### Pencil-and-Paper Example
 Try $c = -1$: $z_0 = 0 \to z_1 = -1 \to z_2 = (-1)^2 - 1 = 0 \to -1 \to 0 \dots$ (trapped forever!).
@@ -51,27 +63,58 @@ Try $c = 1$: $z_0 = 0 \to z_1 = 1 \to z_2 = 2 \to z_3 = 5 \to z_4 = 26 \to \inft
 
 ### High-School Algebra Idea
 In Algebra 2, you factor a sum of cubes as:
-$$A^3 + B^3 = (A + B)(A^2 - AB + B^2).$$
+
+$$
+A^3 + B^3 = (A + B)(A^2 - AB + B^2).
+$$
+
 Using the **Quadratic Formula** on $t^2 + t + 1 = 0$ gives the complex cube root of unity:
-$$\omega = \frac{-1 + i\sqrt{3}}{2}, \qquad \omega^2 = \frac{-1 - i\sqrt{3}}{2}, \qquad \omega^2 + \omega + 1 = 0, \qquad \omega^3 = 1.$$
+
+$$
+\omega = \frac{-1 + i\sqrt{3}}{2}, \qquad \omega^2 = \frac{-1 - i\sqrt{3}}{2}, \qquad \omega^2 + \omega + 1 = 0, \qquad \omega^3 = 1.
+$$
+
 Because $\omega$ and $\omega^2$ are the roots of $t^2 + t + 1 = 0$, the stubborn quadratic $A^2 - AB + B^2$ splits into **two more linear factors**:
-$$A^3 + B^3 = (A + B)(A + \omega B)(A + \omega^2 B).$$
+
+$$
+A^3 + B^3 = (A + B)(A + \omega B)(A + \omega^2 B).
+$$
+
 The **Eisenstein integers** $\mathbb{Z}[\omega] = \{a + b\omega : a, b \in \mathbb{Z}\}$ form a 2D hexagonal grid. Every grid point has an integer "squared distance from $0$" called its **norm**:
-$$N(a + b\omega) = |a + b\omega|^2 = a^2 - ab + b^2.$$
+
+$$
+N(a + b\omega) = |a + b\omega|^2 = a^2 - ab + b^2.
+$$
+
 Crucially, the ordinary prime $3$ breaks into two pieces: letting $\lambda = 1 - \omega$, check by FOIL:
-$$\lambda^2 = (1 - \omega)^2 = 1 - 2\omega + \omega^2 = (1 + \omega^2) - 2\omega = -\omega - 2\omega = -3\omega \implies 3 = -\omega^2 \lambda^2!$$
+
+$$
+\lambda^2 = (1 - \omega)^2 = 1 - 2\omega + \omega^2 = (1 + \omega^2) - 2\omega = -\omega - 2\omega = -3\omega \implies 3 = -\omega^2 \lambda^2!
+$$
 
 ### Calculus Embedded In — Taylor Series & Completing the Square (Optimization)
 1. **Where $\omega$ comes from in Calc 2 (Euler's Formula via Maclaurin Series):**
-   $$e^{i\theta} = 1 + i\theta + \frac{(i\theta)^2}{2!} + \frac{(i\theta)^3}{3!} + \dots = \cos\theta + i\sin\theta.$$
+
+   $$
+   e^{i\theta} = 1 + i\theta + \frac{(i\theta)^2}{2!} + \frac{(i\theta)^3}{3!} + \dots = \cos\theta + i\sin\theta.
+   $$
+
    Plugging $\theta = \frac{2\pi}{3}$ ($120^\circ$) gives $\omega = e^{2\pi i/3} = -\frac{1}{2} + i\frac{\sqrt{3}}{2}$. Cubing multiplies the angle by $3$: $(e^{2\pi i/3})^3 = e^{2\pi i} = 1$!
 2. **Proving the Norm Is Always $\ge 0$ (Calc 1 Minimum):** Fix $b$ and minimize $f(a) = a^2 - ab + b^2$:
-   $$f'(a) = 2a - b = 0 \implies a = \frac{b}{2} \implies f_{\min} = \left(\frac{b}{2}\right)^2 - \frac{b^2}{2} + b^2 = \frac{3}{4}b^2 \ge 0!$$
+
+   $$
+   f'(a) = 2a - b = 0 \implies a = \frac{b}{2} \implies f_{\min} = \left(\frac{b}{2}\right)^2 - \frac{b^2}{2} + b^2 = \frac{3}{4}b^2 \ge 0!
+   $$
+
    (Equivalently by completing the square: $a^2 - ab + b^2 = (a - \frac{b}{2})^2 + \frac{3}{4}b^2$, zero *only* at $a = b = 0$!)
 
 ### Pencil-and-Paper Example (The Infinite Descent Engine)
 Suppose $A^3 + B^3 = C^3$ has a coprime solution. Look at the difference of two factors:
-$$(A + B) - (A + \omega B) = (1 - \omega)B = \lambda B.$$
+
+$$
+(A + B) - (A + \omega B) = (1 - \omega)B = \lambda B.
+$$
+
 Any prime dividing *two* factors must divide $\lambda$ (since $\gcd(A, B) = 1$).
 - If $3 \nmid C$, all three factors are coprime cubes mod $9$, but every cube $\not\equiv 0 \pmod 3$ is $\equiv \pm 1 \pmod 9$, and $\pm 1 \pm 1 \not\equiv \pm 1 \pmod 9$! Impossible!
 - If $3 \mid C$, say $\lambda^k$ divides $C$, dividing by $\lambda$ constructs a **strictly smaller** positive integer $k - 1$ solving the exact same equation. Repeating $k \to k - 1 \to k - 2 \to \dots$ hits $0$—contradiction!
@@ -91,7 +134,11 @@ Any prime dividing *two* factors must divide $\lambda$ (since $\gcd(A, B) = 1$).
 
 ### Calculus Embedded In — Exponential Blowup vs. Constant-Memory Filtering
 Suppose you want to check up to $M = 10^t$. The number of pairs $(A, B)$ with $A^3, B^5 \le 10^t$ grows exponentially:
-$$N(t) \approx 10^{t/3} \cdot 10^{t/5} = 10^{(8/15)t}, \qquad \frac{d}{dt}\ln N(t) = \frac{8}{15}\ln 10 \approx 1.228.$$
+
+$$
+N(t) \approx 10^{t/3} \cdot 10^{t/5} = 10^{(8/15)t}, \qquad \frac{d}{dt}\ln N(t) = \frac{8}{15}\ln 10 \approx 1.228.
+$$
+
 Every $+1$ in $\log_{10} M$ multiplies work by $10^{8/15} \approx 3.4\times$. To push $10^{38.5}$–$10^{54}$ (`482T+` checks at **`3.90 T/s`**), we combined CRT rejection ratios $\rho_1 \rho_2 \cdots \rho_r \ll 10^{-3}$ with Stage 0's `24 B` register-only loop in ARM64 NEON!
 
 ### Pencil-and-Paper Example
@@ -107,19 +154,35 @@ What if $A$ is even ($A = 2a$) and $B, C$ are odd? Then $A^4 = 16a^4 \equiv 0 \p
 
 ### High-School Algebra Idea
 Take $A^x + B^y = C^z$ and let $M$ be the biggest of the three terms ($M = \max(A^x, B^y, C^z)$). Solve for the size of each base using fractional exponents (Algebra 2!):
-$$A \le M^{1/x}, \qquad B \le M^{1/y}, \qquad C \le M^{1/z}.$$
+
+$$
+A \le M^{1/x}, \qquad B \le M^{1/y}, \qquad C \le M^{1/z}.
+$$
+
 Multiply them together using the exponent addition rule $M^u \cdot M^v \cdot M^w = M^{u+v+w}$:
-$$A \cdot B \cdot C \;\le\; M^{\frac{1}{x} + \frac{1}{y} + \frac{1}{z}} \;=\; M^{S(x,y,z)}!!$$
+
+$$
+A \cdot B \cdot C \;\le\; M^{\frac{1}{x} + \frac{1}{y} + \frac{1}{z}} \;=\; M^{S(x,y,z)}!!
+$$
+
 Notice the **magic number $S = \frac{1}{x} + \frac{1}{y} + \frac{1}{z}$**:
-- If **$S > 1$** (like $A^2 + B^2 = C^2$, $S = 1.5$): $ABC$ has plenty of room to be bigger than $M \implies$ **infinitely many solutions** (Pythagorean triples!).
-- If **$S < 1$** (EVERY Beal triple with $x, y, z \ge 3$ except $(3,3,3)$!): $ABC$ is forced to be **vastly smaller** than $M$—meaning $A^x, B^y, C^z$ are built from an unnaturally tiny list of prime factors (the **radical** $\operatorname{rad}(ABC) \le ABC \le M^S$)!
+- If $S > 1$ (like $A^2 + B^2 = C^2$, $S = 1.5$): $ABC$ has plenty of room to be bigger than $M \implies$ **infinitely many solutions** (Pythagorean triples!).
+- If $S < 1$ (EVERY Beal triple with $x, y, z \ge 3$ except $(3,3,3)$!): $ABC$ is forced to be **vastly smaller** than $M$—meaning $A^x, B^y, C^z$ are built from an unnaturally tiny list of prime factors (the **radical** $\operatorname{rad}(ABC) \le ABC \le M^S$)!
 
 ### Calculus Embedded In — Logarithms, Limits & Curvature
 1. **Logarithms turn powers into linear ratios (`abc` quality):**
-   $$q(A^x, B^y, C^z) = \frac{\ln M}{\ln \operatorname{rad}(ABC)} \ge \frac{\ln M}{\ln(M^S)} = \frac{\ln M}{S \ln M} = \frac{1}{S}!$$
+
+   $$
+   q(A^x, B^y, C^z) = \frac{\ln M}{\ln \operatorname{rad}(ABC)} \ge \frac{\ln M}{\ln(M^S)} = \frac{\ln M}{S \ln M} = \frac{1}{S}!
+   $$
+
    The smaller $S$ is, the **higher** the forced quality $q \ge 1/S$, making big exponents *easier* to rule out!
 2. **Limits reveal the asymptotic wall:** For $(3, 3, p)$ as $p \to \infty$:
-   $$\lim_{p \to \infty}\left(\frac{1}{3} + \frac{1}{3} + \frac{1}{p}\right) = \frac{2}{3} \approx 0.6667.$$
+
+   $$
+   \lim_{p \to \infty}\left(\frac{1}{3} + \frac{1}{3} + \frac{1}{p}\right) = \frac{2}{3} \approx 0.6667.
+   $$
+
 3. **Curvature (Gauss–Bonnet):** $\chi = S - 1 < 0$ means the geometric surface attached to $A^x + B^y = C^z$ has **negative curvature** (saddle-shaped / hyperbolic), which forces finiteness of solutions (Faltings's Theorem)!
 
 ### Pencil-and-Paper Example
@@ -136,27 +199,59 @@ Compare $(3, 5, 7)$ vs. $(3, 4, 13)$:
 
 ### High-School Algebra + Pure Calc 1 Powerhouse!
 Suppose $A(X), B(X), C(X)$ are **polynomials** (not constants!) with no common factor satisfying:
-$$A(X)^x + B(X)^y = C(X)^z \qquad (x, y, z \ge 3).$$
+
+$$
+A(X)^x + B(X)^y = C(X)^z \qquad (x, y, z \ge 3).
+$$
+
 Watch **Calc 1** annihilate this in 5 steps (this is literally what Mathlib4's `Polynomial.abc` & `Polynomial.flt_catalan` do inside our Lean 4 proof `beal_polynomial_unconditional`!):
 
 1. **Let $a = A^x$, $b = B^y$, $c = -C^z$, so $a + b + c = 0$.**
 2. **Apply the Quotient Rule (Calc 1!):** Differentiate the ratio $\frac{a}{b}$:
-   $$\frac{d}{dX}\!\left(\frac{a}{b}\right) = \frac{a' b - a b'}{b^2} = -\frac{W(a, b)}{b^2}, \qquad W(a, b) := a b' - a' b \;\;(\text{the Wronskian!}).$$
+
+   $$
+   \frac{d}{dX}\left(\frac{a}{b}\right) = \frac{a' b - a b'}{b^2} = -\frac{W(a, b)}{b^2}, \qquad W(a, b) := a b' - a' b \;\;(\text{the Wronskian!}).
+   $$
+
    - If $W(a, b) = 0$, then $\left(\frac{a}{b}\right)' = 0$, so $\frac{a}{b}$ is a **constant**—meaning $a, b$ are just constant multiples (impossible for coprime non-constants!).
 3. **Why $W(a, b)$ is symmetric:** Since $a + b = -c$, taking the derivative gives $a' + b' = -c'$, so by Algebra 1 substitution:
-   $$W(b, c) = b c' - b' c = b(-a' - b') - b'(-a - b) = a b' - a' b = W(a, b)!$$
+
+   $$
+   W(b, c) = b c' - b' c = b(-a' - b') - b'(-a - b) = a b' - a' b = W(a, b)!
+   $$
+
 4. **Power Rule + Chain Rule (Calc 1!):** Differentiate $a = A^x$:
-   $$a' = x \cdot A^{x-1} \cdot A'.$$
+
+   $$
+   a' = x \cdot A^{x-1} \cdot A'.
+   $$
+
    Look! **$A^{x-1}$ divides BOTH $a$ AND $a'$**, so $A^{x-1}$ divides $W(a, b) = a b' - a' b$!
    By the exact same rule, **$B^{y-1}$ divides $W(a, b)$** and **$C^{z-1}$ divides $W(b, c) = W(a, b)$**!
    Since $A, B, C$ share no factors, their product divides $W(a, b)$:
-   $$A^{x-1} B^{y-1} C^{z-1} \;\Big|\; W(a, b).$$
+
+   $$
+   A^{x-1} B^{y-1} C^{z-1} \;\mid\; W(a, b).
+   $$
+
 5. **Compare Degrees (Algebra 1!):** The degree of a divisor can't exceed the degree of $W(a, b)$, and taking a derivative drops degree by at least $1$, so $\deg(W) \le \deg(a) + \deg(b) - 1 = x\deg A + y\deg B - 1$:
-   $$(x-1)\deg A + (y-1)\deg B + (z-1)\deg C \;\le\; x\deg A + y\deg B - 1.$$
+
+   $$
+   (x-1)\deg A + (y-1)\deg B + (z-1)\deg C \;\le\; x\deg A + y\deg B - 1.
+   $$
+
    Cancel $x\deg A + y\deg B$ from both sides:
-   $$z\deg C \;\le\; \deg A + \deg B + \deg C - 1 \;<\; \deg A + \deg B + \deg C!$$
+
+   $$
+   z\deg C \;\le\; \deg A + \deg B + \deg C - 1 \;<\; \deg A + \deg B + \deg C!
+   $$
+
    By symmetry, the same holds for $x\deg A$ and $y\deg B$. Divide by $x, y, z$ and add the three inequalities:
-   $$\deg A + \deg B + \deg C \;<\; \left(\frac{1}{x} + \frac{1}{y} + \frac{1}{z}\right)(\deg A + \deg B + \deg C) \;\le\; 1\cdot(\deg A + \deg B + \deg C)!!$$
+
+   $$
+   \deg A + \deg B + \deg C \;<\; \left(\frac{1}{x} + \frac{1}{y} + \frac{1}{z}\right)(\deg A + \deg B + \deg C) \;\le\; 1\cdot(\deg A + \deg B + \deg C)!!
+   $$
+
    **CONTRADICTION!!** Therefore $\deg A = \deg B = \deg C = 0$ — **BEAL OVER EVERY POLYNOMIAL RING $k[X]$ IS 100% PROVED!!**
 
 ### Pencil-and-Paper Check (Why It Breaks on Integers $\mathbb{Z}$!)
@@ -164,7 +259,7 @@ Try the same trick on ordinary integers! Why does it fail?
 Because integers are **isolated dots** ($1, 2, 3, \dots$)—you **cannot take a continuous limit** $\lim_{h \to 0}\frac{f(x+h) - f(x)}{h}$!
 - If you fake a derivative via the **arithmetic derivative** ($p' = 1$, $(ab)' = a'b + ab'$), test $(2 + 3)' = 5' = 1$, while $2' + 3' = 1 + 1 = 2 \ne 1$! **Additivity breaks**, so $W(a, b) \ne W(b, c)$!
 - If you fake a derivative via **Buium's $p$-derivation** $\delta_p(x) = \frac{x - x^p}{p}$, raising $x$ to the $p$-th power makes numbers **skyrocket** instead of dropping degree!
-- **That is the No-Free-Lunch Wall:** Calculus closes Beal over $k[X]$ effortlessly (`Polynomial.flt_catalan` in Mathlib4!), but over $\mathbb{Z}$ we MUST trade derivatives for **Elliptic Curves**!
+- **That is the No-Free-Lunch Wall: Calculus closes Beal over $k[X]$ effortlessly (`Polynomial.flt_catalan` in Mathlib4!), but over $\mathbb{Z}$ we MUST trade derivatives for Elliptic Curves**!
 
 ---
 
@@ -172,25 +267,37 @@ Because integers are **isolated dots** ($1, 2, 3, \dots$)—you **cannot take a 
 
 ### High-School Algebra Idea
 Instead of differentiating $A^x + B^y = C^z$ directly, **plug $A, B, C$ into the coefficients of a cubic curve** (an **elliptic curve**):
-$$E_{a,b} : y^2 = x(x - a)(x + b) \qquad \text{or for } A^3 + B^4 = C^p: \quad E : Y^2 = X^3 + 3A X - 2B^2.$$
+
+$$
+E_{a,b} : y^2 = x(x - a)(x + b) \qquad \text{or for } A^3 + B^4 = C^p: \quad E : Y^2 = X^3 + 3A X - 2B^2.
+$$
+
 Remember the **quadratic discriminant** $b^2 - 4ac$ from Algebra 1? It tells you when a parabola touches the $x$-axis at a double root!
 For a cubic $f(x) = x^3 + px + q$, the **cubic discriminant** is $\Delta = -16(4p^3 + 27q^2)$:
 - For $Y^2 = X^3 + 3AX - 2B^2$ ($p = 3A, q = -2B^2$):
-  $$\Delta = -16\bigl(4(27A^3) + 27(4B^4)\bigr) = -1728(A^3 + B^4) = -1728\,C^p!!$$
+
+  $$
+  \Delta = -16\bigl(4(27A^3) + 27(4B^4)\bigr) = -1728(A^3 + B^4) = -1728\,C^p!!
+  $$
+
 Look at that miracle: **the cubic's discriminant is literally a pure $p$-th power $-1728 C^p$!!**
 
 ### Calculus Embedded In — Implicit Differentiation, Tangent Addition & Singularities
 1. **How You "Add" Points on an Elliptic Curve (Calc 1 Implicit Differentiation!):**
    Differentiate $y^2 = x^3 + px + q$ with respect to $x$:
-   $$2y \frac{dy}{dx} = 3x^2 + p \implies \frac{dy}{dx} = \frac{3x^2 + p}{2y}.$$
+
+   $$
+   2y \frac{dy}{dx} = 3x^2 + p \implies \frac{dy}{dx} = \frac{3x^2 + p}{2y}.
+   $$
+
    Draw the tangent line at a rational point $P$; it hits the cubic at a third point whose reflection is $2P$! That tangent-line slope literally builds a **group law** on the curve!
 2. **When Does the Curve Break (Singular Point = $\Delta = 0$)?**
-   A point $(x_0, 0)$ is a sharp pinch/cusp iff **both** $f(x_0) = 0$ **and** $f'(x_0) = 0$ (a repeated root!).
-   Modulo any prime $q \mid C$, $\Delta = -1728 C^p \equiv 0 \pmod q$, so the curve develops a **pinch** of extreme depth ($p \cdot v_q(C)$), while its **conductor** $N_E$ only counts each bad prime *once* (or at most twice)!
+   A point $(x_0, 0)$ is a sharp pinch/cusp iff **both $f(x_0) = 0$ and** $f'(x_0) = 0$ (a repeated root!).
+   Modulo any prime $q \mid C$, $\Delta = -1728 C^p \equiv 0 \pmod q$, so the curve develops a **pinch of extreme depth ($p \cdot v_q(C)$), while its conductor** $N_E$ only counts each bad prime *once* (or at most twice)!
 3. **Faltings Height = Elliptic Integral (Calc 2!):** The "size" of the curve is measured by the real period integral $\Omega = \int_{e_1}^\infty \frac{dx}{\sqrt{x^3 + px + q}}$, computed to 16 digits via Gauss's Arithmetic-Geometric Mean (AGM).
 
 ### Thinking Pivot to Stage 6
-If a Beal counterexample existed, its Frey curve would have a **gigantic discriminant** $\Delta \sim M^6$ but a **microscopic conductor** $N_E \le M^S$. **Szpiro's Conjecture** says $|\Delta_{\min}| \le C_0 N_E^{6+\eta}$. Can we combine that inequality with our `482T+` computational floor using pure Calc 1 optimization? **YES—Stage 6!**
+If a Beal counterexample existed, its Frey curve would have a **gigantic discriminant** $\Delta \sim M^6$ but a **microscopic conductor $N_E \le M^S$. Szpiro's Conjecture says $\lvert \Delta_{\min}\rvert \le C_0 N_E^{6+\eta}$. Can we combine that inequality with our `482T+` computational floor using pure Calc 1 optimization? YES—Stage 6!**
 
 ---
 
@@ -199,24 +306,51 @@ If a Beal counterexample existed, its Frey curve would have a **gigantic discrim
 ### High-School Algebra + Calc 1 Optimization
 Suppose $a + b = M$ with $a, b > 0$ (representing $A^x + B^y = C^z = M$). The Frey curve invariant $c_4 = 16(a^2 + ab + b^2)$ depends on $Q(a) := a^2 + a(M - a) + (M - a)^2$.
 1. **Simplify with Algebra 1 (FOIL):**
-   $$Q(a) = a^2 + Ma - a^2 + M^2 - 2Ma + a^2 = a^2 - Ma + M^2.$$
+
+   $$
+   Q(a) = a^2 + Ma - a^2 + M^2 - 2Ma + a^2 = a^2 - Ma + M^2.
+   $$
+
 2. **Find the Exact Minimum with Calc 1:**
-   $$Q'(a) = 2a - M = 0 \implies a = \frac{M}{2}, \qquad Q''(a) = 2 > 0 \;\;(\text{guaranteed global minimum!}).$$
+
+   $$
+   Q'(a) = 2a - M = 0 \implies a = \frac{M}{2}, \qquad Q''(a) = 2 > 0 \;\;(\text{guaranteed global minimum!}).
+   $$
+
    Plug $a = \frac{M}{2}$ back in:
-   $$Q_{\min} = \frac{M^2}{4} - \frac{M^2}{2} + M^2 = \frac{3}{4} M^2 \implies Q^3 \ge \left(\frac{3}{4}\right)^3 M^6 = \frac{27}{64} M^6!!$$
-3. **Take $\log_{10}$ (Algebra 2 Log Rules!) to Turn Powers into Straight Lines:**
-   Combining $Q^3 \ge \frac{27}{64} M^6$, exact $2^{12}$ parity cancellation (Stage 2), and Modified Szpiro $|\Delta_{\min}| \le C_0 N_E^{6+\eta}$ ($N_E \le M^S$) gives:
-   $$M^{6 - S(6+\eta)} \;\le\; \frac{64}{27}\cdot 4^\eta \cdot C_0.$$
+
+   $$
+   Q_{\min} = \frac{M^2}{4} - \frac{M^2}{2} + M^2 = \frac{3}{4} M^2 \implies Q^3 \ge \left(\frac{3}{4}\right)^3 M^6 = \frac{27}{64} M^6!!
+   $$
+
+3. Take $\log_{10}$ (Algebra 2 Log Rules!) to Turn Powers into Straight Lines:
+   Combining $Q^3 \ge \frac{27}{64} M^6$, exact $2^{12}$ parity cancellation (Stage 2), and Modified Szpiro $\lvert \Delta_{\min}\rvert \le C_0 N_E^{6+\eta}$ ($N_E \le M^S$) gives:
+
+   $$
+   M^{6 - S(6+\eta)} \;\le\; \frac{64}{27}\cdot 4^\eta \cdot C_0.
+   $$
+
    Take $\log_{10}$ of both sides ($\log(u^v) = v \log u$ and $\log(uv) = \log u + \log v$!):
-   $$\bigl(6 - S(6 + \eta)\bigr)\log_{10}(M) \;\le\; \log_{10} C_0 + \log_{10}\!\left(\frac{64}{27}\cdot 4^\eta\right).$$
+
+   $$
+   \bigl(6 - S(6 + \eta)\bigr)\log_{10}(M) \;\le\; \log_{10} C_0 + \log_{10}\left(\frac{64}{27}\cdot 4^\eta\right).
+   $$
+
    **THE COLLISION:** Since our Gen-8 computer search proved NO solution exists with $M \le M_{\mathrm{floor}}$, plugging $M = M_{\mathrm{floor}}$ solves directly for the largest $C_0$ that closes the ENTIRE conjecture!
 
 ### Pencil-and-Paper Example (Gen-8 Tier-3 & Post-2026 `(3,4,13)`)
 Plug $\eta = 2$ ($6 + \eta = 8$, so $\frac{64}{27}\cdot 16 = \frac{1024}{27} \approx 37.926$, $\log_{10}(37.926) \approx 1.5789$):
 - **On `(3, 5, 7)`** ($S = \frac{71}{105}$, $6 - 8S = \frac{62}{105} \approx 0.59048$, Gen-8 floor $\log_{10} M = 38.5$):
-  $$\log_{10} C_0^{\max} = 0.59048 \times 38.5 - 1.5789 = 22.733 - 1.579 = \mathbf{21.154} \implies C_0 \le 10^{21.15}!$$
+
+  $$
+  \log_{10} C_0^{\max} = 0.59048 \times 38.5 - 1.5789 = 22.733 - 1.579 = \mathbf{21.154} \implies C_0 \le 10^{21.15}!
+  $$
+
 - **On `(3, 4, 13)`** ($S = \frac{103}{156}$, $6 - 8S = \frac{28}{39} \approx 0.71795$, Gen-8 floor $\log_{10} M = 40.0$):
-  $$\log_{10} C_0^{\max} = 0.71795 \times 40.0 - 1.5789 = 28.718 - 1.579 = \mathbf{27.139} \implies C_0 \le 10^{27.14}!$$
+
+  $$
+  \log_{10} C_0^{\max} = 0.71795 \times 40.0 - 1.5789 = 28.718 - 1.579 = \mathbf{27.139} \implies C_0 \le 10^{27.14}!
+  $$
 
 ### Thinking Pivot to Stage 7
 Even a huge constant $C_0 \le 10^{21.15}$ (or $10^{27.14}$) still needs someone to prove a **polynomial** Szpiro bound (Gate 1!). Meanwhile, can we kill individual peak signatures like `(3,4,7)` and `(3,4,11)` **unconditionally right now** without waiting for Szpiro? **YES—via Modularity (Stage 7)!**
@@ -226,18 +360,26 @@ Even a huge constant $C_0 \le 10^{21.15}$ (or $10^{27.14}$) still needs someone 
 ## Stage 7 — Modularity, Fourier $q$-Series, Level Lowering & Bi-Elliptic Collapse
 
 ### High-School Algebra Idea
-- **Point-Counting Fingerprint ($a_q$):** For any prime $q$, count how many pairs $(x, y) \in \{0, \dots, q-1\}^2$ satisfy $y^2 \equiv x^3 + 3Ax - 2B^2 \pmod q$, and define the **trace**:
-  $$a_q(E) := q - \#\{(x, y) \text{ mod } q\}.$$
+- Point-Counting Fingerprint ($a_q$): For any prime $q$, count how many pairs $(x, y) \in \{0, \dots, q-1\}^2$ satisfy $y^2 \equiv x^3 + 3Ax - 2B^2 \pmod q$, and define the **trace**:
+
+  $$
+  a_q(E) := q - \#\{(x, y) \text{ mod } q\}.
+  $$
+
   *(This is literally a single `for` loop in high-school algebra!)*
-- **Modularity & Ribet Level Lowering (The Fingerprint Match):** Wiles proved every elliptic curve's fingerprint $\{a_q(E)\}$ matches a special wave function called a **modular form** $f$ of level $N_E$. When $\Delta = -1728 C^p$ is a $p$-th power, **Ribet's Theorem** strips every prime factor of $C$ away—meaning our mystery curve's fingerprint MUST match one of a **tiny finite list of known curves $f$** modulo $p$:
-  $$a_q(E) \;\equiv\; a_q(f) \pmod p \qquad \text{(for every good prime } q\text{)!}$$
-- **Bi-Elliptic Collapse ($Z_0(11) \to E_{396}$):** By plugging a clever algebraic substitution $u = \text{rational function of } s$ into the degree-12 modular curve equation, a giant curve splits into a product of two tiny elliptic curves ($11\text{a}1 \times E_{396}$), where $E_{396}$ only has 3 rational points (all with $X = -8 < 0$, which fails $\sqrt{1188} \notin \mathbb{Q}$!).
+- **Modularity & Ribet Level Lowering (The Fingerprint Match): Wiles proved every elliptic curve's fingerprint $\{a_q(E)\}$ matches a special wave function called a modular form $f$ of level $N_E$. When $\Delta = -1728 C^p$ is a $p$-th power, Ribet's Theorem** strips every prime factor of $C$ away—meaning our mystery curve's fingerprint MUST match one of a **tiny finite list of known curves $f$** modulo $p$:
+
+  $$
+  a_q(E) \;\equiv\; a_q(f) \pmod p \qquad \text{(for every good prime } q\text{)!}
+  $$
+
+- Bi-Elliptic Collapse ($Z_0(11) \to E_{396}$): By plugging a clever algebraic substitution $u = \text{rational function of } s$ into the degree-12 modular curve equation, a giant curve splits into a product of two tiny elliptic curves ($11\text{a}1 \times E_{396}$), where $E_{396}$ only has 3 rational points (all with $X = -8 < 0$, which fails $\sqrt{1188} \notin \mathbb{Q}$!).
 
 ### Calculus Embedded In — Fourier Series & Derivatives of $L$-Functions
 1. **Modular Forms = Complex Fourier Series (Calc 2!):** Writing $q = e^{2\pi i \tau}$ turns a periodic wave in the complex upper half-plane into a power series $f(\tau) = \sum_{n=1}^\infty a_n q^n$ whose coefficients $a_p$ ARE the point-counting traces!
 2. **$L$-Function Vanishing Order (BSD Conjecture = Calc 1 Derivatives!):** Build the infinite series $L(E, s) = \sum_{n=1}^\infty \frac{a_n}{n^s}$.
    - **Rank 0** $\iff L(E, 1) \ne 0$ (the value itself is nonzero—like $L(E_{396}, 1) = 1.76327 \ne 0 \implies$ FINITELY MANY rational points!).
-   - **Rank 1** $\iff L(E, 1) = 0$ and **$L'(E, 1) \ne 0$** (the *first derivative* is nonzero—like $X_{\mathrm{ns}}^+(11) \cong 121\text{b}1$, which has infinitely many rational points!).
+   - **Rank 1** $\iff L(E, 1) = 0$ and $L'(E, 1) \ne 0$ (the *first derivative* is nonzero—like $X_{\mathrm{ns}}^+(11) \cong 121\text{b}1$, which has infinitely many rational points!).
 
 ### Pencil-and-Paper Example (Killing $2 \mid C$ on `(3, 4, 11)` at $q = 7$)
 Check `54a1` at $q = 7$: its trace is $a_7(54\text{a}1) = -1$. Compute $a_7(E_{(+B^2, A)})$ for ALL possible pairs $(A, B) \bmod 7$: none of them gives $-1 \pmod{11}$! In 7 lines of arithmetic, **$2 \mid C$ is impossible forever!**
@@ -251,11 +393,19 @@ Check `54a1` at $q = 7$: its trace is $a_7(54\text{a}1) = -1$. Compute $a_7(E_{(
 
 ### High-School Algebra Idea
 - **Quadratic Twist ($u$-Substitution!):** Multiply the $y^2$ side by a squarefree integer $t$ (e.g. $t = -2$): $t y^2 = x^3 + 3Ax - 2B^2$. Substitute $X = t x, Y = t^2 y$ to clear $t$ from $y^2$:
-  $$Y^2 = X^3 + (3t^2 A) X - 2 t^3 B^2.$$
+
+  $$
+  Y^2 = X^3 + (3t^2 A) X - 2 t^3 B^2.
+  $$
+
   Look! $c_4$ multiplies by $t^2$, $c_6$ by $t^3$, and $\Delta$ by $t^6$!
 - **The `4 | A` Substitution Miracle:** When $A = 4k$ and $B = 2m + 1$ (odd), twist by $t = -2$ and substitute $X = 4x$, $Y = 8y + 4$, then divide the whole equation by $64$:
-  $$(8y+4)^2 = (4x)^3 + 48k(4x) + 16(2m+1)^2 \;\xrightarrow{\div 64}\; y^2 + y = x^3 + 3k x + m(m + 1)!$$
-  Compute its discriminant: $\Delta_{\mathrm{good}} = -27(64k^3 + (2m+1)^4)$. Since $64k^3$ is even and $(2m+1)^4$ is odd, **$\Delta_{\mathrm{good}}$ is ALWAYS ODD**! So the curve isn't even singular at $p = 2$!
+
+  $$
+  (8y+4)^2 = (4x)^3 + 48k(4x) + 16(2m+1)^2 \;\;\Longrightarrow_{\div 64}\;\; y^2 + y = x^3 + 3k x + m(m + 1)!
+  $$
+
+  Compute its discriminant: $\Delta_{\mathrm{good}} = -27(64k^3 + (2m+1)^4)$. Since $64k^3$ is even and $(2m+1)^4$ is odd, $\Delta_{\mathrm{good}}$ is ALWAYS ODD! So the curve isn't even singular at $p = 2$!
 - **Perfect-Square Test Mod $p$ (Legendre Symbol $\left(\frac{a}{p}\right)$):** Ask in Algebra 1: *Does $x^2 \equiv a \pmod p$ have a solution?* (`+1` if yes, `-1` if no!)
   - At $p = 11$: $1^2 = 1$ (`+1`), $5^2 = 25 \equiv 3$ (`+1`), but checking $0^2, 1^2, \dots, 10^2 \bmod 11$ NEVER hits $2$ (`-1`)!
   - At $p = 13$: $1^2 = 1$ (`+1`), $4^2 = 16 \equiv 3$ (`+1`), and NO square mod $13$ ever hits $2$ (`-1`)!
@@ -266,7 +416,11 @@ Remember **even and odd functions** from Pre-Calculus & Calc 1?
 - An **even function** satisfies $g(1 + h) = +g(1 - h)$ (symmetric like a parabola).
 - An **odd function** satisfies $g(1 + h) = -g(1 - h)$, which forces $g(1) = 0$!
 The completed $L$-function $\Lambda(E, s)$ obeys the **functional equation**:
-$$\Lambda(E, 2 - s) = w_E \cdot \Lambda(E, s), \qquad w_E = \prod_{p} w_p(E) \in \{+1, -1\}!$$
+
+$$
+\Lambda(E, 2 - s) = w_E \cdot \Lambda(E, s), \qquad w_E = \prod_{p} w_p(E) \in \{+1, -1\}!
+$$
+
 The local sign $w_2(E) \in \{+1, -1\}$ at $p = 2$ (given by Halberstadt's mod-8 formula on $u_4, u_6$) MUST match across all four twists $t \in \{+1, -1, +2, -2\}$.
 - On `864b1^(+2)`: for every odd $B = 2m+1$, $(2m+1)^2 = 4m(m+1) + 1 \equiv 1 \pmod 8$, so $u_6 = 27 B^2 \equiv 27 \equiv 3 \pmod 8 \implies w_2 = -1$, directly contradicting `864b1^(+1)` ($u_6 = -81 \equiv 7 \pmod 8 \implies w_2 = +1$)! **Kill #3!**
 - On `864c1^(+1)`: all 40 classes give $w_2(+2) = -1 \ne +1$! **Kill #2!**
@@ -286,9 +440,17 @@ Remember multiple-angle trig identities from Pre-Calculus?
 
 ### Calculus Embedded In — Critical Points & Values (Calc 1!)
 Why are Chebyshev polynomials magical for $A^3 + B^5 = C^7$? Take the **Calc 1 derivative** of $f_5(x) = x^5 - 5x^3 + 5x$:
-$$f_5'(x) = 5x^4 - 15x^2 + 5 = 0 \implies x^2 = \frac{3 \pm \sqrt{5}}{2}.$$
+
+$$
+f_5'(x) = 5x^4 - 15x^2 + 5 = 0 \implies x^2 = \frac{3 \pm \sqrt{5}}{2}.
+$$
+
 Even faster using the Chain Rule on $f_5(2\cos\theta) = 2\cos(5\theta)$:
-$$\frac{d}{d\theta}\bigl(2\cos(5\theta)\bigr) = -10\sin(5\theta) = 0 \implies 5\theta = k\pi \implies f_5(x_{\mathrm{crit}}) = 2\cos(k\pi) = \mathbf{\pm 2}!!$$
+
+$$
+\frac{d}{d\theta}\bigl(2\cos(5\theta)\bigr) = -10\sin(5\theta) = 0 \implies 5\theta = k\pi \implies f_5(x_{\mathrm{crit}}) = 2\cos(k\pi) = \mathbf{\pm 2}!!
+$$
+
 **EVERY SINGLE CRITICAL VALUE IS $\pm 2$!!**
 So when Darmon writes $C_5 : y^2 = C^7 f_5(x) + 2(A^3 - B^5)$:
 - At $f_5(x_{\mathrm{crit}}) = +2$: $y^2 = 2 C^7 + 2(A^3 - B^5) = 2(A^3 + B^5) + 2(A^3 - B^5) = \mathbf{4 A^3}$!
@@ -305,26 +467,42 @@ Every critical value collapses into a pure power of $A$ or $B$—yielding the ex
 ### High-School Algebra + Pure Calc 2 Taylor Series!
 To build brand-new curves whose discriminant is a pure power of $A^3 + B^4$ or $A^3 + B^5$, we used **Calc 1 critical points + Calc 2 Taylor expansions** in reverse!
 
-1. **Building Our Eisenstein Picard Curve $\mathcal{P}_{3,4,11} : y^3 = x^4 + 4Bx - 3A$:**
+1. Building Our Eisenstein Picard Curve $\mathcal{P}_{3,4,11} : y^3 = x^4 + 4Bx - 3A$:
    - Find the critical point of $F_4(x) = x^4 + 4Bx - 3A$: set $F_4'(x) = 4x^3 + 4B = 0 \implies x^3 = -B$.
    - Expand $F_4(x)$ in a **Taylor series** centered at $x_0 = A/B$ (write $x = \frac{A + Bt}{B}$, multiply by $B^4$):
-     $$B^4 F_4\!\left(\frac{A + Bt}{B}\right) = \underbrace{A(A^3 + B^4)}_{t^0 \text{ (vanishes mod } C^{11}\text{!)}} + \underbrace{4B(A^3 + B^4)}_{t^1 \text{ (vanishes mod } C^{11}\text{!)}} t + \underbrace{6A^2 B^2}_{\ne 0} t^2 + 4AB^3 t^3 + B^4 t^4!!$$
-   - Because $t^0$ and $t^1$ are multiples of $C^{11}$ while $t^2$ is nonzero, locally near $q \mid C$ the curve looks like **$y^3 = u t^2 + c\,q^{11m}$**!
-   - **Why the $A_2$ Cusp Wall Happened (Fractional Exponents from Algebra 2!):** To smooth out $y^3 = t^2 + q^{11m}$, you need a square root of $q^{11m}$ for $t$ AND a cube root for $y$—meaning you must take a **$\operatorname{lcm}(2, 3) = 6$-th root** $q^{11m/6}$! Since $6 \nmid 11$, $11m/6$ isn't an integer unless $6 \mid m$—leaving a stubborn 6-fold twist!
-2. **Building Our Gate 3 Curve $H_{3,5,7} : y^2 = x^5 + 20Bx^2 + 48A$:**
+
+     $$
+     B^4 F_4\left(\frac{A + Bt}{B}\right) = A(A^3 + B^4) + 4B(A^3 + B^4)\, t + 6A^2 B^2\, t^2 + 4AB^3\, t^3 + B^4\, t^4
+     $$
+
+   - Because $t^0$ and $t^1$ are multiples of $C^{11}$ while $t^2$ is nonzero, locally near $q \mid C$ the curve looks like $y^3 = u t^2 + c\,q^{11m}$!
+   - Why the $A_2$ Cusp Wall Happened (Fractional Exponents from Algebra 2!): To smooth out $y^3 = t^2 + q^{11m}$, you need a square root of $q^{11m}$ for $t$ AND a cube root for $y$—meaning you must take a **$\operatorname{lcm}(2, 3) = 6$-th root** $q^{11m/6}$! Since $6 \nmid 11$, $11m/6$ isn't an integer unless $6 \mid m$—leaving a stubborn 6-fold twist!
+2. Building Our Gate 3 Curve $H_{3,5,7} : y^2 = x^5 + 20Bx^2 + 48A$:
    - Taylor-expanding at $x_0 = \frac{2B^2}{A}$ gives:
-     $$A^5 F_5\!\left(\frac{2B^2 + At}{A}\right) = 16(3A^3 + 2B^5) C^7 + 80 A B^3 C^7\, t + 20 A^2 B (C^7 + 3B^5)\, t^2 + \dots$$
+
+     $$
+     A^5 F_5\left(\frac{2B^2 + At}{A}\right) = 16(3A^3 + 2B^5) C^7 + 80 A B^3 C^7\, t + 20 A^2 B (C^7 + 3B^5)\, t^2 + \dots
+     $$
+
    - Here $y^2 = u t^2 + c\,q^{7m}$ only needs a **square root** on BOTH sides ($y = \sqrt{u}\,t$ when $q = 0$)—an ordinary **$A_1$-node of exact thickness $7 v_q(C)$**, completely unramified mod $7$!
-3. **SHATTERING THE $A_2$ CUSP WALL — Hypergeometric Differential Equations (Calc 2 Power Series!):**
+3. SHATTERING THE $A_2$ CUSP WALL — Hypergeometric Differential Equations (Calc 2 Power Series!):
    - Remember Calc 2 power series? The **hypergeometric series**
-     $${}_d F_{d-1}\!\left(\begin{matrix}\alpha_1, \dots, \alpha_d \\ \beta_1, \dots, \beta_{d-1}\end{matrix};\; t\right) = \sum_{n=0}^\infty \frac{(\alpha_1)_n \cdots (\alpha_d)_n}{(\beta_1)_n \cdots (\beta_{d-1})_n} \frac{t^n}{n!}$$
+
+     $$
+     {}_d F_{d-1}\left(\begin{matrix}\alpha_1, \dots, \alpha_d \\ \beta_1, \dots, \beta_{d-1}\end{matrix};\; t\right) = \sum_{n=0}^\infty \frac{(\alpha_1)_n \cdots (\alpha_d)_n}{(\beta_1)_n \cdots (\beta_{d-1})_n} \frac{t^n}{n!}
+     $$
+
      solves an ordinary differential equation with singular points ONLY at **$t = 0$, $t = 1$, and $t = \infty$**!
-   - Plug in $t = -\frac{A^3}{B^4}$ so **$1 - t = \frac{A^3 + B^4}{B^4} = \frac{C^p}{B^4}$**!
+   - Plug in $t = -\frac{A^3}{B^4}$ so $1 - t = \frac{A^3 + B^4}{B^4} = \frac{C^p}{B^4}$!
    - Near $t = 1$, Calculus (Frobenius's method for ODEs!) tells you the solution behaves like $(1 - t)^\gamma$, where the exponent is literally just a fraction sum:
-     $$\gamma = \sum_{j=1}^d \beta_j - \sum_{j=1}^d \alpha_j!$$
+
+     $$
+     \gamma = \sum_{j=1}^d \beta_j - \sum_{j=1}^d \alpha_j!
+     $$
+
    - If $\gamma$ is a **fraction** (like $1/6$), you get a branch-point cusp wall!
    - If **$\gamma$ is an INTEGER** (like $\gamma = 0$!), Frobenius's method produces a **logarithm $\ln(1 - t)$** instead of a fractional power—which is **UNIPOTENT** (zero cusp wall at every $q \mid C$!!)!
-   - **Our New Rank-3 Eisenstein Motive:** Pick $\alpha = (0, \frac{1}{4}, \frac{3}{4})$ (sum $= 1$) and $\beta = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3})$ (sum $= 1$) $\implies$ **$\gamma = 1 - 1 = 0$**!!
+   - **Our New Rank-3 Eisenstein Motive:** Pick $\alpha = (0, \frac{1}{4}, \frac{3}{4})$ (sum $= 1$) and $\beta = (\frac{1}{3}, \frac{1}{3}, \frac{1}{3})$ (sum $= 1$) $\implies$ $\gamma = 1 - 1 = 0$!!
    - **Pigeonhole Principle (Middle-School Math!):** Over $\mathbb{F}_q$ (for $q = 13$ or $q = 37$), there are only $q - 2$ values of $t \ne 0, 1$, yet the Eisenstein trace ring $\mathbb{Z}[\omega]/(p)$ has $p^2$ slots!
      - At $q = 13$ for `(3,4,11)`: at most **$11$ out of $121$ (`≤ 9.1%`)** slots can EVER be hit!
      - At $q = 37$ for `(3,4,13)`: at most **$35$ out of $169$ (`≤ 20.7%`)** slots can EVER be hit!
@@ -349,10 +527,14 @@ Imagine an infinitely strict math teacher who refuses to let you skip *even one*
 Everything left between today's **unconditional polynomial Beal closure (`k[X]`)** and **unconditional integer Beal closure ($\mathbb{Z}$)** boils down to three crystal-clear doors:
 
 1. **Door 1 — L'Hôpital's Rule Wall (Gate 1: Exponential vs. Polynomial Szpiro):**
-   Right now, the strongest unconditional `abc`/Szpiro theorem on Earth (Pasten 2024) grows **subexponentially** like $e^{R^\varepsilon}$, whereas our Proof-Collision Inversion needs a **polynomial** bound $C_0 R^8$ (with $C_0 \le 10^{21.15}$, or $10^{27.14}$ on `(3,4,13)`). By **Calc 1 L'Hôpital's Rule**:
-   $$\lim_{R \to \infty} \frac{e^{R^\varepsilon}}{C_0 R^8} = \infty \qquad (\text{for EVERY } \varepsilon > 0\text{ and EVERY } C_0 > 0!).$$
+   Right now, the strongest unconditional `abc`/Szpiro theorem on Earth (Pasten 2024) grows **subexponentially** like $e^{R^\varepsilon}$, whereas our Proof-Collision Inversion needs a **polynomial bound $C_0 R^8$ (with $C_0 \le 10^{21.15}$, or $10^{27.14}$ on `(3,4,13)`). By Calc 1 L'Hôpital's Rule**:
+
+   $$
+   \lim_{R \to \infty} \frac{e^{R^\varepsilon}}{C_0 R^8} = \infty \qquad (\text{for EVERY } \varepsilon > 0\text{ and EVERY } C_0 > 0!).
+   $$
+
    No matter how tiny $\varepsilon$ is or how huge $C_0$ is, an exponential *always* eventually beats a polynomial—so breaking Gate 1 means replacing $e^{R^\varepsilon}$ with $C_0 R^8$!
 2. **Door 2 — Closing `(3, 4, 13)` Unconditionally:**
-   Even if late-2026 arXiv preprints pass peer review for `(3,5,7)`, `(3,4,11)`, and `(3,3,p)`, signature **`(3, 4, 13)`** is still open unconditionally—with $X_{\mathrm{ns}}^+(13)$ already sealed and only **3** $N = 1728$ twists left after our `A03` transfer. Proving modularity for our Stage 10 **Rank-3 Eisenstein hypergeometric motive $H(0, \frac{1}{4}, \frac{3}{4}; \frac{1}{3}, \frac{1}{3}, \frac{1}{3})$** is the cleanest direct strike at `(3, 4, 13)`.
+   Even if late-2026 arXiv preprints pass peer review for `(3,5,7)`, `(3,4,11)`, and `(3,3,p)`, signature **`(3, 4, 13)` is still open unconditionally—with $X_{\mathrm{ns}}^+(13)$ already sealed and only 3** $N = 1728$ twists left after our `A03` transfer. Proving modularity for our Stage 10 **Rank-3 Eisenstein hypergeometric motive $H(0, \frac{1}{4}, \frac{3}{4}; \frac{1}{3}, \frac{1}{3}, \frac{1}{3})$** is the cleanest direct strike at `(3, 4, 13)`.
 3. **Door 3 — Building the 5 Missing Mathlib4 Pillars:**
    Right now Mathlib4 (`v4.37.0-rc2`) has `0` files on Tate's algorithm, modularity/Ribet, symplectic/Halberstadt, Chabauty/Faltings, and hypergeometric motives. Building those 5 libraries (starting by upstreaming our 65 verified theorems and adding finite-field BCM Gauss sums over `ZMod q`) bridges Lean 4 from `Polynomial.flt_catalan` ($k[X]$) all the way into $\mathbb{Z}$!

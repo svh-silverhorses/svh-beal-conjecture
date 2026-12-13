@@ -29,7 +29,10 @@ In our live repository (`lean4-formal-proofs/SvhBeal/ProofF_MathlibFLT_Hypergeom
 
 > **Theorem 1.1 (`SvhBeal.ProofF.beal_polynomial_unconditional`, Lean 4 + Mathlib `v4.37.0-rc2`):**
 > Let $k$ be any field of characteristic $0$, let $x, y, z \ge 3$ be natural numbers, and let $A, B, C \in k[X]$ be nonzero polynomials with $\gcd(A, B) = 1$ satisfying
-> $$A^x + B^y = C^z.$$
+>
+> $$
+> A^x + B^y = C^z.
+> $$
 > Then $\deg A = \deg B = \deg C = 0$ (all three polynomials must be constants).
 
 **How `Polynomial.flt_catalan` closes it in 20 lines:**
@@ -119,15 +122,19 @@ While `Polynomial.flt_catalan` closes $k[X]$, our live December 2026 arXiv audit
      - **Cartan obstruction already dead:** Balakrishnan–Dogra–Müller–Tuitman–Vonk (*Annals of Math.* 2019) proved unconditionally via Quadratic Chabauty that $X_{\mathrm{ns}}^+(13) \cong X_{\mathrm{s}}^+(13)$ has only 7 rational points (1 cusp + 6 CM).
      - **Half the non-CM twists already dead:** Because $13 \equiv 13 \pmod{24}$ ($\left(\frac{2}{13}\right) = -1, \left(\frac{3}{13}\right) = +1$), our Lean-verified **Approach `A03`** (`beal_3413_symplectic_and_window2_transfer`) eliminates `4 | A` and cuts the 6 surviving non-CM twists down to **3** at $N = 1728$ (`864a1^(+2)`, `864b1^(-6)`, `864c1^(+2)`), with Window-2 lock $C \equiv 9 \pmod{16}$.
      - **Standard Kraus fails, but our new zero-wall Eisenstein motive breaks saturation:** Single-prime mod-13 elliptic Kraus saturates `13/13` already at $q = 53$. To eliminate the final 3 $N = 1728$ twists without GRH, we propose attaching our **zero-wall Rank-3 Eisenstein hypergeometric motive over $\mathbb{Q}(\sqrt{-3})$**:
-       $$H\!\left(0, \tfrac{1}{4}, \tfrac{3}{4};\, \tfrac{1}{3}, \tfrac{1}{3}, \tfrac{1}{3} \;\middle|\; t = -\frac{A^3}{B^4}\right), \qquad \gamma = \sum \beta_j - \sum \alpha_j = 0 \in \mathbb{Z}.$$
-       Because $\gamma = 0$, local monodromy at $t = 1$ ($q \mid C$) is **unipotent** (eliminating the tame $C_6$ $A_2$-cusp wall of $\mathcal{P}_{3,4,11}$!), its exact Frobenius traces lie in $\mathbb{Z}[\omega]$ (verified to `1.14e-12` via BCM Gauss sums), and it realizes only **`96/169` (`56.8%`)** of $\mathbb{Z}[\omega]/(13)$ traces at $q = 157$ (and by Pigeonhole Principle at most **`35/169 = 20.7%`** at $q = 37$!). Proving modularity & level lowering of this rank-3 $\mathbb{Q}(\sqrt{-3})$ motive is the sharpest direct path to closing `(3, 4, 13)` unconditionally.
+
+       $$
+       H\left(0, \tfrac{1}{4}, \tfrac{3}{4};\, \tfrac{1}{3}, \tfrac{1}{3}, \tfrac{1}{3} \;\mid\; t = -\frac{A^3}{B^4}\right), \qquad \gamma = \sum \beta_j - \sum \alpha_j = 0 \in \mathbb{Z}.
+       $$
+
+       Because $\gamma = 0$, local monodromy at $t = 1$ ($q \mid C$) is **unipotent (eliminating the tame $C_6$ $A_2$-cusp wall of $\mathcal{P}_{3,4,11}$!), its exact Frobenius traces lie in $\mathbb{Z}[\omega]$ (verified to `1.14e-12` via BCM Gauss sums), and it realizes only `96/169` (`56.8%`)** of $\mathbb{Z}[\omega]/(13)$ traces at $q = 157$ (and by Pigeonhole Principle at most **`35/169 = 20.7%`** at $q = 37$!). Proving modularity & level lowering of this rank-3 $\mathbb{Q}(\sqrt{-3})$ motive is the sharpest direct path to closing `(3, 4, 13)` unconditionally.
 3. **arXiv Step 3 — Extend Zero-Wall Hypergeometric Motives Across Infinite Families `(3, 4, p)` and `(3, 5, p)`:**
    - Our exhaustive sieve (`beal_theorem_discovery_sieve.db`) cataloged **77 zero-wall hypergeometric motives** ($\gamma \in \mathbb{Z}$) over $\mathbb{Q}$, $\mathbb{Q}(\sqrt{-3})$, and $\mathbb{Q}(i)$, including our new Rank-4 Eisenstein `(3, 5, p)` motive $H(\frac{1}{5}, \frac{2}{5}, \frac{3}{5}, \frac{4}{5}; 0, \frac{2}{3}, \frac{2}{3}, \frac{2}{3})$ ($\gamma = 0$) alongside Pacetti–Villagra Torcomian's (`arXiv:2512.17845`) rational Rank-4 motive $H(\frac{1}{5}, \frac{2}{5}, \frac{3}{5}, \frac{4}{5}; 0, 0, \frac{1}{3}, \frac{2}{3})$ ($\gamma = -1$). Removing the large-image conjecture and $3 \nmid c$ condition on `(5, p, 3)` would collapse an entire infinite family of Beal signatures.
-4. **arXiv Step 4 — Break Gate 1 Using Proof-Collision Leverage ($C_0 \le 10^{21.15} \to 10^{27.14}$):**
+4. arXiv Step 4 — Break Gate 1 Using Proof-Collision Leverage ($C_0 \le 10^{21.15} \to 10^{27.14}$):
    - Closing Beal **for all exponents simultaneously** still requires breaking the exponential-vs-polynomial bifurcation wall in effective Szpiro / `abc` (moving past Pasten's 2024 subexponential Shimura-curve bound $\exp(\operatorname{rad}^\varepsilon)$ to a polynomial exponent $6 + \eta < 9.087$ on pure-power Frey curves).
    - **Crucial leverage from SVH Proof-Collision Inversion (`ProofD` + `ProofE` + `ProofF`, Lean-verified):** Because our Generation-8 ARM64 NEON mesh has already exhaustively certified **174/174** open signatures up to $10^{38.5}$–$10^{54}$ (`482T+` checks, `0` coprime hits, `3.90 T/s` peak), analytic number theorists do **NOT** need a tiny Szpiro constant $C_0 \approx 1$:
-     - At Tier 3 (`(3,5,7)` floor $10^{38.5}$): **any** effective restricted Modified Szpiro bound at $6 + \eta = 8.00$ with **$C_0 \le 10^{21.15}$** closes the entire Beal Conjecture unconditionally!
-     - Once `(3,5,7)`, `(3,4,11)`, and `(3,3,p)` are peer-verified, the ceiling on `(3,4,13)` (Gen-8 floor $10^{40.0}$) expands by **nearly a millionfold** to **$C_0 \le 10^{27.14}$** (and **$C_0 \le 10^{35.87}$** past `(3,4,13)` on `(3,4,23)`!), with Modified Szpiro threshold jumping past `9.000` to **`936/103 = 9.0874`**!
+     - At Tier 3 (`(3,5,7)` floor $10^{38.5}$): **any** effective restricted Modified Szpiro bound at $6 + \eta = 8.00$ with $C_0 \le 10^{21.15}$ closes the entire Beal Conjecture unconditionally!
+     - Once `(3,5,7)`, `(3,4,11)`, and `(3,3,p)` are peer-verified, the ceiling on `(3,4,13)` (Gen-8 floor $10^{40.0}$) expands by **nearly a millionfold to $C_0 \le 10^{27.14}$ (and $C_0 \le 10^{35.87}$ past `(3,4,13)` on `(3,4,23)`!), with Modified Szpiro threshold jumping past `9.000` to `936/103 = 9.0874`**!
 
 ---
 
@@ -143,4 +150,4 @@ Every claim in this problem statement is backed by open, reproducible, privacy-s
 - **Cryptographic Priority Timestamp:** `OFFICIAL_TIMESTAMP.txt` & DigiCert RFC 3161 TSA token `OFFICIAL_TIMESTAMP.tsr` (`Dec 13 17:11:11 2026 GMT`)
 - **Audit & Discovery Databases:** `computational-engines/closure-audit-and-discovery/svh_closure_audit_results.json` (`629` SQL rows / `1,283` invariants / `0` anomalies) and `computational-engines/closure-audit-and-discovery/beal_theorem_discovery_sieve.json` (`77` zero-wall hypergeometric motives, Mathlib v4.37.0-rc2 gap map, and 2026 arXiv audit)
 
-**Bottom Line:** In Mathlib4 and GitHub, **Beal over `k[X]` is closed today via `Polynomial.flt_catalan` (`65/65` theorems passing CI)** — and the exact path to closing **Beal over $\mathbb{Z}$** is no longer vague: it reduces cleanly to (1) **formalizing the 5 missing arithmetic-geometry pillars in Mathlib4** (starting with Tate's algorithm, `DivisionPolynomial`, and finite-field hypergeometric sums), (2) **peer-verifying the late-2026 arXiv preprints and deploying zero-wall Eisenstein hypergeometric motives on `(3, 4, 13)`**, and (3) **converting Pasten's subexponential Shimura-curve `abc` machinery into a polynomial restricted Szpiro bound with $C_0 \le 10^{21.15}$ (or $10^{27.14}$ post-`(3,4,13)`)**.
+**Bottom Line:** In Mathlib4 and GitHub, **Beal over `k[X]` is closed today via `Polynomial.flt_catalan` (`65/65` theorems passing CI)** — and the exact path to closing **Beal over $\mathbb{Z}$** is no longer vague: it reduces cleanly to (1) **formalizing the 5 missing arithmetic-geometry pillars in Mathlib4** (starting with Tate's algorithm, `DivisionPolynomial`, and finite-field hypergeometric sums), (2) **peer-verifying the late-2026 arXiv preprints and deploying zero-wall Eisenstein hypergeometric motives on `(3, 4, 13)`**, and (3) converting Pasten's subexponential Shimura-curve `abc` machinery into a polynomial restricted Szpiro bound with $C_0 \le 10^{21.15}$ (or $10^{27.14}$ post-`(3,4,13)`).
