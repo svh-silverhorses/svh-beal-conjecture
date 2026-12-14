@@ -314,22 +314,30 @@ Starting from $`z_0 = 0`$, look at how each iterative jump $`\Delta_n = z_{n+1} 
 
 Because a single degree-1 Möbius map has smooth attracting and repelling dynamics on its own, **two classical extensions** turn this notebook setup into genuine fractal geometry:
 
-### Figure 3 — Two Exact Fractal Extensions: Degree-2 Perturbed Julia Set & Self-Similar 6-Fold Circle Packings
+### Figure 3A — Original Fractal Bridge: Degree-2 Perturbed Julia Set & Clean 3-Level 6-Fold Circle Packing
 
-![Figure 3: Two routes from a simple rational map on a circle to fractal geometry — degree-2 perturbed Julia set and self-similar 6-fold circle packings](diagrams/fig14_rational_map_to_fractal_bridge.png)
+![Figure 3A: Original two-route fractal bridge — degree-2 perturbed rational Julia set and clean 3-level nested 6-fold self-similar circle packing](diagrams/fig14_rational_map_to_fractal_bridge.png)
 
-> **How to Read Figure 3 (How the Notebook Page Generates True Fractals):**
+> **How to Read Figure 3A (Original Seed Geometry of Both Fractal Routes):**
 > - **Left Panel (Route 1 — Degree-2 Perturbed Rational Julia Set):** Before canceling $`(z - 3)`$, the original expression on Figure 1A has degree $`2`$: $`\frac{z^2 - 9}{z^2 - z - 6}`$. Adding a complex perturbation $`\varepsilon`$ that breaks exact cancellation restores genuine degree-2 rational dynamics:
 >   $`R_\varepsilon(z) = \frac{z^2 - 9 + \varepsilon}{z^2 - z - 6}`$.
->   The left panel plots the real numerically computed iteration landscape of $`R_\varepsilon(z)`$ (shown at $`\varepsilon = -6.25 + 0.75i`$, which produces a period-7 attracting cycle). Color bands track how many steps each complex starting point takes to approach the cycle; the dark and crimson web separating the bright circular basins is the **fractal Julia set**, where the two poles $`z = -2`$ and $`z = 3`$ endlessly fold preimages back onto themselves at every scale.
-> - **Right Panel (Route 2 — Self-Similar Circle Constellations):** Because Möbius transformations preserve circles conformally, combining $`f(z)`$ with a second circle-preserving generator (such as the 6-fold / 12-hour rotational symmetries and reflections encoded in the `12 : 72` wheel) produces a **Kleinian / Schottky circle family**. Repeating those circle maps generates a nested, self-similar packing of circles inside circles — directly echoing the clockwise inner loop in Figure 1B.
+>   The left panel plots the original numerical iteration landscape of $`R_\varepsilon(z)`$ (at $`\varepsilon = -6.25 + 0.75i`$, period-7 attracting cycle). Color bands track how many steps each complex starting point takes to approach the cycle; the dark and crimson web separating the bright circular basins is the **fractal Julia set**, where the two poles $`z = -2`$ and $`z = 3`$ endlessly fold preimages back onto themselves at every scale.
+> - **Right Panel (Route 2 — Clean 3-Level 6-Fold Self-Similar Circle Packing):** Because Möbius transformations preserve circles conformally, combining $`f(z)`$ with the 6-fold / 12-hour rotational symmetries of the `12 : 72` wheel generates a pure **Kleinian / Schottky circle family** — shown here in its clean bare 3-level seed geometry (6 outer blue rings around a central teal/gold core, echoing Page 2's inner loop) before mounting onto the Argand clock axes.
 > - **Bottom Navy Bridge (Direct Ancestor of the SVH Beal Program):** Every foundational idea in Stages 0 through 2 of our Beal Conjecture journey appears here in seed form.
 
-### Figure 3B — The Whole Fractal Mounted Inside the Complete `12 : 72` Argand Clock (All 12 Outer/Inner Fractions `1/6` through `12/72`)
+### Figure 3B — High-Resolution Julia Set & 4-Level Fractal Seated on the `12 : 72` Argand Clock
 
-![Figure 3B: Complete 4-level 6-fold self-similar circle fractal and degree-2 rational Julia backdrop mounted directly inside the full 12-hour to 72-unit Argand clock showing every outer/inner fraction from 1/6 through 12/72 and highlighting 6/36 and 12/72](diagrams/fig14b_whole_fractal_argand_clock.png)
+![Figure 3B: High-resolution smooth degree-2 rational Julia set paired with the 4-level 6-fold self-similar fractal mounted inside the 12-hour to 72-unit Argand clock showing 12 (72) and 6 (36)](diagrams/fig14a_fractal_bridge_highres_clock.png)
 
-> **How to Read Figure 3B (Mounting the Whole Fractal Inside the Full `12 : 72` Argand Clock):**
+> **How to Read Figure 3B (High-Resolution Upgrade & First Clock Mount):**
+> - **Left Panel (Smooth High-Resolution Julia Web):** Re-renders $`R_\varepsilon(z) = \frac{z^2 - 9 + \varepsilon}{z^2 - z - 6}`$ at full Retina resolution, sharpening the intricate fractal boundary threading cleanly around both active poles ($`z = -2`$ and $`z = 3`$).
+> - **Right Panel (4-Level Fractal Inside the Dual-Scale Clock):** Expands Figure 3A's 3-level packing to 4 full generations (`400` nested circles + `2,401` fourth-level seeds) and seats it directly inside the `12 : 72` Argand clock — pairing outer hours `1`–`12` with inner badges `6`–`72` and highlighting **`12 (72)`** at the north lobe and **`6 (36)`** at the south lobe.
+
+### Figure 3C — Complete Fraction Clock Atlas: Whole Fractal Inside the Full `12 : 72` Argand Clock (All 12 Outer/Inner Fractions `1/6` through `12/72`)
+
+![Figure 3C: Complete 4-level 6-fold self-similar circle fractal and degree-2 rational Julia backdrop mounted directly inside the full 12-hour to 72-unit Argand clock showing every outer/inner fraction from 1/6 through 12/72 and highlighting 6/36 and 12/72](diagrams/fig14b_whole_fractal_argand_clock.png)
+
+> **How to Read Figure 3C (Mounting the Whole Fractal Inside the Full `12 : 72` Argand Clock):**
 > - **Left Panel (Whole 4-Level Fractal Inside the Complete `12 : 72` Clock):** Places the entire 4-generation self-similar 6-fold circle fractal (`1 + 7 + 49 + 343 = 400` nested circles plus `2,401` fourth-generation points) over a subtle degree-2 Julia web backdrop directly inside the full dual-scale Argand clock. Every single hour of the outer 12-hour scale (`1` through `12`) appears paired with its exact $`6\times`$ inner partner (`6` through `72`) as an explicit fraction **`h / 6h = 1/6`** — highlighting **`6/36`** at 6 o'clock (south lobe) and **`12/72`** at 12 o'clock (north lobe), together with the 4 octant fractions (`1.5/9`, `4.5/27`, `7.5/45`, `10.5/63`), all 48 quarter-ticks, and the red `1.5/9` (`f(0) = 3/2`) radius vector.
 > - **Right Panel (Full 12-Hour Lock & Exact Fractal Scaling Law):** Every even hour (`12/72`, `2/12`, `4/24`, **`6/36`**, `8/48`, `10/60`) marks the exact tangent contact point of one of the six primary fractal lobes (each of radius $`R/3`$, scale `4 : 24`), while every odd hour (`1/6`, `3/18`, `5/30`, `7/42`, `9/54`, `11/66`) aligns with the tangent seam between neighboring lobes. The central circle of radius $`R/3`$ mirrors Page 2's inner loop and repeats the entire 7-disk clock recursively at scales $`R/3, R/9, R/27, R/81`$, yielding the exact self-similar Hausdorff dimension:
 
@@ -358,7 +366,7 @@ D \;=\; \frac{\ln 7}{\ln 3} \;\approx\; 1.77124 \qquad \left(\text{7 sub-clocks 
 
 ## 5. Direct Connection to the SVH Beal Conjecture Program
 
-Viewing Figures 1A–1D, 2, 3, and 3B alongside our 12-stage Beal Conjecture curriculum reveals a direct, continuous mathematical line:
+Viewing Figures 1A–1D, 2, and 3A–3C alongside our 12-stage Beal Conjecture curriculum reveals a direct, continuous mathematical line:
 
 1. **Stage 0 ([Mandelbrot Iteration & Boundary Funnels](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md#stage-0--the-spark-mandelbrot-iteration-z_n1--z_n2--c--the-boundary-funnel)):** Treating an algebraic formula as an iterated map in $`\mathbb{C}`$ whose derivative $`\lvert f'(z)\rvert`$ separates attracting funnels from escaping orbits.
 2. **Stage 1 ([Eisenstein Integers](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md#stage-1--eisenstein-integers-mathbbzomega--factoring-intuition), $`\mathbb{Z}[\omega]`$):** Using the exact **6-fold rotational symmetry** of the unit circle (the same `6 : 1` ratio linking the outer `12` clock to the inner `72` wheel) to factor cubes $`A^3 + B^3 = (A + B)(A + \omega B)(A + \omega^2 B)`$ and close the cubic slice $`(3, 3, 3)`$.

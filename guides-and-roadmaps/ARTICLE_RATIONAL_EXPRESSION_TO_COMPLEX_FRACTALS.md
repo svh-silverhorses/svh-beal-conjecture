@@ -244,21 +244,27 @@ Now **both** poles ($`z = -2`$ and $`z = 3`$) are active simultaneously. Under r
 
 The second route stays inside pure conformal circle geometry. Because Möbius transformations send circles to circles without distorting angles, pairing $`f(z)`$ with a second circle-preserving generator — such as inversions or the exact 6-fold and 12-fold rotational symmetries encoded in the `12 : 72` clock — forms a multi-generator **Kleinian / Schottky circle family**. Applying those generators repeatedly packs shrunken, tangent copies of the seed circle inside and around itself indefinitely, building self-similar **Apollonian-type circle constellations** whose limit set is fractal (Figure 3, Right). In that light, the single graduated circle drawn on Pages 1 and 2 is the geometric seed of the entire constellation.
 
-### Figure 3 — Two Exact Fractal Extensions: Degree-2 Perturbed Julia Set & Self-Similar 6-Fold Circle Packings
+### Figure 3A — Original Fractal Bridge: Degree-2 Perturbed Julia Set & Clean 3-Level 6-Fold Circle Packing
 
-![Figure 3: Two routes from a simple rational map on a circle to fractal geometry — degree-2 perturbed Julia set and self-similar 6-fold circle packings](diagrams/fig14_rational_map_to_fractal_bridge.png)
+![Figure 3A: Original two-route fractal bridge — degree-2 perturbed rational Julia set and clean 3-level nested 6-fold self-similar circle packing](diagrams/fig14_rational_map_to_fractal_bridge.png)
 
-> *Figure 3 shows both fractal conclusions side by side: a real numerically computed degree-2 Julia set for $`R_\varepsilon(z) = \frac{z^2 - 9 + \varepsilon}{z^2 - z - 6}`$ at $`\varepsilon = -6.25 + 0.75i`$ (period-7 attracting cycle, two active poles) alongside a recursive 6-fold self-similar circle packing mirroring the `12 : 72` wheel.*
+> *Figure 3A preserves the original two-route fractal diagram side by side: the degree-2 Julia landscape for $`R_\varepsilon(z) = \frac{z^2 - 9 + \varepsilon}{z^2 - z - 6}`$ at $`\varepsilon = -6.25 + 0.75i`$ alongside the clean bare 3-level 6-fold circle packing mirroring the `12 : 72` wheel.*
+
+### Figure 3B — High-Resolution Julia Set & 4-Level Fractal Seated on the `12 : 72` Argand Clock
+
+![Figure 3B: High-resolution smooth degree-2 rational Julia set paired with the 4-level 6-fold self-similar fractal mounted inside the 12-hour to 72-unit Argand clock showing 12 (72) and 6 (36)](diagrams/fig14a_fractal_bridge_highres_clock.png)
+
+> *Figure 3B upgrades the degree-2 Julia web to smooth Retina resolution on the left while seating the expanded 4-level 6-fold fractal directly inside the dual-scale `12 : 72` Argand clock (`12 (72)` at the north lobe, `6 (36)` at the south lobe) on the right.*
 
 ### Putting the Whole Fractal Inside the Full `12 : 72` Argand Clock
 
 Mounting the complete 4-level 6-fold circle fractal (`1 + 7 + 49 + 343 = 400` nested circles and `2,401` fourth-generation points, over a subtle degree-2 Julia web backdrop) directly inside the full `12`-hour : `72`-unit Argand clock reveals how tightly the geometry locks onto the notebook's fractions. Every single hour of the outer 12-hour scale pairs with its $`6\times`$ inner partner as an exact fraction **`h / 6h = 1/6`** — `1/6, 2/12, 3/18, 4/24, 5/30, 6/36, 7/42, 8/48, 9/54, 10/60, 11/66, 12/72` — while the six primary fractal lobes (radius $`R/3`$, scale `4 : 24`) touch the rim cleanly at every **even hour** (`12/72`, `2/12`, `4/24`, **`6/36`**, `8/48`, `10/60`) and the tangent seams align with every **odd hour** (`1/6`, `3/18`, `5/30`, `7/42`, `9/54`, `11/66`). Meanwhile, the central $`R/3`$ disk mirrors Page 2's inner loop and repeats the entire 7-disk clock recursively at every scale ($`R/3, R/9, R/27, R/81`$), giving exact Hausdorff dimension $`D = \frac{\ln 7}{\ln 3} \approx 1.7712`$.
 
-### Figure 3B — The Whole Fractal Inside the Full `12 : 72` Argand Clock (Outer 12h ↔ Inner 72)
+### Figure 3C — Complete Fraction Clock Atlas: Whole Fractal Inside the Full `12 : 72` Argand Clock (Outer 12h ↔ Inner 72)
 
-![Figure 3B: Complete 4-level 6-fold self-similar circle fractal and degree-2 rational Julia backdrop mounted directly inside the full 12-hour to 72-unit Argand clock showing every outer/inner fraction from 1/6 through 12/72 and highlighting 6/36 and 12/72](diagrams/fig14b_whole_fractal_argand_clock.png)
+![Figure 3C: Complete 4-level 6-fold self-similar circle fractal and degree-2 rational Julia backdrop mounted directly inside the full 12-hour to 72-unit Argand clock showing every outer/inner fraction from 1/6 through 12/72 and highlighting 6/36 and 12/72](diagrams/fig14b_whole_fractal_argand_clock.png)
 
-> *Figure 3B unites all 12 outer/inner fractions (`1/6` through `12/72`, explicitly highlighting **`6/36`** at the south lobe and **`12/72`** at the north lobe), the 4 octant fractions, all 48 quarter-ticks, the `1.5/9` vector, and the complete 4-level fractal ($`D \approx 1.7712`$) directly inside the Argand clock — while preserving Figures 1C, 2, and 3 intact.*
+> *Figure 3C unites all 12 outer/inner fractions (`1/6` through `12/72`, explicitly highlighting **`6/36`** at the south lobe and **`12/72`** at the north lobe), the 4 octant fractions, all 48 quarter-ticks, the `1.5/9` vector, and the complete 4-level fractal ($`D \approx 1.7712`$) directly inside the Argand clock — while preserving Figures 1C, 2, 3A, and 3B intact.*
 
 ---
 
