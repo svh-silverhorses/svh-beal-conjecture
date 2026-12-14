@@ -15,8 +15,8 @@
 | :--- | :--- | :--- |
 | $`\mathbb{C}`$ / $`\widehat{\mathbb{C}}`$ | "complex plane" / "extended complex plane" | 2D numbers $`z = a + bi`$ (and with $`\infty`$ added, the Riemann sphere) |
 | $`f(z) = \frac{z + 3}{z + 2}`$ | "Möbius map $`f`$ of $`z`$" | A circle-preserving rational function on $`\widehat{\mathbb{C}}`$ |
-| $`\Delta h,\; \Delta n,\; \Delta z`$ | "incremental step (delta)" | A finite step increase added to a clock mark, inner count, or input $`z`$ |
-| $`\Delta f = f(z+\Delta z) - f(z)`$ | "incremental change in $`f`$" | How much the output moves when the input steps forward by $`\Delta z`$ |
+| $`\Delta h,\; \Delta n,\; h,\; \Delta z`$ | "incremental step (delta / $`h`$)" | A finite step increase added to a clock mark, inner count, or input $`x`$ / $`z`$ |
+| $`\lim_{h \to 0}\frac{f(x+h)-f(x)}{h}`$ | "limit definition of the derivative" | Exact instantaneous slope found by canceling the $`0/0`$ factor $`h`$ and letting $`h \to 0`$ |
 | $`\lvert z \rvert`$ | "modulus (radius) of $`z`$" | Distance from the origin $`0`$ in the complex plane ($`\sqrt{a^2 + b^2}`$) |
 | $`\mathrm{Re}(w)`$ | "real part of $`w`$" | Horizontal ($`x`$-axis) coordinate of the output point $`w = f(z)`$ |
 | $`f'(z)`$ | "derivative of $`f`$ at $`z`$" | Instantaneous rate $`\Delta f / \Delta z`$ as $`\Delta z \to 0`$: $`\lvert f'\rvert < 1`$ attracts; $`> 1`$ repels |
@@ -161,7 +161,67 @@ To see exactly what is happening as you step around the wheel and feed values in
 
    Notice the clear geometric pattern: because the denominator $`(z + 2)(z + \Delta z + 2)`$ grows quadratically with $`z`$, **each equal step $`\Delta z`$ produces a smaller and smaller drop $`\Delta f`$**, smoothly compressing the gap $`\frac{1}{z + 2} \to 0`$ so $`f(z)`$ approaches $`1`$ without ever crossing it.
 
-### 3.4 Exact Circle-to-Circle Action of $`f(z)`$ as Radius $`R`$ Increases by $`\Delta R`$
+### 3.4 The Limit Definition of the Derivative for $`f(x) = \frac{x + 3}{x + 2}`$ (Step by Step)
+
+Replacing the step symbol $`\Delta x`$ with the classic Calculus 1 letter $`h`$ turns the average rate of change $`\frac{\Delta f}{\Delta x}`$ into the **limit definition of the derivative**:
+
+```math
+f'(x) \;=\; \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}.
+```
+
+Geometrically, $`\frac{f(x + h) - f(x)}{h}`$ is the slope of the secant line connecting $`(x, f(x))`$ to a nearby point $`(x + h, f(x + h))`$. Plugging $`h = 0`$ directly gives $`\frac{0}{0}`$ (indeterminate) — the **exact same removable-hole obstacle** you solved on Page 1 when canceling $`(x - 3)`$ from $`\frac{x^2 - 9}{x^2 - x - 6}`$. Watch how pure algebra cancels $`h`$ in five clean steps:
+
+1. **Substitute $`x + h`$ into the reduced form $`f(x) = \frac{x + 3}{x + 2} = 1 + \frac{1}{x + 2}`$:**
+
+```math
+f(x + h) = 1 + \frac{1}{x + h + 2}, \qquad f(x) = 1 + \frac{1}{x + 2}.
+```
+
+2. **Subtract $`f(x + h) - f(x)`$ (the constant $`1`$ cancels immediately):**
+
+```math
+f(x + h) - f(x) = \left(1 + \frac{1}{x + h + 2}\right) - \left(1 + \frac{1}{x + 2}\right) = \frac{1}{x + h + 2} - \frac{1}{x + 2}.
+```
+
+3. **Combine over the common denominator $`(x + 2)(x + h + 2)`$:**
+
+```math
+f(x + h) - f(x) = \frac{(x + 2) - (x + h + 2)}{(x + 2)(x + h + 2)} = \frac{-h}{(x + 2)(x + h + 2)}.
+```
+
+4. **Divide by $`h`$ and cancel the common factor $`h`$ (valid for every $`h \ne 0`$):**
+
+```math
+\frac{f(x + h) - f(x)}{h} = \frac{-h}{h\,(x + 2)(x + h + 2)} = \frac{-1}{(x + 2)(x + h + 2)} \qquad (h \ne 0).
+```
+
+5. **Let the step shrink to zero ($`h \to 0`$) now that the $`0/0`$ hole is removed:**
+
+```math
+f'(x) = \lim_{h \to 0} \frac{-1}{(x + 2)(x + h + 2)} = \frac{-1}{(x + 2)(x + 0 + 2)} = \frac{-1}{(x + 2)^2}.
+```
+
+#### Watching $`h \to 0`$ Numerically at the Origin $`x = 0`$ (Where $`f(0) = 1.5`$)
+
+Evaluating the exact derivative at $`x = 0`$ gives $`f'(0) = \frac{-1}{(0 + 2)^2} = -\frac{1}{4} = -0.25`$ — whose magnitude **`0.25`** matches the exact quarter-tick increment marked on Figure 1A and Figure 1B. Stepping $`h`$ down toward $`0`$ shows the secant slope converging cleanly onto $`-0.25`$:
+
+| Step Size $`h`$ | Output $`f(0 + h) = 1 + \frac{1}{2 + h}`$ | Increment $`\Delta f = f(h) - 1.5`$ | Secant Slope $`\frac{f(h) - f(0)}{h} = \frac{-1}{2(2 + h)}`$ |
+| :---: | :---: | :---: | :---: |
+| $`1.00`$ | $`1.33333`$ | $`-0.16667`$ | $`-0.16667`$ |
+| $`0.50`$ | $`1.40000`$ | $`-0.10000`$ | $`-0.20000`$ |
+| $`0.25`$ | $`1.44444`$ | $`-0.05556`$ | $`-0.22222`$ |
+| $`0.10`$ | $`1.47619`$ | $`-0.02381`$ | $`-0.23810`$ |
+| $`0.01`$ | $`1.49751`$ | $`-0.00249`$ | $`-0.24876`$ |
+| $`h \to 0`$ | $`\longrightarrow 1.50000`$ | $`\longrightarrow 0`$ | **$`f'(0) = -0.25000`$** |
+
+#### Why This Limit Definition Matters on the Complex Plane
+
+Because steps 1–5 use purely algebraic identities, the exact same derivation works when $`h \in \mathbb{C}`$ approaches $`0`$ from **any direction in the 2D complex plane** (making $`f(z)`$ holomorphic everywhere except the pole $`z = -2`$). Geometrically, the modulus $`\lvert f'(z)\rvert = \frac{1}{\lvert z + 2\rvert^2}`$ tells you the exact **local circle-scaling factor** at $`z`$:
+- Around $`z = 0`$, tiny circles shrink by $`\lvert f'(0)\rvert = 0.25`$ (fourfold contraction in radius).
+- Around the attracting fixed point $`z_+ \approx 1.3028`$, tiny circles shrink by $`\lvert f'(z_+)\rvert \approx 0.0917 < 1`$ every iteration — proving rigorously why the nested orbits contract toward $`z_+`$.
+- Near the pole $`z = -2`$, $`\lvert f'(z)\rvert \to \infty`$, stretching circles arbitrarily wide (and unrolling $`\lvert z\rvert = 2`$ into a straight line).
+
+### 3.5 Exact Circle-to-Circle Action of $`f(z)`$ as Radius $`R`$ Increases by $`\Delta R`$
 
 - **$`\lvert z\rvert = 1`$ (unit circle):** Maps to the circle centered at $`\frac{5}{3} \approx 1.667`$ with radius $`\frac{1}{3}`$ (real diameter $`[\frac{4}{3}, 2]`$).
 - **$`\lvert z\rvert = 2`$ (passes through the pole $`z = -2`$):** Unrolls into the **exact vertical straight line** $`\mathrm{Re}(w) = 1.25`$, passing through $`f(2) = 1.25`$ and $`f(2i) = 1.25 - 0.25i`$.
