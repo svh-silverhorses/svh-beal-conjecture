@@ -6,11 +6,14 @@
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)
 **Date:** December 14, 2026
 **MSC 2020:** Primary `11D41`, `11Y50`; Secondary `11F80`, `11G05`, `11G30`, `33C20`, `68V15`
-**Formal LaTeX Submission Package:** [AMS `amsart` Manuscript (`main.tex`)](main.tex) · [AMS Cover Letter](COVER_LETTER_AMS_MCOM.md) · [Ready-to-Upload Tarball (`SVH_AMS_Consolidated_Submission.tar.gz`)](SVH_AMS_Consolidated_Submission.tar.gz)
+**Formal LaTeX Submission Packages:**
+- **Text-Only Classic `amsart`:** [Manuscript (`main.tex`)](main.tex) · [Upload Tarball (`SVH_AMS_Consolidated_Submission.tar.gz`)](SVH_AMS_Consolidated_Submission.tar.gz)
+- **Illustrated `amsart` (5 `\includegraphics` Figures):** [Illustrated LaTeX (`main_illustrated.tex`)](main_illustrated.tex) · [Illustrated Upload Tarball (`SVH_AMS_Consolidated_Submission_Illustrated.tar.gz`)](SVH_AMS_Consolidated_Submission_Illustrated.tar.gz)
+- **Cover Letter:** [AMS *Mathematics of Computation* Cover Letter](COVER_LETTER_AMS_MCOM.md)
 **Companion Guides & Archive:** [High School Algebra + Calculus Guide](../../guides-and-roadmaps/ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md) · [12-Stage Master Study Notes](../../guides-and-roadmaps/ALGEBRAIC_JOURNEY_MASTER_NOTES.md) · [Mathlib4 & arXiv Roadmap](../../guides-and-roadmaps/MATHLIB_ARXIV_ROADMAP.md) · [Fractal Bridge Article](../../guides-and-roadmaps/ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md)
 **Public Verification & Priority:** `https://github.com/svh-silverhorses/svh-beal-conjecture` (`65/65` CI-green Lean 4 theorems) · Zenodo DOI `10.5281/zenodo.25140123` · DigiCert RFC 3161 TSA (`Dec 13 17:11:11 2026 GMT`)
 
-> **Edition Note:** The referee-ready AMS journal file [main.tex](main.tex) preserves strict plain `amsart` typography with zero decorative elements for *Mathematics of Computation* / arXiv editorial pipelines. This illustrated companion presents the exact same theorems, proofs, tables, and Lean 4 kernel anchors paired with our Quick Symbol Guide and five high-resolution research diagrams for readers on GitHub and Google Drive.
+> **Edition Note:** Two formal `amsart` LaTeX editions are provided in this folder: the strictly text-only journal file [main.tex](main.tex) and the figure-embedded academic LaTeX file [main_illustrated.tex](main_illustrated.tex) (standard `\includegraphics` figures in `figures/`, bundled in `SVH_AMS_Consolidated_Submission_Illustrated.tar.gz`). This Markdown companion presents the exact same theorems, proofs, tables, and Lean 4 kernel anchors paired with our Quick Symbol Guide and five high-resolution research diagrams for readers on GitHub and Google Drive.
 
 ---
 
