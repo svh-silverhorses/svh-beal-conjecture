@@ -24,7 +24,7 @@ A^x + B^y = C^z, \qquad x, y, z \ge 3, \qquad \gcd(A, B, C) = 1.
 
 ![SVH Beal Conjecture Visual Blueprint](guides-and-roadmaps/diagrams/fig12_stage11_12_mathlib_roadmap_two_doors.png)
 
-> *Full 18-figure Visual Lesson Atlas (`fig00`–`fig14`, including `fig02b` Equation 4.5 and clean digital notebook figures `fig13a`–`fig13b`) is embedded throughout [`ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md), [`ALGEBRAIC_JOURNEY_MASTER_NOTES.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_MASTER_NOTES.md), [`FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md`](guides-and-roadmaps/FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md), and [`MATHLIB_ARXIV_ROADMAP.md`](guides-and-roadmaps/MATHLIB_ARXIV_ROADMAP.md).*
+> *Full 19-figure Visual Lesson Atlas (`fig00`–`fig14`, including `fig02b` Equation 4.5 and clean digital notebook & output figures `fig13a`–`fig13c`) is embedded throughout [`ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md), [`ALGEBRAIC_JOURNEY_MASTER_NOTES.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_MASTER_NOTES.md), [`FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md`](guides-and-roadmaps/FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md), and [`MATHLIB_ARXIV_ROADMAP.md`](guides-and-roadmaps/MATHLIB_ARXIV_ROADMAP.md).*
 
 ## Honest Verification Scope
 
@@ -79,7 +79,7 @@ svh-beal-conjecture/
 │   ├── ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md      # High school algebra + calculus breakdown of every stage
 │   ├── ALGEBRAIC_JOURNEY_MASTER_NOTES.md              # Complete 12-stage study notes & solving process
 │   ├── MATHLIB_ARXIV_ROADMAP.md                       # From Polynomial.flt_catalan to Z: Mathlib4 & arXiv roadmap
-│   └── diagrams/                                      # 18 bespoke Retina lesson & notebook diagrams (fig00-fig14)
+│   └── diagrams/                                      # 19 bespoke Retina lesson & notebook diagrams (fig00-fig14)
 └── interactive-3d-visualizers/
     ├── beal_proof_collision_3d.html                   # Offline 9-chamber 3D Proof-Collision & Gate-Breaker engine
     ├── beal_20_approaches_dashboard.html              # Interactive 20-Approach DB & Gen-8 Mesh Observatory
