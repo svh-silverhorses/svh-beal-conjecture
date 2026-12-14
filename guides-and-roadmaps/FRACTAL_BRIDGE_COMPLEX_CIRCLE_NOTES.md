@@ -81,7 +81,43 @@ Promoting the real variable $`x`$ to a complex variable $`z \in \Phi = \mathbb{C
 f(z) = \frac{z + 3}{z + 2} = 1 + \frac{1}{z + 2} \qquad (\text{on } \Phi:\; f(-2) = \infty,\; f(\infty) = 1;\; z = 3 \text{ removable hole of } R).
 ```
 
-### 2.2 The Geometric Bridge: Why the Graduated Argand Circle Connects Algebra to Complex Dynamics
+### 2.2 Intuition Behind the Auxiliary Quadratic Checks on Page 1
+
+At first glance, the two extra quadratic factorizations written below the main fraction on Figure 1A — $`x^2 - 5x - 14 = (x - 7)(x + 2)`$ and $`x^2 - x - 6 = (x - 3)(x + 2)`$ — might look like routine scratch work. In reality, they record a clean four-layer algebraic intuition that explains both **how** the author corrected an early factoring slip and **why** the surviving pole $`z = -2`$ locks everything on the page together:
+
+1. **Catching the "Common-Factor Trap" (Why the Author Paused):**
+   On the top line of Page 1, the first quick attempt to factor the denominator pulled $`x`$ out of the entire trinomial, writing $`x(x - 1 - 6)`$. Expanding that back gives $`x^2 - 7x \ne x^2 - x - 6`$ because you cannot pull $`x`$ out of a nonzero constant term ($`-6`$). Stopping to write $`ax^2 + bx + c`$ underneath — with explicit arrows labeling $`b`$ as **"to add"** and $`c`$ as **"multiply to"** — resets the factoring rule cleanly before canceling anything.
+2. **Vieta's Sign Compass (How Signs Instantly Narrow the Search):**
+   Lining up $`(x + p)(x + q) = x^2 + (p + q)x + pq`$ under $`x^2 + bx + c`$ ($`a = 1`$) gives two immediate structural clues:
+   - Because the constant term $`c`$ is **negative** in both quadratics ($`-14 < 0`$ and $`-6 < 0`$), the two integers $`p`$ and $`q`$ **must have opposite signs** (one negative, one positive).
+   - Because the linear coefficient $`b`$ is also **negative** ($`-5 < 0`$ and $`-1 < 0`$), the **negative integer must be larger in magnitude** than the positive integer. Therefore $`\lvert b\rvert`$ measures the exact **gap** between their sizes, while $`\lvert c\rvert`$ fixes their **product**.
+3. **Calibration Before Execution — The One-Parameter Pole-Anchor Family $`(x - r)(x + 2)`$:**
+   Both checks sit inside the exact same one-parameter family of monic quadratics anchored at the shared linear factor $`(x + 2)`$:
+
+```math
+(x - r)(x + 2) \;=\; x^2 - (r - 2)x - 2r.
+```
+
+   - **Check 1 ($`r = 7`$):** Plugging in $`r = 7`$ produces $`b = -(7 - 2) = -5`$ and $`c = -2(7) = -14`$, giving $`x^2 - 5x - 14 = (x - 7)(x + 2)`$. Because the gap $`7 - 2 = 5`$ and product $`7 \times 2 = 14`$ jump out immediately, running Check 1 first calibrates the exact opposite-sign Vieta reflex.
+   - **Check 2 ($`r = 3`$):** Applying the exact same pattern to the tighter gap $`3 - 2 = 1`$ and product $`3 \times 2 = 6`$ immediately yields $`x^2 - x - 6 = (x - 3)(x + 2)`$, exposing the matching $`(x - 3)`$ factor to cancel against $`x^2 - 9 = (x - 3)(x + 3)`$.
+4. **The Hidden Euclidean GCD Proof Isolating the Pole $`z = -2`$:**
+   Subtracting the two quadratics eliminates $`x^2`$ on the spot:
+
+```math
+(x^2 - x - 6) - (x^2 - 5x - 14) \;=\; 4x + 8 \;=\; 4(x + 2).
+```
+
+   That single subtraction certifies $`\gcd(x^2 - 5x - 14,\; x^2 - x - 6) = (x + 2)`$: geometrically, both parabolas cross the $`x`$-axis together strictly at the **shared pole anchor $`x = -2`$** (and nowhere else), proving that $`(x + 2)`$ is the invariant factor that survives cancellation and drives the Möbius inversion $`f(z) = 1 + \frac{1}{z + 2}`$ on $`\Phi`$. Even the odd octant multipliers around the `12 : 72` Argand clock ($`1\times, 3\times, 5\times, 7\times`$ of `1.5 / 9` → `1.5/9`, `4.5/27`, `7.5/45`, `10.5/63`) echo $`r = 3`$, $`\lvert b\rvert = 5`$, and $`r = 7`$, while the Vieta sum-and-product instinct itself scales directly to Stage 1's Eisenstein cubic split $`A^3 + B^3 = (A + B)(A + \omega B)(A + \omega^2 B)`$ ($`1 + \omega + \omega^2 = 0`$).
+
+### Figure 1D — Intuition Behind Page 1's Auxiliary Quadratic Checks (Vieta's Sign Compass & Pole Anchor $`x = -2`$)
+
+![Figure 1D: Intuition behind Page 1's auxiliary quadratic checks showing twin parabolas x^2 - 5x - 14 and x^2 - x - 6 intersecting strictly at the shared pole anchor x = -2, Vieta's sign compass, the 1-parameter family (x - r)(x + 2), Euclidean GCD subtraction 4(x + 2), and bridge to Stage 1 Eisenstein factoring](diagrams/fig13d_auxiliary_quadratic_intuition.png)
+
+> **How to Read Figure 1D (Why the Two Auxiliary Checks Matter):**
+> - **Left Panel (Twin-Parabola Intersection at $`x = -2`$):** Plotting both checks on one coordinate plane makes the structural link unmistakable: the blue calibration curve $`y = x^2 - 5x - 14`$ (roots $`-2`$ and $`7`$) and the teal target curve $`y = x^2 - x - 6`$ (roots $`-2`$ and $`3`$) cross the horizontal axis together strictly at the red **shared pole anchor $`x = -2`$**, visually isolating $`(x + 2)`$ while $`r = 3`$ marks the hollow removable hole.
+> - **Right Panel (Four-Layer Intuition):** Walks cleanly from Vieta's opposite-sign gap rule (`c < 0` forces opposite signs; `b < 0` makes the negative root larger), through the shared-pole family $`(x - r)(x + 2)`$ and the Euclidean GCD difference $`4(x + 2)`$, straight to the odd octant echoes on the `12 : 72` wheel and Stage 1 cubic factoring over $`\mathbb{Z}[\omega]`$.
+
+### 2.3 The Geometric Bridge: Why the Graduated Argand Circle Connects Algebra to Complex Dynamics
 
 Written as $`f(z) = 1 + \frac{1}{z + 2}`$, every algebraic symbol corresponds to an exact geometric motion on the 2D complex number plane:
 
@@ -91,7 +127,7 @@ Written as $`f(z) = 1 + \frac{1}{z + 2}`$, every algebraic symbol corresponds to
 
 Because translations and inversions are **conformal** (they preserve local angles) and map **generalized circles** (ordinary circles or straight lines) to generalized circles, a circle on the Argand plane is the natural geometric canvas for $`f(z)`$. Placing the dual-scale `12 : 72` wheel beside the factoring — complete with quarter-hour steps ($`\Delta h = 0.25`$), the clockwise inner spiral loop, and the `1.5 / 9` radius vector — physically draws the bridge between algebra and complex geometry: the circle serves as the **seed object** whose radii, angular steps, and marked outputs ($`f(0) = 1.5`$, $`f(2) = 1.25`$, $`f(-1) = 2`$, $`f(-1.5) = 3`$) track how $`f(z)`$ bends, contracts, and nests circles across $`\Phi`$.
 
-### 2.3 Core Conclusions: Two Exact Routes from This Bridge to Fractal Geometry
+### 2.4 Core Conclusions: Two Exact Routes from This Bridge to Fractal Geometry
 
 Treating the formula dynamically as a map acting repeatedly on $`\Phi`$ leads to two complementary fractal conclusions (visualized quantitatively in Section 4 and Figure 3):
 
@@ -281,16 +317,53 @@ Starting from $`z_0 = 0`$, look at how each iterative jump $`\Delta_n = z_{n+1} 
 
 Because a single degree-1 Möbius map has smooth attracting and repelling dynamics on its own, **two classical extensions** turn this notebook setup into genuine fractal geometry:
 
-### Figure 3 — Two Exact Fractal Extensions: Degree-2 Perturbed Julia Set & Self-Similar 6-Fold Circle Packings
+### Figure 3 — Two Exact Fractal Extensions Mounted onto the Complex Plane and the `12 : 72` Argand Clock
 
-![Figure 3: Two routes from a simple rational map on a circle to fractal geometry — degree-2 perturbed Julia set and self-similar 6-fold circle packings](diagrams/fig14_rational_map_to_fractal_bridge.png)
+![Figure 3: Two routes from a simple rational map on a circle to fractal geometry — high-resolution degree-2 perturbed rational Julia set and the whole 4-level 6-fold fractal seated inside the complete 12 to 72 Argand clock](diagrams/fig14_rational_map_to_fractal_bridge.png)
 
 > **How to Read Figure 3 (How the Notebook Page Generates True Fractals):**
-> - **Left Panel (Route 1 — Degree-2 Perturbed Rational Julia Set):** Before canceling $`(z - 3)`$, the original expression on Figure 1A has degree $`2`$: $`\frac{z^2 - 9}{z^2 - z - 6}`$. Adding a complex perturbation $`\varepsilon`$ that breaks exact cancellation restores genuine degree-2 rational dynamics:
+> - **Left Panel (Route 1 — High-Resolution Degree-2 Perturbed Rational Julia Set):** Before canceling $`(z - 3)`$, the original expression on Figure 1A has degree $`2`$: $`\frac{z^2 - 9}{z^2 - z - 6}`$. Adding a complex perturbation $`\varepsilon`$ that breaks exact cancellation restores genuine degree-2 rational dynamics:
 >   $`R_\varepsilon(z) = \frac{z^2 - 9 + \varepsilon}{z^2 - z - 6}`$.
->   The left panel plots the real numerically computed iteration landscape of $`R_\varepsilon(z)`$ (shown at $`\varepsilon = -6.25 + 0.75i`$, which produces a period-7 attracting cycle). Color bands track how many steps each complex starting point takes to approach the cycle; the dark and crimson web separating the bright circular basins is the **fractal Julia set**, where the two poles $`z = -2`$ and $`z = 3`$ endlessly fold preimages back onto themselves at every scale.
-> - **Right Panel (Route 2 — Self-Similar Circle Constellations):** Because Möbius transformations preserve circles conformally, combining $`f(z)`$ with a second circle-preserving generator (such as the 6-fold / 12-hour rotational symmetries and reflections encoded in the `12 : 72` wheel) produces a **Kleinian / Schottky circle family**. Repeating those circle maps generates a nested, self-similar packing of circles inside circles — directly echoing the clockwise inner loop in Figure 1B.
+>   The left panel renders the exact Retina-resolution iteration landscape of $`R_\varepsilon(z)`$ at $`\varepsilon = -6.25 + 0.75i`$ (period-7 attracting cycle). Color bands track how rapidly each complex starting point converges into the cycle; the dark navy filaments weaving around both active poles ($`z = -2`$ and $`z = 3`$) form the **fractal Julia set**, where preimages fold back onto themselves at every scale.
+> - **Right Panel (Route 2 — Whole 4-Level Fractal Inside the `12 : 72` Argand Clock):** Seats the complete 4-generation 6-fold circle fractal (`400` nested circles) directly inside the full `12`-hour : `72`-unit Argand clock (`1..12` outer ↔ `6..72` inner), locking the six outer fractal lobes directly onto **`12 (72)`**, `2 (12)`, `4 (24)`, **`6 (36)`**, `8 (48)`, and `10 (60)` while the central $`R/3`$ sub-clock mirrors Page 2's inner loop.
 > - **Bottom Navy Bridge (Direct Ancestor of the SVH Beal Program):** Every foundational idea in Stages 0 through 2 of our Beal Conjecture journey appears here in seed form.
+
+### 4.2 Mounting the Whole Fractal Inside the Full 12-Hour : 72-Unit Argand Clock
+
+Placing the entire recursive fractal directly inside the complete `12 : 72` Argand clock reveals an exact geometric lock between the **outer 12-hour scale (`1` through `12`)**, the **inner 72-unit scale (`6` through `72`, via $`n = 6h`$)**, and the **6-fold hexagonal circle fractal** (1 central disk of radius $`R/3`$ surrounded by 6 tangent outer lobes of radius $`R/3`$, repeated self-similarly at $`R/9`$, $`R/27`$, and $`R/81`$):
+
+- **Exact Similarity Dimension:** Because each generation replaces every circle with $`7`$ non-overlapping sub-circles scaled by factor $`\frac{1}{3}`$ (`1` central + `6` outer lobes), the limit set has exact Hausdorff / similarity dimension
+
+```math
+D \;=\; \frac{\ln 7}{\ln 3} \;\approx\; 1.77124,
+```
+
+  growing through `7` sub-clocks at Generation 1 ($`R/3`$, miniature scale `4 : 24`), `49` at Generation 2 ($`R/9`$, scale `4/3 : 8`), `343` at Generation 3 ($`R/27`$), and `2,401` fractal seeds at Generation 4 ($`R/81`$).
+- **Even Hours Anchor the 6 Fractal Lobes (e.g., `6` & `36`, `12` & `72`):** Aligning the fractal symmetrically along the vertical imaginary spine places Lobe 1 flush against **`12 / 72`** (north) and Lobe 4 flush against **`6 / 36`** (south), with the remaining four outer lobes touching **`2 / 12`**, **`4 / 24`**, **`8 / 48`**, and **`10 / 60`** — one complete $`60^\circ`$ sub-clock every `2` outer hours (`12` inner units).
+- **Odd Hours Mark the 6 Tangent Seams:** The six narrow cusp seams separating adjacent lobes point straight to **`1 / 6`**, **`3 / 18`** (east Real axis and removable hole $`x = 3`$), **`5 / 30`**, **`7 / 42`**, **`9 / 54`** (west Real axis and numerator constant $`9`$), and **`11 / 66`**.
+
+| Outer 12-Hour Scale ($`h`$) | Inner 72-Unit Scale ($`6h`$) | Clockwise Angle | Role in the Whole Argand-Clock Fractal |
+| :---: | :---: | :---: | :--- |
+| **`1`** | **`6`** | $`30^\circ`$ | Tangent seam 1 (and asymptote $`f(\infty) = 1`$) |
+| **`2`** | **`12`** | $`60^\circ`$ | **Lobe 2 rim contact** (and $`f(-1) = 2`$) |
+| **`3`** | **`18`** | $`90^\circ`$ | Tangent seam 2 • East Real axis • removable hole $`x = 3`$ ($`f(-1.5) = 3`$) |
+| **`4`** | **`24`** | $`120^\circ`$ | **Lobe 3 rim contact** (final labeled quarter-tick on Page 2) |
+| **`5`** | **`30`** | $`150^\circ`$ | Tangent seam 3 (echoing Check 1 linear gap $`\lvert b\rvert = 5`$) |
+| **`6`** | **`36`** | $`180^\circ`$ | **Lobe 4 rim contact (South spine)** • denominator constant $`-6`$ • exact `6 : 1` multiplier |
+| **`7`** | **`42`** | $`210^\circ`$ | Tangent seam 4 (echoing Check 1 calibration root $`r = 7`$) |
+| **`8`** | **`48`** | $`240^\circ`$ | **Lobe 5 rim contact** (`48` total quarter-ticks around the rim) |
+| **`9`** | **`54`** | $`270^\circ`$ | Tangent seam 5 • West Real axis • numerator constant $`9`$ ($`3^2`$) |
+| **`10`** | **`60`** | $`300^\circ`$ | **Lobe 6 rim contact** |
+| **`11`** | **`66`** | $`330^\circ`$ | Tangent seam 6 |
+| **`12`** | **`72`** (and **`0`**) | $`0^\circ / 360^\circ`$ | **Lobe 1 rim contact (North spine)** • $`f(-3) = 0`$ • full rotation closure |
+
+### Figure 3B — The Whole Fractal Inside the Full `12 : 72` Argand Clock (Outer 12-Hour ↔ Inner 72-Unit Scale)
+
+![Figure 3B: Full-scale poster showing the entire 4-level 6-fold fractal and subtle degree-2 rational Julia web mounted directly inside the complete 12-hour to 72-unit Argand clock with every hour 1 through 12 paired with 6 through 72, highlighting 6 and 36 at the south spine and 12 and 72 at the north spine](diagrams/fig14b_whole_fractal_argand_clock.png)
+
+> **How to Read Figure 3B (The Complete Argand-Clock Fractal Atlas):**
+> - **Left Panel (Whole Fractal Mounted Inside the `12 : 72` Clock):** Displays all `12` outer hours (`1`–`12`), all `12` paired inner $`6\times`$ labels (`6`–`72`, highlighting **`12 (72)`** at north and **`6 (36)`** at south), all `4` diagonal octant pills (`1.5/9`, `4.5/27`, `7.5/45`, `10.5/63`), all `48` quarter-ticks ($`\Delta h = 0.25`$), and the red `1.5 / 9` radius vector ($`f(0) = 1.5`$) layered directly over the complete 4-generation 6-fold circle fractal (`400` circles + `2,401` fourth-level seeds) and a subtle circular backdrop of the degree-2 Julia web of $`R_\varepsilon(z)`$.
+> - **Right Panel (Complete 12-Hour Lock & Scaling Cascade):** Pairs the full `1..12` ↔ `6..72` lookup table with the exact similarity dimension $`D = \frac{\ln 7}{\ln 3} \approx 1.7712`$ and explains why every `2`-hour ($`60^\circ`$) sector houses one complete self-similar sub-clock while the central $`R/3`$ circle mirrors Page 2's inner loop at one-third scale.
 
 ---
 

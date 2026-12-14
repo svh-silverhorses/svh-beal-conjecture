@@ -24,7 +24,7 @@ A^x + B^y = C^z, \qquad x, y, z \ge 3, \qquad \gcd(A, B, C) = 1.
 
 ![SVH Beal Conjecture Visual Blueprint](guides-and-roadmaps/diagrams/fig12_stage11_12_mathlib_roadmap_two_doors.png)
 
-> *Full 19-figure Visual Lesson Atlas (`fig00`–`fig14`, including `fig02b` Equation 4.5 and clean digital notebook & output figures `fig13a`–`fig13c`) is embedded throughout [`ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md`](guides-and-roadmaps/ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md), [`FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md`](guides-and-roadmaps/FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md), [`ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md), [`ALGEBRAIC_JOURNEY_MASTER_NOTES.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_MASTER_NOTES.md), and [`MATHLIB_ARXIV_ROADMAP.md`](guides-and-roadmaps/MATHLIB_ARXIV_ROADMAP.md).*
+> *Full 21-figure Visual Lesson Atlas (`fig00`–`fig14b`, including `fig02b` Equation 4.5, digital notebook & auxiliary-quadratic figures `fig13a`–`fig13d`, and the full Argand-clock fractal `fig14`–`fig14b`) is embedded throughout [`ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md`](guides-and-roadmaps/ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md), [`FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md`](guides-and-roadmaps/FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md), [`ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md), [`ALGEBRAIC_JOURNEY_MASTER_NOTES.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_MASTER_NOTES.md), and [`MATHLIB_ARXIV_ROADMAP.md`](guides-and-roadmaps/MATHLIB_ARXIV_ROADMAP.md).*
 
 ## Honest Verification Scope
 

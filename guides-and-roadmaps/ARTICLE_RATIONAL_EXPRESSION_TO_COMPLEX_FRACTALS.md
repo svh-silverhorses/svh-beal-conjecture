@@ -61,6 +61,27 @@ Even before plotting a single point, the algebra exposes two fundamentally diffe
 
 > *Figure 1A redraws Notebook Page 1: the algebraic factoring of $`\frac{x^2 - 9}{x^2 - x - 6}`$ into $`\frac{x + 3}{x + 2}`$, both sum-and-product factor checks, and the initial orthogonal `12 : 72` Argand circle seeded right beneath the equations.*
 
+### The Intuition Behind Page 1's Auxiliary Quadratic Checks
+
+Look closely at the two side calculations written beneath the fraction on Page 1: $`x^2 - 5x - 14 = (x - 7)(x + 2)`$ followed immediately by $`x^2 - x - 6 = (x - 3)(x + 2)`$. They are far more than casual scratch work — they reveal a four-step mathematical intuition:
+
+1. **Catching the Common-Factor Trap:** On the top line, the pen initially pulled $`x`$ out of the entire denominator ($`x(x - 1 - 6)`$), which fails because $`x`$ cannot factor out of the nonzero constant $`-6`$. Pausing to align $`ax^2 + bx + c`$ ($`a = 1`$) with explicit arrows (`b = "to add"`, `c = "multiply to"`) resets the factoring engine cleanly.
+2. **Vieta's Opposite-Sign Compass:** Because $`c < 0`$ in both quadratics ($`-14`$ and $`-6`$), the two integers in $`(x + p)(x + q)`$ must carry **opposite signs**. Because $`b < 0`$ ($`-5`$ and $`-1`$), the **negative number must be larger**, so $`\lvert b\rvert`$ measures their exact gap while $`\lvert c\rvert`$ locks their product.
+3. **Calibrating on the Shared-Pole Family $`(x - r)(x + 2) = x^2 - (r - 2)x - 2r`$:** Both quadratics share the exact same surviving factor $`(x + 2)`$. Running Check 1 ($`r = 7`$, wide gap $`7 - 2 = 5`$, product $`7 \times 2 = 14`$) calibrates the sign reflex before applying the exact same lock to Check 2 ($`r = 3`$, tight gap $`3 - 2 = 1`$, product $`3 \times 2 = 6`$).
+4. **The Hidden Euclidean GCD Proof of the Pole $`z = -2`$:** Subtracting the two quadratics kills $`x^2`$ immediately:
+
+```math
+(x^2 - x - 6) - (x^2 - 5x - 14) \;=\; 4x + 8 \;=\; 4(x + 2).
+```
+
+   Geometrically, both parabolas cross the $`x`$-axis together strictly at $`x = -2`$ — certifying that $`(x + 2)`$ is the invariant pole driving the entire Möbius inversion $`f(z) = 1 + \frac{1}{z + 2}`$ on $`\Phi`$, while the Vieta sum-and-product reflex scales directly into Stage 1 Eisenstein factoring ($`1 + \omega + \omega^2 = 0`$).
+
+### Figure 1D — Intuition Behind Page 1's Auxiliary Quadratic Checks (Vieta's Sign Compass & Pole Anchor $`x = -2`$)
+
+![Figure 1D: Intuition behind Page 1's auxiliary quadratic checks showing twin parabolas x^2 - 5x - 14 and x^2 - x - 6 intersecting strictly at the shared pole anchor x = -2, Vieta's sign compass, the 1-parameter family (x - r)(x + 2), Euclidean GCD subtraction 4(x + 2), and bridge to Stage 1 Eisenstein factoring](diagrams/fig13d_auxiliary_quadratic_intuition.png)
+
+> *Figure 1D plots both auxiliary quadratics together on one plane: they intersect on the horizontal axis strictly at the shared red pole $`x = -2`$, while Check 1 ($`r = 7`$) calibrates Vieta's opposite-sign gap rule before Check 2 ($`r = 3`$) isolates the removable hole.*
+
 ---
 
 ## 2. Wrapping Numbers onto a `12 : 72` Wheel: The Exact `6 : 1` Dual-Scale Law
@@ -223,11 +244,25 @@ Now **both** poles ($`z = -2`$ and $`z = 3`$) are active simultaneously. Under r
 
 The second route stays inside pure conformal circle geometry. Because Möbius transformations send circles to circles without distorting angles, pairing $`f(z)`$ with a second circle-preserving generator — such as inversions or the exact 6-fold and 12-fold rotational symmetries encoded in the `12 : 72` clock — forms a multi-generator **Kleinian / Schottky circle family**. Applying those generators repeatedly packs shrunken, tangent copies of the seed circle inside and around itself indefinitely, building self-similar **Apollonian-type circle constellations** whose limit set is fractal (Figure 3, Right). In that light, the single graduated circle drawn on Pages 1 and 2 is the geometric seed of the entire constellation.
 
-### Figure 3 — Two Exact Fractal Extensions: Degree-2 Perturbed Julia Set & Self-Similar 6-Fold Circle Packings
+### Figure 3 — Two Exact Fractal Extensions Mounted onto the Complex Plane and the `12 : 72` Argand Clock
 
-![Figure 3: Two routes from a simple rational map on a circle to fractal geometry — degree-2 perturbed Julia set and self-similar 6-fold circle packings](diagrams/fig14_rational_map_to_fractal_bridge.png)
+![Figure 3: Two routes from a simple rational map on a circle to fractal geometry — high-resolution degree-2 perturbed rational Julia set and the whole 4-level 6-fold fractal seated inside the complete 12 to 72 Argand clock](diagrams/fig14_rational_map_to_fractal_bridge.png)
 
-> *Figure 3 shows both fractal conclusions side by side: a real numerically computed degree-2 Julia set for $`R_\varepsilon(z) = \frac{z^2 - 9 + \varepsilon}{z^2 - z - 6}`$ at $`\varepsilon = -6.25 + 0.75i`$ (period-7 attracting cycle, two active poles) alongside a recursive 6-fold self-similar circle packing mirroring the `12 : 72` wheel.*
+> *Figure 3 pairs a Retina-resolution degree-2 Julia set for $`R_\varepsilon(z) = \frac{z^2 - 9 + \varepsilon}{z^2 - z - 6}`$ at $`\varepsilon = -6.25 + 0.75i`$ (period-7 attracting cycle, two active poles) with the entire 4-level 6-fold self-similar circle fractal mounted inside the full `12 : 72` Argand clock (`1..12` outer ↔ `6..72` inner, highlighting `6 ↔ 36` and `12 ↔ 72`).*
+
+### Putting the Whole Fractal Inside the Full `12 : 72` Argand Clock
+
+When you seat the complete 4-generation circle fractal directly inside the full `12`-hour : `72`-unit Argand clock ($`n = 6h`$), every hour on the outer rim acquires an exact fractal address:
+
+- **Even Hours Anchor the 6 Tangent Fractal Lobes:** Lobe 1 kisses **`12 / 72`** at the northern imaginary pole and Lobe 4 kisses **`6 / 36`** at the southern imaginary pole (echoing the denominator constant $`-6`$ and exact `6 : 1` multiplier), while the other four lobes touch **`2 / 12`**, **`4 / 24`**, **`8 / 48`**, and **`10 / 60`** — one complete $`60^\circ`$ sub-clock every `2` outer hours (`12` inner units).
+- **Odd Hours Trace the 6 Tangent Seams:** The six narrow cusp seams between adjacent lobes point cleanly along **`1 / 6`**, **`3 / 18`** (east axis & removable hole $`x = 3`$), **`5 / 30`**, **`7 / 42`**, **`9 / 54`** (west axis & numerator constant $`9`$), and **`11 / 66`**.
+- **Exact Self-Similar Dimension:** Each circle holds `1` central sub-clock (mirroring Page 2's inner loop at $`R/3`$) plus `6` outer lobes at $`R/3`$, scaling through `7 → 49 → 343 → 2,401` nested copies with exact similarity dimension $`D = \frac{\ln 7}{\ln 3} \approx 1.7712`$.
+
+### Figure 3B — The Whole Fractal Inside the Full `12 : 72` Argand Clock (Outer 12-Hour ↔ Inner 72-Unit Scale)
+
+![Figure 3B: Full-scale poster showing the entire 4-level 6-fold fractal and subtle degree-2 rational Julia web mounted directly inside the complete 12-hour to 72-unit Argand clock with every hour 1 through 12 paired with 6 through 72, highlighting 6 and 36 at the south spine and 12 and 72 at the north spine](diagrams/fig14b_whole_fractal_argand_clock.png)
+
+> *Figure 3B maps all 12 outer hours (`1`–`12`) and all 12 inner $`6\times`$ partners (`6`–`72`, explicitly highlighting **`6 (36)`** and **`12 (72)`**), all 4 octants, 48 quarter-ticks, and the red `1.5 / 9` vector directly over the complete 4-level circle fractal (`D ≈ 1.7712`) and soft degree-2 Julia backdrop.*
 
 ---
 
