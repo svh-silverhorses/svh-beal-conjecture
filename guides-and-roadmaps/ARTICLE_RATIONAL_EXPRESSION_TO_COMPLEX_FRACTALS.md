@@ -55,32 +55,32 @@ Even before plotting a single point, the algebra exposes two fundamentally diffe
 1. **A removable hole at $`x = 3`$:** Plugging $`x = 3`$ into the original expression gives $`\frac{0}{0}`$, an undefined pinpoint gap. Yet approaching $`x = 3`$ from either side glides smoothly toward the finite height $`\lim_{x \to 3} R(x) = \frac{3 + 3}{3 + 2} = \frac{6}{5} = 1.2`$.
 2. **A vertical pole at $`x = -2`$:** The denominator $`(x + 2)`$ cannot be canceled away. As $`x`$ approaches $`-2`$, $`\frac{1}{x + 2}`$ explodes toward $`\pm\infty`$.
 
-### Figure 1A — Notebook Page 1: Algebraic Simplification & Initial Dual-Scale Argand Circle
+### Figure 1A — Notebook Page 1: Algebraic Simplification & Initial Fraction Argand Circle
 
-![Figure 1A: Clean digital reconstruction of Notebook Page 1 showing rational simplification of (x^2 - 9)/(x^2 - x - 6) and the initial 12 to 72 Argand circle](diagrams/fig13a_notebook_page1_clean.png)
+![Figure 1A: Clean digital reconstruction of Notebook Page 1 showing rational simplification of (x^2 - 9)/(x^2 - x - 6) and the initial 12 to 72 Argand circle with explicit outer/inner and quarter-tick fractions](diagrams/fig13a_notebook_page1_clean.png)
 
-> *Figure 1A redraws Notebook Page 1: the algebraic factoring of $`\frac{x^2 - 9}{x^2 - x - 6}`$ into $`\frac{x + 3}{x + 2}`$, both sum-and-product factor checks, and the initial orthogonal `12 : 72` Argand circle seeded right beneath the equations.*
+> *Figure 1A redraws Notebook Page 1: the algebraic factoring of $`\frac{x^2 - 9}{x^2 - x - 6}`$ into $`\frac{x + 3}{x + 2}`$, both sum-and-product auxiliary quadratic checks, and the initial `12 : 72` Argand circle displaying every outer/inner `1/6` fraction (`12/72`, `1.5/9`, `3/18`, `4.5/27`, **`6/36`**, `7.5/45`, `9/54`, `10.5/63`) alongside the upper-right quarter-tick fractions (`.25 (1/4)` through `1.25 (5/4)`).*
 
-### The Intuition Behind Page 1's Auxiliary Quadratic Checks
+### The Intuition Behind the Auxiliary Quadratic Checks
 
-Look closely at the two side calculations written beneath the fraction on Page 1: $`x^2 - 5x - 14 = (x - 7)(x + 2)`$ followed immediately by $`x^2 - x - 6 = (x - 3)(x + 2)`$. They are far more than casual scratch work — they reveal a four-step mathematical intuition:
-
-1. **Catching the Common-Factor Trap:** On the top line, the pen initially pulled $`x`$ out of the entire denominator ($`x(x - 1 - 6)`$), which fails because $`x`$ cannot factor out of the nonzero constant $`-6`$. Pausing to align $`ax^2 + bx + c`$ ($`a = 1`$) with explicit arrows (`b = "to add"`, `c = "multiply to"`) resets the factoring engine cleanly.
-2. **Vieta's Opposite-Sign Compass:** Because $`c < 0`$ in both quadratics ($`-14`$ and $`-6`$), the two integers in $`(x + p)(x + q)`$ must carry **opposite signs**. Because $`b < 0`$ ($`-5`$ and $`-1`$), the **negative number must be larger**, so $`\lvert b\rvert`$ measures their exact gap while $`\lvert c\rvert`$ locks their product.
-3. **Calibrating on the Shared-Pole Family $`(x - r)(x + 2) = x^2 - (r - 2)x - 2r`$:** Both quadratics share the exact same surviving factor $`(x + 2)`$. Running Check 1 ($`r = 7`$, wide gap $`7 - 2 = 5`$, product $`7 \times 2 = 14`$) calibrates the sign reflex before applying the exact same lock to Check 2 ($`r = 3`$, tight gap $`3 - 2 = 1`$, product $`3 \times 2 = 6`$).
-4. **The Hidden Euclidean GCD Proof of the Pole $`z = -2`$:** Subtracting the two quadratics kills $`x^2`$ immediately:
+Look closely at the two standalone factorizations sitting beneath the main fraction on Page 1:
 
 ```math
-(x^2 - x - 6) - (x^2 - 5x - 14) \;=\; 4x + 8 \;=\; 4(x + 2).
+x^2 - 5x - 14 = (x - 7)(x + 2), \qquad x^2 - x - 6 = (x - 3)(x + 2).
 ```
 
-   Geometrically, both parabolas cross the $`x`$-axis together strictly at $`x = -2`$ — certifying that $`(x + 2)`$ is the invariant pole driving the entire Möbius inversion $`f(z) = 1 + \frac{1}{z + 2}`$ on $`\Phi`$, while the Vieta sum-and-product reflex scales directly into Stage 1 Eisenstein factoring ($`1 + \omega + \omega^2 = 0`$).
+They are not random scratch work — they perform a precise calibration-and-verification maneuver:
 
-### Figure 1D — Intuition Behind Page 1's Auxiliary Quadratic Checks (Vieta's Sign Compass & Pole Anchor $`x = -2`$)
+1. **Catching the Common-Factor Slip:** On line 1, pulling $`x`$ reflexively out of $`x^2 - x - 6`$ briefly produced $`x(x - 1 - 6)`$ (which expands to $`x^2 - 7x`$, losing the constant $`-6`$). Stepping down to write $`ax^2 + bx + c`$ reset Vieta's sum-and-product compass ("add to $`b`$", "multiply to $`c`$").
+2. **Opposite-Sign Gap Intuition:** Because $`c < 0`$ in both quadratics ($`-14`$ and $`-6`$), the two integers must carry opposite signs; because $`b < 0`$ ($`-5`$ and $`-1`$), the negative root is larger, so $`\lvert b\rvert`$ measures the exact gap between their sizes while $`\lvert c\rvert`$ locks their product.
+3. **One Shared Pole-Anchor Family:** Both quadratics belong to the exact same family $`(x - r)(x + 2) = x^2 - (r - 2)x - 2r`$. Testing $`r = 7`$ first (wide gap `7 - 2 = 5`, `7 × 2 = 14`) calibrates the opposite-sign reflex before locking the tighter gap $`r = 3`$ (`3 - 2 = 1`, `3 × 2 = 6`) on the denominator.
+4. **Hidden Euclidean GCD Lock:** Subtracting the two quadratics cancels $`x^2`$ cleanly — $`(x^2 - x - 6) - (x^2 - 5x - 14) = 4x + 8 = 4(x + 2)`$ — certifying $`\gcd = (x + 2)`$, which is the exact uncancelable **pole $`z = -2`$** governing $`f(z) = 1 + \frac{1}{z + 2}`$ (and the exact elementary ancestor of Stage 1's Vieta cubic splitting over $`\mathbb{Z}[\omega]`$).
 
-![Figure 1D: Intuition behind Page 1's auxiliary quadratic checks showing twin parabolas x^2 - 5x - 14 and x^2 - x - 6 intersecting strictly at the shared pole anchor x = -2, Vieta's sign compass, the 1-parameter family (x - r)(x + 2), Euclidean GCD subtraction 4(x + 2), and bridge to Stage 1 Eisenstein factoring](diagrams/fig13d_auxiliary_quadratic_intuition.png)
+### Figure 1D — Intuition Behind Page 1's Auxiliary Quadratic Checks & Shared Pole Lock
 
-> *Figure 1D plots both auxiliary quadratics together on one plane: they intersect on the horizontal axis strictly at the shared red pole $`x = -2`$, while Check 1 ($`r = 7`$) calibrates Vieta's opposite-sign gap rule before Check 2 ($`r = 3`$) isolates the removable hole.*
+![Figure 1D: Geometric and algebraic intuition of the two auxiliary quadratic checks x^2 - 5x - 14 = (x - 7)(x + 2) and x^2 - x - 6 = (x - 3)(x + 2), showing both parabolas and their Euclidean GCD difference 4(x + 2) intersecting at the shared pole x = -2](diagrams/fig13d_auxiliary_quadratic_intuition.png)
+
+> *Figure 1D plots both parabolas $`y_1 = x^2 - 5x - 14`$ and $`y_2 = x^2 - x - 6`$ together with their linear Euclidean difference $`y_2 - y_1 = 4(x + 2)`$: all three cross the $`x`$-axis together at the red shared pole $`x = -2`$.*
 
 ---
 
@@ -116,11 +116,11 @@ Now feed simple inputs into the reduced expression $`f(z) = 1 + \frac{1}{z + 2}`
 
 The red radius vector drawn from the origin to **`1.5 / 9`** on Page 2 hits the exact origin value $`f(0) = \frac{3}{2} = 1.5`$ together with its inner partner $`6 \times 1.5 = 9`$ (echoing the numerator constant $`9`$ in $`x^2 - 9`$), while the bottom anchor **`6`** mirrors both the denominator constant $`-6`$ and the exact `6 : 1` wheel multiplier.
 
-### Figure 1B — Notebook Page 2: Full 48-Tick Dual-Scale Wheel, Incremental Step $`\Delta`$, and Limit Definition of the Derivative
+### Figure 1B — Notebook Page 2: Full 48-Tick Fraction Wheel, Incremental Step $`\Delta`$, and Limit Definition of the Derivative
 
-![Figure 1B: Clean digital reconstruction of Notebook Page 2 showing the full 48-tick 12 to 72 circle, clockwise inner spiral loop, 1.5 and 9 radius vector, Section 3.3 finite increment Delta f, and Section 3.4 limit definition of the derivative](diagrams/fig13b_notebook_page2_clean.png)
+![Figure 1B: Clean digital reconstruction of Notebook Page 2 showing the full 48-tick 12 to 72 fraction wheel, clockwise inner spiral loop, 1.5 and 9 radius vector, Section 3.3 finite increment Delta f, and Section 3.4 limit definition of the derivative](diagrams/fig13b_notebook_page2_clean.png)
 
-> *Figure 1B pairs Page 2's 48-tick dual-scale wheel, clockwise inner loop, and `1.5 / 9` vector with the finite step increment $`\Delta f`$, the exact limit derivative $`f'(x) = \frac{-1}{(x+2)^2}`$, and the complex local scaling factor $`\lvert f'(z)\rvert = \frac{1}{\lvert z + 2\rvert^2}`$.*
+> *Figure 1B pairs Page 2's 48-tick fraction wheel (explicit `1/6` ratios `12/72`, `3/18`, **`6/36`**, `9/54` plus reduced quarter-tick fractions `1/4` through `15/4`), clockwise inner loop, and `1.5/9` (`3/2`) vector with the finite step increment $`\Delta f`$, the exact limit derivative $`f'(x) = \frac{-1}{(x+2)^2}`$, and the complex local scaling factor $`\lvert f'(z)\rvert = \frac{1}{\lvert z + 2\rvert^2}`$.*
 
 ---
 
@@ -244,25 +244,21 @@ Now **both** poles ($`z = -2`$ and $`z = 3`$) are active simultaneously. Under r
 
 The second route stays inside pure conformal circle geometry. Because Möbius transformations send circles to circles without distorting angles, pairing $`f(z)`$ with a second circle-preserving generator — such as inversions or the exact 6-fold and 12-fold rotational symmetries encoded in the `12 : 72` clock — forms a multi-generator **Kleinian / Schottky circle family**. Applying those generators repeatedly packs shrunken, tangent copies of the seed circle inside and around itself indefinitely, building self-similar **Apollonian-type circle constellations** whose limit set is fractal (Figure 3, Right). In that light, the single graduated circle drawn on Pages 1 and 2 is the geometric seed of the entire constellation.
 
-### Figure 3 — Two Exact Fractal Extensions Mounted onto the Complex Plane and the `12 : 72` Argand Clock
+### Figure 3 — Two Exact Fractal Extensions: Degree-2 Perturbed Julia Set & Self-Similar 6-Fold Circle Packings
 
-![Figure 3: Two routes from a simple rational map on a circle to fractal geometry — high-resolution degree-2 perturbed rational Julia set and the whole 4-level 6-fold fractal seated inside the complete 12 to 72 Argand clock](diagrams/fig14_rational_map_to_fractal_bridge.png)
+![Figure 3: Two routes from a simple rational map on a circle to fractal geometry — degree-2 perturbed Julia set and self-similar 6-fold circle packings](diagrams/fig14_rational_map_to_fractal_bridge.png)
 
-> *Figure 3 pairs a Retina-resolution degree-2 Julia set for $`R_\varepsilon(z) = \frac{z^2 - 9 + \varepsilon}{z^2 - z - 6}`$ at $`\varepsilon = -6.25 + 0.75i`$ (period-7 attracting cycle, two active poles) with the entire 4-level 6-fold self-similar circle fractal mounted inside the full `12 : 72` Argand clock (`1..12` outer ↔ `6..72` inner, highlighting `6 ↔ 36` and `12 ↔ 72`).*
+> *Figure 3 shows both fractal conclusions side by side: a real numerically computed degree-2 Julia set for $`R_\varepsilon(z) = \frac{z^2 - 9 + \varepsilon}{z^2 - z - 6}`$ at $`\varepsilon = -6.25 + 0.75i`$ (period-7 attracting cycle, two active poles) alongside a recursive 6-fold self-similar circle packing mirroring the `12 : 72` wheel.*
 
 ### Putting the Whole Fractal Inside the Full `12 : 72` Argand Clock
 
-When you seat the complete 4-generation circle fractal directly inside the full `12`-hour : `72`-unit Argand clock ($`n = 6h`$), every hour on the outer rim acquires an exact fractal address:
+Mounting the complete 4-level 6-fold circle fractal (`1 + 7 + 49 + 343 = 400` nested circles and `2,401` fourth-generation points, over a subtle degree-2 Julia web backdrop) directly inside the full `12`-hour : `72`-unit Argand clock reveals how tightly the geometry locks onto the notebook's fractions. Every single hour of the outer 12-hour scale pairs with its $`6\times`$ inner partner as an exact fraction **`h / 6h = 1/6`** — `1/6, 2/12, 3/18, 4/24, 5/30, 6/36, 7/42, 8/48, 9/54, 10/60, 11/66, 12/72` — while the six primary fractal lobes (radius $`R/3`$, scale `4 : 24`) touch the rim cleanly at every **even hour** (`12/72`, `2/12`, `4/24`, **`6/36`**, `8/48`, `10/60`) and the tangent seams align with every **odd hour** (`1/6`, `3/18`, `5/30`, `7/42`, `9/54`, `11/66`). Meanwhile, the central $`R/3`$ disk mirrors Page 2's inner loop and repeats the entire 7-disk clock recursively at every scale ($`R/3, R/9, R/27, R/81`$), giving exact Hausdorff dimension $`D = \frac{\ln 7}{\ln 3} \approx 1.7712`$.
 
-- **Even Hours Anchor the 6 Tangent Fractal Lobes:** Lobe 1 kisses **`12 / 72`** at the northern imaginary pole and Lobe 4 kisses **`6 / 36`** at the southern imaginary pole (echoing the denominator constant $`-6`$ and exact `6 : 1` multiplier), while the other four lobes touch **`2 / 12`**, **`4 / 24`**, **`8 / 48`**, and **`10 / 60`** — one complete $`60^\circ`$ sub-clock every `2` outer hours (`12` inner units).
-- **Odd Hours Trace the 6 Tangent Seams:** The six narrow cusp seams between adjacent lobes point cleanly along **`1 / 6`**, **`3 / 18`** (east axis & removable hole $`x = 3`$), **`5 / 30`**, **`7 / 42`**, **`9 / 54`** (west axis & numerator constant $`9`$), and **`11 / 66`**.
-- **Exact Self-Similar Dimension:** Each circle holds `1` central sub-clock (mirroring Page 2's inner loop at $`R/3`$) plus `6` outer lobes at $`R/3`$, scaling through `7 → 49 → 343 → 2,401` nested copies with exact similarity dimension $`D = \frac{\ln 7}{\ln 3} \approx 1.7712`$.
+### Figure 3B — The Whole Fractal Inside the Full `12 : 72` Argand Clock (Outer 12h ↔ Inner 72)
 
-### Figure 3B — The Whole Fractal Inside the Full `12 : 72` Argand Clock (Outer 12-Hour ↔ Inner 72-Unit Scale)
+![Figure 3B: Complete 4-level 6-fold self-similar circle fractal and degree-2 rational Julia backdrop mounted directly inside the full 12-hour to 72-unit Argand clock showing every outer/inner fraction from 1/6 through 12/72 and highlighting 6/36 and 12/72](diagrams/fig14b_whole_fractal_argand_clock.png)
 
-![Figure 3B: Full-scale poster showing the entire 4-level 6-fold fractal and subtle degree-2 rational Julia web mounted directly inside the complete 12-hour to 72-unit Argand clock with every hour 1 through 12 paired with 6 through 72, highlighting 6 and 36 at the south spine and 12 and 72 at the north spine](diagrams/fig14b_whole_fractal_argand_clock.png)
-
-> *Figure 3B maps all 12 outer hours (`1`–`12`) and all 12 inner $`6\times`$ partners (`6`–`72`, explicitly highlighting **`6 (36)`** and **`12 (72)`**), all 4 octants, 48 quarter-ticks, and the red `1.5 / 9` vector directly over the complete 4-level circle fractal (`D ≈ 1.7712`) and soft degree-2 Julia backdrop.*
+> *Figure 3B unites all 12 outer/inner fractions (`1/6` through `12/72`, explicitly highlighting **`6/36`** at the south lobe and **`12/72`** at the north lobe), the 4 octant fractions, all 48 quarter-ticks, the `1.5/9` vector, and the complete 4-level fractal ($`D \approx 1.7712`$) directly inside the Argand clock — while preserving Figures 1C, 2, and 3 intact.*
 
 ---
 
