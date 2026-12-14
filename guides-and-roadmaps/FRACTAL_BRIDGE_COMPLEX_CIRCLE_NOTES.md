@@ -27,7 +27,7 @@
 
 ## 1. Clean Digital Reconstructions of the Author's Notebook Pages
 
-Both original handwritten notebook sheets have been redrawn below into high-contrast figures so every algebraic factoring step, dual-scale clock label, quarter-tick increment $`\Delta h = 0.25`$, inner spiral loop, and radius vector is crisp and effortless to read.
+Both original handwritten notebook sheets have been redrawn below into high-contrast figures (Figures 1A and 1B) and paired with an unfolded Cartesian output curve (Figure 1C) so every algebraic factoring step, dual-scale clock label, quarter-tick increment $`\Delta h = 0.25`$, limit derivative $`f'(x)`$, inner spiral loop, and radius vector is crisp and effortless to read.
 
 ### Figure 1A — Notebook Page 1: Rational Simplification & Initial Dual-Scale Argand Circle
 
@@ -75,10 +75,10 @@ The algebra immediately separates two distinct singularities (confirmed by the a
 - **Removable hole at $`x = 3`$:** Canceling the common linear factor $`(x - 3)`$ removes the $`0/0`$ indeterminate form while preserving the domain restriction $`x \ne 3`$, where the expression approaches the finite height $`\lim_{x \to 3} R(x) = \frac{6}{5} = 1.2`$.
 - **Vertical pole at $`x = -2`$:** The surviving denominator factor $`(x + 2)`$ vanishes at $`x = -2`$, sending output magnitudes to $`\infty`$.
 
-Promoting the real variable $`x`$ to a complex number $`z = a + bi \in \Phi`$ turns the reduced expression into a **Möbius transformation** written in shift–invert–shift form:
+Promoting the real variable $`x`$ to a complex variable $`z \in \Phi = \mathbb{C} \cup \{\infty\}`$ (with finite points $`z = a + bi`$) turns the reduced expression into a **Möbius transformation** written in shift–invert–shift form:
 
 ```math
-f(z) = \frac{z + 3}{z + 2} = 1 + \frac{1}{z + 2} \qquad (z \ne 3,\; z \ne -2).
+f(z) = \frac{z + 3}{z + 2} = 1 + \frac{1}{z + 2} \qquad (\text{on } \Phi:\; f(-2) = \infty,\; f(\infty) = 1;\; z = 3 \text{ removable hole of } R).
 ```
 
 ### 2.2 The Geometric Bridge: Why the Graduated Argand Circle Connects Algebra to Complex Dynamics
@@ -106,11 +106,13 @@ Treating the formula dynamically as a map acting repeatedly on $`\Phi`$ leads to
 
 Examining the exact numerical pairs on Figure 1A and Figure 1B uncovers a precise `6 : 1` dual-scale structure and reveals that key evaluations of $`f(z) = \frac{z + 3}{z + 2}`$ land directly on the author's marked ticks.
 
+### Figure 2 — Dual-Scale `12 : 72` Clock Circle Mapped onto the Exact Möbius Action of $`f(z)`$
+
 ![Figure 2: Dual-scale 12 to 72 clock circle mapped directly onto the exact Mobius action of f(z) = (z + 3)/(z + 2)](diagrams/fig13_clock_circle_to_mobius_map.png)
 
 > **How to Read Figure 2 (Connecting Every Number on the Circle to $`f(z) = \frac{z + 3}{z + 2}`$):**
 > - **Left Panel (Exact `6 : 1` Dual-Scale Law):** Every outer-inner pair around the circle obeys $`n_{\mathrm{inner}} = 6 \cdot h_{\mathrm{outer}}`$. Because a full turn is $`360^\circ`$, each inner unit spans $`360^\circ / 72 = 5^\circ`$, each outer hour spans $`30^\circ`$, each octant spans $`45^\circ`$ (`1.5` outer = `9` inner), and each of the 48 fine quarter-ticks spans $`7.5^\circ`$ (`0.25` outer = `1.5` inner). The red radius vector from Figure 1B points straight to **`1.5 / 9`** — matching the exact origin evaluation $`f(0) = \frac{3}{2} = 1.5`$ and its inner partner $`6 \times 1.5 = 9`$.
-> - **Right Panel (Exact Möbius Action in the $`w`$-Plane):** Rewriting $`f(z) = \frac{z + 3}{z + 2} = 1 + \frac{1}{z + 2}`$ decomposes the map into a shift ($`+2`$), a circle inversion ($`1/w`$), and a shift ($`+1`$). As the radius $`R`$ increases in steps ($`R = 1, 3, 6, 12`$), the image circles contract smoothly onto $`w = 1`$, while the critical circle $`\lvert z\rvert = 2`$ (which passes through the pole $`z = -2`$) unrolls into the exact vertical orange dashed line $`\mathrm{Re}(w) = 1.25`$.
+> - **Right Panel (Exact Möbius Action in the $`w`$-Plane):** Rewriting $`f(z) = \frac{z + 3}{z + 2} = 1 + \frac{1}{z + 2}`$ decomposes the map into a shift ($`+2`$), a circle inversion ($`u \mapsto 1/u`$), and a shift ($`+1`$). As the radius $`R`$ increases in steps ($`R = 1, 3, 6, 12`$), the image circles contract smoothly onto $`w = 1`$, while the critical circle $`\lvert z\rvert = 2`$ (which passes through the pole $`z = -2`$) unrolls into the exact vertical orange dashed line $`\mathrm{Re}(w) = 1.25`$.
 > - **The Red Orbit Bounce:** Iterating $`z_{n+1} = f(z_n)`$ from $`z_0 = 0`$ hops $`0 \to 1.5 \to 1.2857 \to 1.3043 \to \dots`$, settling tightly onto the attracting fixed point $`z_+ = \frac{-1 + \sqrt{13}}{2} \approx 1.3028`$ between the marked `1.25` and `1.5` ticks.
 
 ### 3.1 The Exact `6 : 1` Dual-Scale Structure
@@ -279,6 +281,8 @@ Starting from $`z_0 = 0`$, look at how each iterative jump $`\Delta_n = z_{n+1} 
 
 Because a single degree-1 Möbius map has smooth attracting and repelling dynamics on its own, **two classical extensions** turn this notebook setup into genuine fractal geometry:
 
+### Figure 3 — Two Exact Fractal Extensions: Degree-2 Perturbed Julia Set & Self-Similar 6-Fold Circle Packings
+
 ![Figure 3: Two routes from a simple rational map on a circle to fractal geometry — degree-2 perturbed Julia set and self-similar 6-fold circle packings](diagrams/fig14_rational_map_to_fractal_bridge.png)
 
 > **How to Read Figure 3 (How the Notebook Page Generates True Fractals):**
@@ -292,8 +296,8 @@ Because a single degree-1 Möbius map has smooth attracting and repelling dynami
 
 ## 5. Direct Connection to the SVH Beal Conjecture Program
 
-Viewing Figures 1A and 1B alongside our 12-stage Beal Conjecture curriculum reveals a direct, continuous mathematical line:
+Viewing Figures 1A–1C alongside our 12-stage Beal Conjecture curriculum reveals a direct, continuous mathematical line:
 
-1. **Stage 0 ([Mandelbrot Iteration & Boundary Funnels](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md#stage-0--the-spark-mandelbrot-iteration--z_n1--z_n2--c--the-boundary-funnel)):** Treating an algebraic formula as an iterated map in $`\mathbb{C}`$ whose derivative $`\lvert f'(z)\rvert`$ separates attracting funnels from escaping orbits.
-2. **Stage 1 ([Eisenstein Integers](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md#stage-1--eisenstein-integers--mathbbzomega--factoring-intuition), $`\mathbb{Z}[\omega]`$):** Using the exact **6-fold rotational symmetry** of the unit circle (the same `6 : 1` ratio linking the outer `12` clock to the inner `72` wheel) to factor cubes $`A^3 + B^3 = (A + B)(A + \omega B)(A + \omega^2 B)`$ and close the cubic slice $`(3, 3, 3)`$.
+1. **Stage 0 ([Mandelbrot Iteration & Boundary Funnels](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md#stage-0--the-spark-mandelbrot-iteration-z_n1--z_n2--c--the-boundary-funnel)):** Treating an algebraic formula as an iterated map in $`\mathbb{C}`$ whose derivative $`\lvert f'(z)\rvert`$ separates attracting funnels from escaping orbits.
+2. **Stage 1 ([Eisenstein Integers](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md#stage-1--eisenstein-integers-mathbbzomega--factoring-intuition), $`\mathbb{Z}[\omega]`$):** Using the exact **6-fold rotational symmetry** of the unit circle (the same `6 : 1` ratio linking the outer `12` clock to the inner `72` wheel) to factor cubes $`A^3 + B^3 = (A + B)(A + \omega B)(A + \omega^2 B)`$ and close the cubic slice $`(3, 3, 3)`$.
 3. **Stage 2 ([Modular Clock Math & CRT Sieving](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md#stage-2--clock-math-modular-arithmetic-crt--2-adic-parity)):** Wrapping integer arithmetic onto discrete circular clocks so forbidden residues drop out immediately — the geometric idea that scaled all the way to our `482T+` Gen-8 NEON Beal sieve.
