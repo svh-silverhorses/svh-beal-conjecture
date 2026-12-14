@@ -5,7 +5,7 @@
 **SVH ✧ Silver Horses — ⚜ The Philosophers**
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)
 **Date:** December 14, 2026
-**Companion References:** [Dual-Scale Circle Study Guide](FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md) · [High School Algebra + Calculus Guide](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md) · [12-Stage Master Study Notes](ALGEBRAIC_JOURNEY_MASTER_NOTES.md)
+**Companion References:** [Dual-Scale Circle Study Guide](FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md) · [High School Algebra + Calculus Guide](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md) · [12-Stage Master Study Notes](ALGEBRAIC_JOURNEY_MASTER_NOTES.md) · [Mathlib4 & arXiv Roadmap](MATHLIB_ARXIV_ROADMAP.md)
 
 ---
 

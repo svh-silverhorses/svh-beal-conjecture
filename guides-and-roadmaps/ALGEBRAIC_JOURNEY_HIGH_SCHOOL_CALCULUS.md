@@ -4,8 +4,8 @@
 
 **SVH ✧ Silver Horses — ⚜ The Philosophers**
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)
-**Date:** December 13, 2026
-**Companion to:** *The SVH Algebraic Journey (Master Study Notes)* & `https://github.com/svh-silverhorses/svh-beal-conjecture` (`DOI: 10.5281/zenodo.25140123`)
+**Date:** December 14, 2026
+**Companion Suite:** [Published Article: High-School Fraction to Complex Fractals](ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md) · [Dual-Scale Circle Study Guide](FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md) · [12-Stage Master Study Notes](ALGEBRAIC_JOURNEY_MASTER_NOTES.md) · [Mathlib4 & arXiv Roadmap](MATHLIB_ARXIV_ROADMAP.md) (`DOI: 10.5281/zenodo.25140123`)
 
 ---
 
@@ -38,9 +38,9 @@
 | $`\gcd(A, B, C) = 1`$ | "greatest common divisor is $`1`$" | $`A, B, C`$ share no common prime factor (coprime) |
 | $`v_q(C)`$ | "$`q`$-adic valuation of $`C`$" | How many times prime $`q`$ divides evenly into $`C`$ (e.g., $`v_2(24) = 3`$) |
 | $`\mathrm{rad}(n)`$ | "radical of $`n`$" | Product of the distinct prime factors of $`n`$ (e.g., $`\mathrm{rad}(72) = 2 \cdot 3 = 6`$) |
-| $`\mathbb{Z},\; \mathbb{Q},\; \mathbb{C}`$ | "integers, rationals, complex numbers" | Whole numbers, fractions, and 2D numbers $`a + bi`$ |
+| $`\mathbb{Z},\; \mathbb{Q},\; \mathbb{C},\; \Phi`$ | "integers, rationals, complex plane, extended complex plane (capital Phi)" | Whole numbers, fractions, 2D numbers $`a + bi`$, and $`\Phi = \mathbb{C} \cup \{\infty\}`$ |
 | $`\mathbb{Z}[\omega]`$ | "Eisenstein integers" | 2D hexagonal grid $`a + b\omega`$ built from cube root $`\omega = e^{2\pi i/3}`$ |
-| $`f'(x),\; f''(x)`$ | "first and second derivative" | Calc 1 slope (rate of change) and curvature (min/max test) |
+| $`f'(x),\; f''(x)`$ | "first and second derivative" | Calc 1 slope $`\lim_{h \to 0}\frac{f(x+h)-f(x)}{h}`$ and curvature (min/max test) |
 | $`\implies,\; \iff`$ | "implies" / "if and only if" | Logical arrow: "therefore" / "means the exact same thing as" |
 | $`\cong`$ | "isomorphic to" | Two mathematical objects have the exact same structure |
 | $`\left(\frac{a}{p}\right)`$ | "Legendre symbol $`a`$ over $`p`$" | $`+1`$ if $`a`$ is a perfect square mod $`p`$, or $`-1`$ if not |
@@ -56,6 +56,7 @@
 > - **Left Panel (Complex-Plane Orbits):** Each point $`c`$ in the 2D complex plane is tested by feeding $`z_{n+1} = z_n^2 + c`$ back into itself starting at $`z_0 = 0`$. The green spiral stays trapped inside the dark Mandelbrot cardioid forever ($`\lvert z_n\rvert \le 2`$), whereas the red orbit crosses the escape radius $`2`$ and accelerates irreversibly to $`\infty`$.
 > - **Right Panel (The Calculus Move):** Differentiating $`f(z) = z^2 + c`$ gives $`f'(z) = 2z`$, which measures how much a tiny nudge $`\varepsilon`$ stretches at each step. Inside the green zone ($`\lvert z\rvert < 0.5`$), $`\lvert f'(z)\rvert < 1`$ shrinks nudges into a stable attracting funnel; outside in the red zone ($`\lvert z\rvert > 0.5`$), $`\lvert f'(z)\rvert > 1`$ amplifies nudges into escape.
 > - **Why It Matters for Beal:** Instead of storing gigabytes of candidate triples, we built stateless, 24-byte register filters that let impossible $`(A, B, C)`$ candidates escape in nanoseconds — and stepped off the 1D number line into 2D complex geometry.
+> - **Companion Origin Bridge:** For a full visual walkthrough of how a single high-school fraction ($`\frac{x^2 - 9}{x^2 - x - 6} \to f(z) = 1 + \frac{1}{z + 2}`$) paired with a 48-tick `12 : 72` wheel and the limit definition of the derivative ($`f'(x) = \frac{-1}{(x + 2)^2}`$) lifts onto the extended complex plane $`\Phi = \mathbb{C} \cup \{\infty\}`$ to generate Möbius circles and degree-2 fractal Julia sets, see the [Published Article](ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md) and [Dual-Scale Circle Study Guide](FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md).
 
 ### High-School Algebra Idea
 Take a simple quadratic rule—just like plugging a number into $`f(x) = x^2 + c`$ and feeding the answer right back into the same formula over and over:
@@ -265,7 +266,7 @@ Compare $`(3, 5, 7)`$ vs. $`(3, 4, 13)`$:
 
 > **How to Read Figure 5 (Stage 4 — Why Calculus Closes Polynomials $`k[X]`$ While Integers $`\mathbb{Z}`$ Resist):**
 > - **Left Panel (The Flat-Tangent Derivative Miracle):** Compare the dashed line (a simple root $`(X - r)^1`$ crossing steeply with nonzero slope) against the green curve (a repeated root $`(X - r)^k`$ lying completely flat along the horizontal amber tangent at $`r`$). Because both $`f(r) = 0`$ and $`f'(r) = 0`$, the Power and Chain Rules guarantee that $`(X - r)^{k-1}`$ divides $`f'(X)`$ — forcing $`A^{x-1} B^{y-1} C^{z-1}`$ to divide the Wronskian $`W(a, b) = ab' - a'b`$. Comparing polynomial degrees then yields the immediate contradiction $`D < S \cdot D < D`$, which closes Polynomial Beal unconditionally inside Lean 4 (`Polynomial.flt_catalan`).
-> - **Right Panel (The No-Free-Lunch Wall on $`\mathbb{Z}`$):** Polynomial addition never carries across powers of $`X`$, so $`d/dX`$ obeys both the Sum Rule and the Product Rule simultaneously. In ordinary integers $`\mathbb{Z}`$, base-$`p`$ carrying destroys the Sum Rule for any product-rule derivative (checking $`2 + 3 = 5`$ gives $`2' + 3' = 2 \ne 1 = 5'`$). That single breakdown explains why closing integers $`\mathbb{Z}`$ requires trading Calc 1 derivatives for Frey curves and modularity (Stages 5–10).
+> - **Right Panel (The No-Free-Lunch Wall on $`\mathbb{Z}`$):** Polynomial addition never carries across powers of $`X`$, so $`d/dX`$ obeys both the Sum Rule and the Product Rule simultaneously. In ordinary integers $`\mathbb{Z}`$, base $`p`$ carrying destroys the Sum Rule for any product-rule derivative (checking $`2 + 3 = 5`$ gives $`2' + 3' = 2 \ne 1 = 5'`$). That single breakdown explains why closing integers $`\mathbb{Z}`$ requires trading Calc 1 derivatives for Frey curves and modularity (Stages 5–10).
 
 ### High-School Algebra + Pure Calc 1 Powerhouse
 Suppose $`A(X), B(X), C(X)`$ are **polynomials** (not constants) with no common factor satisfying:
@@ -382,7 +383,7 @@ If a Beal counterexample existed, its Frey curve would have a **gigantic discrim
 ![Stage 6 Visual Diagram: Calc 1 AM-GM Minimum and the SVH Proof-Collision Vise](diagrams/fig07_stage6_proof_collision_vise.png)
 
 > **How to Read Figure 7 (Stage 6 — Exact Calc 1 Optimization & The Proof-Collision Vise):**
-> - **Left Panel (Eliminating Every Hidden Big-$`O`$ Constant):** Writing $`a + b = M`$, the Frey invariant depends on $`Q(a) = a^2 - Ma + M^2`$. Setting the Calc 1 derivative $`Q'(a) = 2a - M = 0`$ (with $`Q''(a) = 2 > 0`$) locks the exact global minimum at $`a = M/2`$, proving $`Q(a)`$ can never enter the red zone below $`\frac{3}{4}M^2`$ and locking the exact constant $`Q^3 \ge \frac{27}{64}M^6`$ with zero asymptotic slop.
+> - **Left Panel (Eliminating Every Hidden Big $`O`$ Constant):** Writing $`a + b = M`$, the Frey invariant depends on $`Q(a) = a^2 - Ma + M^2`$. Setting the Calc 1 derivative $`Q'(a) = 2a - M = 0`$ (with $`Q''(a) = 2 > 0`$) locks the exact global minimum at $`a = M/2`$, proving $`Q(a)`$ can never enter the red zone below $`\frac{3}{4}M^2`$ and locking the exact constant $`Q^3 \ge \frac{27}{64}M^6`$ with zero asymptotic slop.
 > - **Right Panel (How the Two Vise Jaws Collide):** Taking base-10 logarithms converts powers into straight lines. The horizontal blue line is our Gen-8 **Computational Floor** ($`M = 10^{38.5}`$ on Tier 3, $`10^{54}`$ on Tier 4) pushing upward, while the sloped crimson/amber lines are the **Modified Szpiro Ceilings** plunging downward as $`C_0`$ shrinks. Anywhere inside the shaded **green triangle**, the analytic ceiling sits *below* the verified computational floor — meaning no solution can exist above OR below. Any effective Szpiro constant $`C_0 \le 10^{21.15}`$ (Tier 3) or $`C_0 \le 10^{27.14}`$ (post-2026 `(3,4,13)`) closes all remaining Beal signatures instantaneously.
 
 ### High-School Algebra + Calc 1 Optimization
@@ -445,7 +446,7 @@ Even a huge constant $`C_0 \le 10^{21.15}`$ (or $`10^{27.14}`$) still needs some
 
 > **How to Read Figure 8 (Stage 7 — Ribet Level Lowering & Kolyvagin Rank-0 Collapse):**
 > - **Left Panel (Shrinking an Infinite Search to a Finite Table):** A hypothetical solution $`A^3 + B^4 = C^p`$ builds a Frey curve $`E`$ whose conductor $`N_E`$ could be astronomically large. Wiles–BCDT Modularity matches $`E`$'s point-counting traces $`a_q(E)`$ to a weight-2 modular form $`f`$, and because $`p \mid v_q(\Delta)`$ for every prime $`q \mid C`$, **Ribet Level Lowering** strips every prime dividing $`C`$ completely off the level — forcing $`E`$ to match one of a handful of small levels $`N_0 \in \{24, 32, 36, 96, 288, 396\}`$ modulo $`p`$.
-> - **Right Panel (Why Non-Zero $`L(E_{396}, 1)`$ Kills Rational Points):** The green curve plots the $`L`$-function $`L(E_{396}, s)`$ across the critical vertical axis $`s = 1`$, where it passes well above zero at $`L(E_{396}, 1) = 1.76327 \ne 0`$ (unlike the dashed rank-$`\ge 1`$ curve that crosses zero at $`s = 1`$). By Kolyvagin's theorem, vanishing order $`0`$ forces $`\mathrm{rank}\,E_{396}(\mathbb{Q}) = 0`$ (finitely many rational points), collapsing the bi-elliptic cover $`Z_0(11)`$ purely to trivial cusps.
+> - **Right Panel (Why Non-Zero $`L(E_{396}, 1)`$ Kills Rational Points):** The green curve plots the $`L`$-function $`L(E_{396}, s)`$ across the critical vertical axis $`s = 1`$, where it passes well above zero at $`L(E_{396}, 1) = 1.76327 \ne 0`$ (unlike the dashed rank $`\ge 1`$ curve that crosses zero at $`s = 1`$). By Kolyvagin's theorem, vanishing order $`0`$ forces $`\mathrm{rank}\,E_{396}(\mathbb{Q}) = 0`$ (finitely many rational points), collapsing the bi-elliptic cover $`Z_0(11)`$ purely to trivial cusps.
 
 ### High-School Algebra Idea
 - Point-Counting Fingerprint ($`a_q`$): For any prime $`q`$, count how many pairs $`(x, y) \in \{0, \dots, q-1\}^2`$ satisfy $`y^2 \equiv x^3 + 3Ax - 2B^2 \pmod q`$, and define the **trace**:
@@ -483,7 +484,7 @@ Check `54a1` at $`q = 7`$: its trace is $`a_7(54\text{a}1) = -1`$. Compute $`a_7
 
 > **How to Read Figure 9 (Stage 8 — Root-Number Parity & Global Symplectic Collision `6 → 3`):**
 > - **Left Panel (Calc 1 Even vs. Odd Symmetry):** The completed $`L`$-function obeys $`\Lambda(E, 2 - s) = w_E \Lambda(E, s)`$ mirrored across $`s = 1`$. An even sign ($`w_E = +1`$, blue arch) can stay nonzero at $`s = 1`$, whereas an odd sign ($`w_E = -1`$, red line) is forced through zero. Because the local 2-adic root number $`w_2(E^{(t)})`$ must agree across all four quadratic twists $`t \in \{\pm 1, \pm 2\}`$, comparing mod-8 Halberstadt invariants eliminates twists that local Kraus point-counting could never touch.
-> - **Right Panel (Global Symplectic Incompatibility):** Any mod-$`p`$ isomorphism $`E[p] \cong f[p]`$ carries a single global Weil-pairing sign $`\sigma \in \{\pm 1\}`$ that must agree at every prime. Comparing the quaternion normalizer at $`p = 2`$ ($`\sigma_2 = \left(\frac{2}{p}\right) = -1`$) against $`p = 3`$ ($`\sigma_3 = \left(\frac{3}{p}\right) = +1`$) produces an unavoidable contradiction for every prime $`p \equiv 11, 13 \pmod{24}`$ — cutting `A03` unconditionally in half from **6 classes down to 3** (red eliminated cards vs. amber surviving cards) and transferring verbatim from $`p = 11`$ to $`p = 13`$.
+> - **Right Panel (Global Symplectic Incompatibility):** Any mod $`p`$ isomorphism $`E[p] \cong f[p]`$ carries a single global Weil-pairing sign $`\sigma \in \{\pm 1\}`$ that must agree at every prime. Comparing the quaternion normalizer at $`p = 2`$ ($`\sigma_2 = \left(\frac{2}{p}\right) = -1`$) against $`p = 3`$ ($`\sigma_3 = \left(\frac{3}{p}\right) = +1`$) produces an unavoidable contradiction for every prime $`p \equiv 11, 13 \pmod{24}`$ — cutting `A03` unconditionally in half from **6 classes down to 3** (red eliminated cards vs. amber surviving cards) and transferring verbatim from $`p = 11`$ to $`p = 13`$.
 
 ### High-School Algebra Idea
 - **Quadratic Twist ($`u`$-Substitution):** Multiply the $`y^2`$ side by a squarefree integer $`t`$ (e.g. $`t = -2`$): $`t y^2 = x^3 + 3Ax - 2B^2`$. Substitute $`X = t x, Y = t^2 y`$ to clear $`t`$ from $`y^2`$:

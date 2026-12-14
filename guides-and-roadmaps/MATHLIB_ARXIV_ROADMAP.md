@@ -2,7 +2,8 @@
 
 **SVH ✧ Silver Horses — ⚜ The Philosophers (Position Paper & Technical Roadmap for Mathlib4 and arXiv)**
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)
-**Date:** December 13, 2026
+**Date:** December 14, 2026
+**Companion Suite:** [Published Article: High-School Fraction to Complex Fractals](ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md) · [Dual-Scale Circle Study Guide](FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md) · [High School Algebra + Calculus Guide](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md) · [12-Stage Master Study Notes](ALGEBRAIC_JOURNEY_MASTER_NOTES.md)
 **Live Verified Repository:** `https://github.com/svh-silverhorses/svh-beal-conjecture` (`65/65` CI-passing Lean 4 theorems)
 **Permanent Zenodo Archive:** `DOI: 10.5281/zenodo.25140123` (`https://doi.org/10.5281/zenodo.25140123`, Release `v1.0.0`)
 **Official RFC 3161 Timestamp:** `Dec 13 17:11:11 2026 GMT` (DigiCert TSA Serial `0xCE794BB472225EC78C7B287426F8A7E3`, `OFFICIAL_TIMESTAMP.tsr`)
@@ -90,7 +91,7 @@ Every single major ingredient needed to move from `Polynomial.flt_catalan` to in
 |---|---:|---|
 | **Pillar 1: Tate's Algorithm & Frey–Hellegouarch Conductors** | `0` *(only 1 remark in `Weierstrass.lean`)* | Cannot state or prove minimal discriminant, Kodaira reduction types (`III*`, `I_n`), or conductor exponents $`f_2, f_3`$ of $`E_{(+B^2, A)}`$ |
 | **Pillar 2: Galois Representations, Modularity & Ribet Level Lowering** | `0` *(active Imperial FLT 2029 blueprint)* | Cannot formalize Wiles/BCDT modularity or Ribet level lowering from $`\Delta = -1728 C^p`$ to level $`N \in \{27, 32, 54, 96, 108, 288, 864, 1728\}`$ |
-| **Pillar 3: Symplectic Criteria & Halberstadt Local Root Numbers** | `0` *(SVH `ProofE`/`ProofF` is first Lean 4 work!)* | Cannot formalize quaternion-algebra normalizer obstructions ($`Q_8, \mathrm{Dic}_{12}`$) or 2-adic root-number tables inside Mathlib |
+| **Pillar 3: Symplectic Criteria & Halberstadt Local Root Numbers** | `0` *(SVH `ProofE`/`ProofF` is first Lean 4 work)* | Cannot formalize quaternion-algebra normalizer obstructions ($`Q_8, \mathrm{Dic}_{12}`$) or 2-adic root-number tables inside Mathlib |
 | **Pillar 4: Chabauty, Quadratic Chabauty & Faltings's Theorem** | `0` | Cannot formalize finite rational-point proofs on $`X_0(11)`$, $`Z_0(11) \to E_{396}`$, $`X_{\mathrm{ns}}^+(13)`$ ("Cursed Curve"), or $`X_{\mathrm{ns}}^+(121)`$ |
 | **Pillar 5: Hypergeometric Motives & Effective Szpiro / Baker Bounds** | `0` | Cannot formalize finite-field Beukers–Cohen–Mellit Gauss-sum traces, hypergeometric monodromy, or subexponential/effective `abc` bounds |
 
@@ -103,7 +104,7 @@ Every single major ingredient needed to move from `Polynomial.flt_catalan` to in
 3. **Connect `DivisionPolynomial` & `Height/EllipticCurve` to Explicit Descent (Months 6–12):**
    - Formalize the Ferrari cubic resolvent of $`\psi_3(x)`$ on Mathlib's `DivisionPolynomial` (connecting `A03` symplectic inertia to Mathlib's elliptic curve API) and combine Stoll's `approx_parallelogram_law` with explicit canonical height bounds on `121b1` (`|h(nP_0) - 0.08988 n^2| <= 1.5040`).
 4. **Formalize Finite-Field Hypergeometric Sums (Beukers–Cohen–Mellit) in Mathlib (Months 6–12):**
-   - Mathlib ALREADY has Gauss sums (`NumberTheory/LegendreSymbol/QuadraticChar/GaussSum.lean`) and cyclotomic fields (`NumberTheory/Cyclotomic/`). Defining finite-field hypergeometric sums $`H_q(\alpha; \beta \mid t)`$ over `ZMod q` requires **zero** cohomology and immediately enables kernel-checked trace-sparsity proofs like our `96/169 (56.8%)` bound at $`q = 157`$!
+   - Mathlib ALREADY has Gauss sums (`NumberTheory/LegendreSymbol/QuadraticChar/GaussSum.lean`) and cyclotomic fields (`NumberTheory/Cyclotomic/`). Defining finite-field hypergeometric sums $`H_q(\alpha; \beta \mid t)`$ over `ZMod q` requires **zero** cohomology and immediately enables kernel-checked trace-sparsity proofs like our `96/169 (56.8%)` bound at $`q = 157`$.
 5. **Integrate with Imperial's FLT Modularity Pipeline (2026–2029+):**
    - Once Imperial's Lean 4 FLT formalization lands Galois representations, Hecke algebras, and Ribet level lowering into Mathlib, our existing **65 verified theorems** plug directly into the top of that stack to produce end-to-end unconditional Lean 4 proofs of entire Beal signature families.
 
@@ -118,9 +119,9 @@ While `Polynomial.flt_catalan` closes $`k[X]`$, our live December 2026 arXiv aud
 | Open Target | Pre-Sept 2026 Peer-Reviewed Status | Late-2026 Preprint Status *(Pending Peer Review)* | Remaining Open Problem |
 |---|---|---|---|
 | **Gate 3: `(3, 5, 7)`** ($`S = 71/105`$) | **OPEN** (Darmon $`C_5`$ has $`A^6 \pmod 7`$ bad-prime leak) | `arXiv:2609.26996` (Sept 2026) claims unconditional computer-assisted closure (Fano resolvents + genus-3 smooth plane quartics over $`\mathbb{Q}(\sqrt{-7})`$ + $`\mathbb{Q}(\sqrt{5})`$ level lowering) | Independent peer verification & independent replay/formalization of computer certificates |
-| **Gate 2: `(3, 4, 11)`** ($`S = 89/132`$) | **GRH-only** (FNS 2020); SVH `A03` unconditionally cut non-CM twists **`6 → 3`** | Manvir Jaswal (Oct 2026) claims unconditional closure of $`x^2 + y^3 = z^n`$ for $`n = 11, 17, 19`$ + `arXiv:2611.25183` (Nov 2026, $`X_{\mathrm{ns}}^+(121)`$ has 7 CM points) | Independent peer verification; note **$`n = 13`$ is NOT in Jaswal's unconditional `{11, 17, 19}` list!** |
+| **Gate 2: `(3, 4, 11)`** ($`S = 89/132`$) | **GRH-only** (FNS 2020); SVH `A03` unconditionally cut non-CM twists **`6 → 3`** | Manvir Jaswal (Oct 2026) claims unconditional closure of $`x^2 + y^3 = z^n`$ for $`n = 11, 17, 19`$ + `arXiv:2611.25183` (Nov 2026, $`X_{\mathrm{ns}}^+(121)`$ has 7 CM points) | Independent peer verification; note **$`n = 13`$ is NOT in Jaswal's unconditional `{11, 17, 19}` list.** |
 | **Tier-4 Wall: `(3, 3, p)`** ($`p > 10^9, p \equiv 1 \pmod 3`$) | **OPEN** ($`1^3 + 2^3 = 3^2`$ blocks Frey curves) | Manvir Jaswal (Oct 2026 Hexagon preprint) claims full closure via rank-3 hypergeometric motives over $`\mathbb{Q}(\sqrt{-3})`$ + Calegari–Emerton–Gee | High-scrutiny refereeing of automorphy lifting for rank-3 $`\mathbb{Q}(\sqrt{-3})`$ motives at 3-adic MUM points |
-| **NEW `#1` Open Unconditional Signature: `(3, 4, 13)`** ($`S = 103/156`$) | **OPEN** | **STILL OPEN UNCONDITIONALLY** (GRH-only even in Jaswal Oct 2026!) | **Immediate #1 arXiv target!** $`X_{\mathrm{ns}}^+(13)`$ is ALREADY unconditionally sealed (*Annals* 2019, BDMTV), and SVH `A03` cuts non-CM twists **`6 → 3`** verbatim! |
+| **NEW `#1` Open Unconditional Signature: `(3, 4, 13)`** ($`S = 103/156`$) | **OPEN** | **STILL OPEN UNCONDITIONALLY** (GRH-only even in Jaswal Oct 2026) | **Immediate #1 arXiv target:** $`X_{\mathrm{ns}}^+(13)`$ is ALREADY unconditionally sealed (*Annals* 2019, BDMTV), and SVH `A03` cuts non-CM twists **`6 → 3`** verbatim. |
 | **Gate 1: Effective Modified Szpiro / `abc`** | **OPEN** (Pasten 2024 *Invent. Math.* / *JNT* gives subexponential $`\exp(\mathrm{rad}^\varepsilon)`$) | **STILL 100% OPEN** — no polynomial $`C_0 N^8`$ bound exists | **The single global bottleneck** for closing ALL remaining Beal signatures simultaneously |
 
 ### 3.2 Actionable Next Steps for arXiv Researchers
@@ -145,14 +146,14 @@ While `Polynomial.flt_catalan` closes $`k[X]`$, our live December 2026 arXiv aud
 H\left(0, \tfrac{1}{4}, \tfrac{3}{4};\, \tfrac{1}{3}, \tfrac{1}{3}, \tfrac{1}{3} \;\mid\; t = -\frac{A^3}{B^4}\right), \qquad \gamma = \sum \beta_j - \sum \alpha_j = 0 \in \mathbb{Z}.
 ```
 
-Because $`\gamma = 0`$, local monodromy at $`t = 1`$ ($`q \mid C`$) is **unipotent (eliminating the tame $`C_6`$ $`A_2`$-cusp wall of $`\mathcal{P}_{3,4,11}`$!), its exact Frobenius traces lie in $`\mathbb{Z}[\omega]`$ (verified to `1.14e-12` via BCM Gauss sums), and it realizes only `96/169` (`56.8%`)** of $`\mathbb{Z}[\omega]/(13)`$ traces at $`q = 157`$ (and by Pigeonhole Principle at most **`35/169 = 20.7%`** at $`q = 37`$!). Proving modularity & level lowering of this rank-3 $`\mathbb{Q}(\sqrt{-3})`$ motive is the sharpest direct path to closing `(3, 4, 13)` unconditionally.
+Because $`\gamma = 0`$, local monodromy at $`t = 1`$ ($`q \mid C`$) is **unipotent (eliminating the tame $`C_6`$ $`A_2`$-cusp wall of $`\mathcal{P}_{3,4,11}`$), its exact Frobenius traces lie in $`\mathbb{Z}[\omega]`$ (verified to `1.14e-12` via BCM Gauss sums), and it realizes only `96/169` (`56.8%`)** of $`\mathbb{Z}[\omega]/(13)`$ traces at $`q = 157`$ (and by Pigeonhole Principle at most **`35/169 = 20.7%`** at $`q = 37`$). Proving modularity & level lowering of this rank-3 $`\mathbb{Q}(\sqrt{-3})`$ motive is the sharpest direct path to closing `(3, 4, 13)` unconditionally.
 3. **arXiv Step 3 — Extend Zero-Wall Hypergeometric Motives Across Infinite Families `(3, 4, p)` and `(3, 5, p)`:**
    - Our exhaustive sieve (`beal_theorem_discovery_sieve.db`) cataloged **77 zero-wall hypergeometric motives** ($`\gamma \in \mathbb{Z}`$) over $`\mathbb{Q}`$, $`\mathbb{Q}(\sqrt{-3})`$, and $`\mathbb{Q}(i)`$, including our new Rank-4 Eisenstein `(3, 5, p)` motive $`H(\frac{1}{5}, \frac{2}{5}, \frac{3}{5}, \frac{4}{5}; 0, \frac{2}{3}, \frac{2}{3}, \frac{2}{3})`$ ($`\gamma = 0`$) alongside Pacetti–Villagra Torcomian's (`arXiv:2512.17845`) rational Rank-4 motive $`H(\frac{1}{5}, \frac{2}{5}, \frac{3}{5}, \frac{4}{5}; 0, 0, \frac{1}{3}, \frac{2}{3})`$ ($`\gamma = -1`$). Removing the large-image conjecture and $`3 \nmid c`$ condition on `(5, p, 3)` would collapse an entire infinite family of Beal signatures.
-4. arXiv Step 4 — Break Gate 1 Using Proof-Collision Leverage ($`C_0 \le 10^{21.15} \to 10^{27.14}`$):
+4. **arXiv Step 4 — Break Gate 1 Using Proof-Collision Leverage ($`C_0 \le 10^{21.15} \to 10^{27.14}`$):**
    - Closing Beal **for all exponents simultaneously** still requires breaking the exponential-vs-polynomial bifurcation wall in effective Szpiro / `abc` (moving past Pasten's 2024 subexponential Shimura-curve bound $`\exp(\mathrm{rad}^\varepsilon)`$ to a polynomial exponent $`6 + \eta < 9.087`$ on pure-power Frey curves).
    - **Crucial leverage from SVH Proof-Collision Inversion (`ProofD` + `ProofE` + `ProofF`, Lean-verified):** Because our Generation-8 ARM64 NEON mesh has already exhaustively certified **174/174** open signatures up to $`10^{38.5}`$ to $`10^{54}`$ (`482T+` checks, `0` coprime hits, `3.90 T/s` peak), analytic number theorists do **NOT** need a tiny Szpiro constant $`C_0 \approx 1`$:
-     - At Tier 3 (`(3,5,7)` floor $`10^{38.5}`$): **any** effective restricted Modified Szpiro bound at $`6 + \eta = 8.00`$ with $`C_0 \le 10^{21.15}`$ closes the entire Beal Conjecture unconditionally!
-     - Once `(3,5,7)`, `(3,4,11)`, and `(3,3,p)` are peer-verified, the ceiling on `(3,4,13)` (Gen-8 floor $`10^{40.0}`$) expands by **nearly a millionfold to $`C_0 \le 10^{27.14}`$ (and $`C_0 \le 10^{35.87}`$ past `(3,4,13)` on `(3,4,23)`!), with Modified Szpiro threshold jumping past `9.000` to `936/103 = 9.0874`**!
+     - At Tier 3 (`(3,5,7)` floor $`10^{38.5}`$): **any** effective restricted Modified Szpiro bound at $`6 + \eta = 8.00`$ with $`C_0 \le 10^{21.15}`$ closes the entire Beal Conjecture unconditionally.
+     - Once `(3,5,7)`, `(3,4,11)`, and `(3,3,p)` are peer-verified, the ceiling on `(3,4,13)` (Gen-8 floor $`10^{40.0}`$) expands by **nearly a millionfold to $`C_0 \le 10^{27.14}`$ (and $`C_0 \le 10^{35.87}`$ past `(3,4,13)` on `(3,4,23)`), with Modified Szpiro threshold jumping past `9.000` to `936/103 = 9.0874`**.
 
 ---
 
@@ -164,7 +165,7 @@ Every claim in this problem statement is backed by open, reproducible, privacy-s
 - **Green GitHub Actions Verification Run:** `https://github.com/svh-silverhorses/svh-beal-conjecture/actions/runs/49050713473` (`65/65` Lean 4 theorems, `9165/9165` Mathlib cache, `0 sorryAx`, standard axioms only)
 - **Key Formal Proof Closing Polynomial Beal:** `lean4-formal-proofs/SvhBeal/ProofF_MathlibFLT_Hypergeometric.lean` (`SvhBeal.ProofF.beal_polynomial_unconditional`, calling Mathlib's `Polynomial.flt_catalan`)
 - **Complete 11-Paper arXiv Suite:** `arxiv-papers/01-..11-/main.tex` (11 sequentially numbered manuscripts, Series I–XI) (100% ASCII, `0` broken refs/cites/braces, `0` private info)
-- **Companion Study Guides & 3D Visualizers:** `guides-and-roadmaps/ALGEBRAIC_JOURNEY_MASTER_NOTES.md`, `guides-and-roadmaps/ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md`, and `interactive-3d-visualizers/beal_proof_collision_3d.html`
+- **Companion Guides, Articles, Visual Atlas & 3D Visualizers:** [ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md](ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md), [FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md](FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md), [ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md), [ALGEBRAIC_JOURNEY_MASTER_NOTES.md](ALGEBRAIC_JOURNEY_MASTER_NOTES.md), the **19-figure Visual Lesson Atlas** (`guides-and-roadmaps/diagrams/`), and `interactive-3d-visualizers/beal_proof_collision_3d.html`
 - **Cryptographic Priority Timestamp:** `OFFICIAL_TIMESTAMP.txt` & DigiCert RFC 3161 TSA token `OFFICIAL_TIMESTAMP.tsr` (`Dec 13 17:11:11 2026 GMT`)
 - **Audit & Discovery Databases:** `computational-engines/closure-audit-and-discovery/svh_closure_audit_results.json` (`629` SQL rows / `1,283` invariants / `0` anomalies) and `computational-engines/closure-audit-and-discovery/beal_theorem_discovery_sieve.json` (`77` zero-wall hypergeometric motives, Mathlib v4.37.0-rc2 gap map, and 2026 arXiv audit)
 

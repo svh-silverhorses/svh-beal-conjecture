@@ -5,7 +5,7 @@
 **SVH ✧ Silver Horses — ⚜ The Philosophers**
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)
 **Date:** December 14, 2026
-**Companion to:** [High School Algebra + Calculus Guide](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md) & [Master Study Notes](ALGEBRAIC_JOURNEY_MASTER_NOTES.md)
+**Companion to:** [Published Article](ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md) · [High School Algebra + Calculus Guide](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md) · [Master Study Notes](ALGEBRAIC_JOURNEY_MASTER_NOTES.md) · [Mathlib4 & arXiv Roadmap](MATHLIB_ARXIV_ROADMAP.md)
 
 ---
 
