@@ -47,35 +47,47 @@ Both original handwritten notebook sheets have been redrawn below into high-cont
 
 ---
 
-## 2. Origin Prompt & Structural Interpretation
+## 2. Conclusions & Mathematical Bridge: Drawing the Fractal Relationship Between the Algebraic Expression and the Complex Number Plane
 
-> **Author's Prompt:**
-> *"Tell me how from this note, I was able to draw fractal relationship between the algebraic expression + the complex number plane."*
+Moving directly from elementary quadratic factoring on a sheet of paper to a finely graduated circle in the complex plane establishes a concrete geometric bridge. The overarching conclusion is that **once a rational algebraic expression is read as a circle-preserving map acting on the extended complex number plane $`\widehat{\mathbb{C}} = \mathbb{C} \cup \{\infty\}`$, the drawn Argand circle becomes the exact visual mechanism linking pure algebra to fractal geometry.**
 
-### Core Mathematical Bridge
+### 2.1 Algebraic Reduction & Singularity Structure (From Formula to Complex Map)
 
-These two notebook pages move straight from elementary quadratic factoring to a geometric complex-plane diagram anchored on a circle. The fractal relationship emerges naturally once the rational expression is viewed as a **complex-plane map** acting repeatedly on circles and points:
-
-1. **Algebraic reduction (Page 1):**
-   Starting from
+Starting with the degree-2 rational expression from Figure 1A, factoring numerator and denominator exposes both its hidden cancellation and its infinite pole before a single curve is plotted:
 
 ```math
-\frac{x^2 - 9}{x^2 - x - 6},
+R(x) = \frac{x^2 - 9}{x^2 - x - 6} = \frac{(x - 3)(x + 3)}{(x - 3)(x + 2)}.
 ```
 
-   factoring gives $`x^2 - 9 = (x - 3)(x + 3)`$ and $`x^2 - x - 6 = (x - 3)(x + 2)`$. Canceling $`(x - 3)`$ (while preserving the domain restriction $`x \ne 3`$) produces the reduced rational function
+The algebra immediately separates two distinct singularities (confirmed by the auxiliary factor checks $`x^2 - 5x - 14 = (x - 7)(x + 2)`$ and $`x^2 - x - 6 = (x - 3)(x + 2)`$):
+
+- **Removable hole at $`x = 3`$:** Canceling the common linear factor $`(x - 3)`$ removes the $`0/0`$ indeterminate form while preserving the domain restriction $`x \ne 3`$, where the expression approaches the finite height $`\lim_{x \to 3} R(x) = \frac{6}{5} = 1.2`$.
+- **Vertical pole at $`x = -2`$:** The surviving denominator factor $`(x + 2)`$ vanishes at $`x = -2`$, sending output magnitudes to $`\infty`$.
+
+Promoting the real variable $`x`$ to a complex number $`z = a + bi \in \widehat{\mathbb{C}}`$ turns the reduced expression into a **Möbius transformation** written in shift–invert–shift form:
 
 ```math
 f(z) = \frac{z + 3}{z + 2} = 1 + \frac{1}{z + 2} \qquad (z \ne 3,\; z \ne -2).
 ```
 
-2. **Complex-plane circle geometry (Pages 1 and 2):**
-   On the extended complex plane $`\widehat{\mathbb{C}} = \mathbb{C} \cup \{\infty\}`$, $`f(z) = \frac{z + 3}{z + 2}`$ is a **Möbius transformation**. Every Möbius map is **conformal** (preserves local angles) and maps **generalized circles** (circles or straight lines) to generalized circles. Placing the simplified formula beside a finely graduated Argand circle provides the exact geometric arena to watch $`f(z)`$ transform circles into nested circles.
+### 2.2 The Geometric Bridge: Why the Graduated Argand Circle Connects Algebra to Complex Dynamics
 
-3. **Where fractal geometry enters:**
-   Viewing $`f : \widehat{\mathbb{C}} \to \widehat{\mathbb{C}}`$ dynamically opens two classical routes to fractals:
-   - **Degree-2 rational iteration (Julia sets):** Although the reduced map has degree $`1`$, the original unreduced formula is degree $`2`$. Any complex perturbation that breaks exact $`(z - 3)`$ cancellation restores genuine degree-2 rational dynamics whose Julia set is an intricate fractal.
-   - **Self-similar circle families (Möbius & Schottky packings):** Repeatedly applying circle-preserving Möbius transformations together with rotational/inversion symmetries of the circle generates self-similar constellations of nested or tangent circles whose limit set is fractal.
+Written as $`f(z) = 1 + \frac{1}{z + 2}`$, every algebraic symbol corresponds to an exact geometric motion on the 2D complex number plane:
+
+1. **Shift ($`z \mapsto z + 2`$):** Translate the complex plane $`2`$ units right so the pole sits at the origin.
+2. **Circle inversion ($`u \mapsto \frac{1}{u}`$):** Reflect points across the unit circle (swapping interior and exterior while flipping angles across the real axis).
+3. **Shift ($`v \mapsto v + 1`$):** Translate the inverted plane $`1`$ unit right so $`z \to \infty`$ lands on the finite anchor $`w = 1`$.
+
+Because translations and inversions are **conformal** (they preserve local angles) and map **generalized circles** (ordinary circles or straight lines) to generalized circles, a circle on the Argand plane is the natural geometric canvas for $`f(z)`$. Placing the dual-scale `12 : 72` wheel beside the factoring — complete with quarter-hour steps ($`\Delta h = 0.25`$), the clockwise inner spiral loop, and the `1.5 / 9` radius vector — physically draws the bridge between algebra and complex geometry: the circle serves as the **seed object** whose radii, angular steps, and marked outputs ($`f(0) = 1.5`$, $`f(2) = 1.25`$, $`f(-1) = 2`$, $`f(-1.5) = 3`$) track how $`f(z)`$ bends, contracts, and nests circles across $`\widehat{\mathbb{C}}`$.
+
+### 2.3 Core Conclusions: Two Exact Routes from This Bridge to Fractal Geometry
+
+Treating the formula dynamically as a map acting repeatedly on $`\widehat{\mathbb{C}}`$ leads to two complementary fractal conclusions (visualized quantitatively in Section 4 and Figure 3):
+
+1. **Degree-2 Rational Dynamics Generate Fractal Julia Sets:**
+   On its own, the reduced degree-1 Möbius map $`f(z) = \frac{z + 3}{z + 2}`$ has smooth hyperbolic dynamics — orbits repel from $`z_- \approx -2.3028`$ and contract cleanly into the attracting fixed point $`z_+ \approx 1.3028`$. However, the **unreduced expression** $`\frac{z^2 - 9}{z^2 - z - 6}`$ is a **degree-2 rational map**. Any small complex perturbation $`\varepsilon \ne 0`$ that breaks exact $`(z - 3)`$ cancellation restores genuine degree-2 iteration via $`R_\varepsilon(z) = \frac{z^2 - 9 + \varepsilon}{z^2 - z - 6}`$. Under repeated application of $`R_\varepsilon`$, the two poles ($`z = -2`$ and $`z = 3`$) fold preimages endlessly across every scale, and coloring the complex plane by orbit escape or basin convergence reveals a **self-similar fractal Julia set**.
+2. **Conformal Circle Preservation Generates Self-Similar Circle Constellations:**
+   Because Möbius maps preserve the family of circles conformally, repeatedly applying $`f(z)`$ alongside inversions or the rotational symmetries encoded on the `12 : 72` clock (such as 6-fold and 12-fold turns) recursively packs shrunken copies of the seed circle inside and around itself. In the iteration limit, these nested and tangent circle families build **Apollonian- and Schottky-type self-similar constellations** whose limit set is fractal. The single graduated circle drawn in Figures 1A and 1B is the geometric seed of that process, and its numerical labels mark the opening coordinates along the bridge.
 
 ---
 
