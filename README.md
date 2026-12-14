@@ -15,7 +15,7 @@ A^x + B^y = C^z, \qquad x, y, z \ge 3, \qquad \gcd(A, B, C) = 1.
 ## Start Here (Guides & Priority Proof)
 
 - **New to the project?** Start with the [Published Article: From a High-School Fraction to Complex-Plane Fractals](guides-and-roadmaps/ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md), the [Dual-Scale Circle Study Guide](guides-and-roadmaps/FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md), the [High School Algebra + Calculus Edition Guide](guides-and-roadmaps/ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md), or the [12-Stage Master Study Notes & Thinking Process](guides-and-roadmaps/ALGEBRAIC_JOURNEY_MASTER_NOTES.md).
-- **Researchers, AMS Referees & Mathlib4 contributors:** Start with the [Track A Consolidated AMS Submission Manuscript (`amsart` LaTeX)](arxiv-papers/12-ams-consolidated-submission/main.tex) + [AMS Cover Letter](arxiv-papers/12-ams-consolidated-submission/COVER_LETTER_AMS_MCOM.md) (and ready-to-upload tarball [`SVH_TrackA_AMS_Consolidated_Submission.tar.gz`](arxiv-papers/12-ams-consolidated-submission/SVH_TrackA_AMS_Consolidated_Submission.tar.gz)), or read [From `Polynomial.flt_catalan` to ℤ — The Mathlib4 & arXiv Roadmap](guides-and-roadmaps/MATHLIB_ARXIV_ROADMAP.md).
+- **Researchers, AMS Referees & Mathlib4 contributors:** Read the [Track A AMS Submission — Illustrated Companion Edition (5 Diagrams)](arxiv-papers/12-ams-consolidated-submission/TRACK_A_AMS_ILLUSTRATED_COMPANION.md), inspect the classic [`amsart` LaTeX manuscript (`main.tex`)](arxiv-papers/12-ams-consolidated-submission/main.tex) + [AMS Cover Letter](arxiv-papers/12-ams-consolidated-submission/COVER_LETTER_AMS_MCOM.md) (tarball [`SVH_TrackA_AMS_Consolidated_Submission.tar.gz`](arxiv-papers/12-ams-consolidated-submission/SVH_TrackA_AMS_Consolidated_Submission.tar.gz)), or see [From `Polynomial.flt_catalan` to ℤ — The Mathlib4 & arXiv Roadmap](guides-and-roadmaps/MATHLIB_ARXIV_ROADMAP.md).
 - **Cryptographic Priority Timestamp:** [OFFICIAL_TIMESTAMP.txt](OFFICIAL_TIMESTAMP.txt) & DigiCert RFC 3161 TSA token (`OFFICIAL_TIMESTAMP.tsr`, `Dec 13 17:11:11 2026 GMT`, Serial `0xCE794BB472225EC78C7B287426F8A7E3`).
 
 ---
@@ -68,7 +68,7 @@ svh-beal-conjecture/
 │   ├── 09-beal-3411-modularity-and-z0-11/
 │   ├── 10-tier4-neon-crt-darmon-c5-and-collision/
 │   ├── 11-a03-twist-kills-eisenstein-motives-gen8/
-│   └── 12-ams-consolidated-submission/                # Standalone AMS amsart paper, cover letter & ready-to-upload .tar.gz
+│   └── 12-ams-consolidated-submission/                # Classic AMS amsart paper, Illustrated Companion, cover letter & .tar.gz
 ├── computational-engines/
 │   ├── cpp-neon-sieves/                               # C++20 256-bit ARM64 NEON CRT, (3,4,11) & CF-descent engines + Makefile
 │   ├── python-symbolic-audits/                        # Symbolic cover, Tate, Prong A, Bareiss & Proof-Collision scripts
