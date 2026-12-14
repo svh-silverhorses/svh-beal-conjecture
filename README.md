@@ -15,7 +15,7 @@ A^x + B^y = C^z, \qquad x, y, z \ge 3, \qquad \gcd(A, B, C) = 1.
 ## Start Here (Guides & Priority Proof)
 
 - **New to the project?** Start with the [Published Article: From a High-School Fraction to Complex-Plane Fractals](guides-and-roadmaps/ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md), the [Dual-Scale Circle Study Guide](guides-and-roadmaps/FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md), the [High School Algebra + Calculus Edition Guide](guides-and-roadmaps/ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md), or the [12-Stage Master Study Notes & Thinking Process](guides-and-roadmaps/ALGEBRAIC_JOURNEY_MASTER_NOTES.md).
-- **Researchers, AMS Referees & Mathlib4 contributors:** Read the [Track A AMS Submission — Illustrated Companion Edition (5 Diagrams)](arxiv-papers/12-ams-consolidated-submission/TRACK_A_AMS_ILLUSTRATED_COMPANION.md), inspect the classic [`amsart` LaTeX manuscript (`main.tex`)](arxiv-papers/12-ams-consolidated-submission/main.tex) + [AMS Cover Letter](arxiv-papers/12-ams-consolidated-submission/COVER_LETTER_AMS_MCOM.md) (tarball [`SVH_TrackA_AMS_Consolidated_Submission.tar.gz`](arxiv-papers/12-ams-consolidated-submission/SVH_TrackA_AMS_Consolidated_Submission.tar.gz)), or see [From `Polynomial.flt_catalan` to ℤ — The Mathlib4 & arXiv Roadmap](guides-and-roadmaps/MATHLIB_ARXIV_ROADMAP.md).
+- **Researchers, AMS Referees & Mathlib4 contributors:** Read the [AMS Consolidated Submission — Illustrated Companion Edition (5 Diagrams)](arxiv-papers/12-ams-consolidated-submission/AMS_ILLUSTRATED_COMPANION.md), inspect the classic [`amsart` LaTeX manuscript (`main.tex`)](arxiv-papers/12-ams-consolidated-submission/main.tex) + [AMS Cover Letter](arxiv-papers/12-ams-consolidated-submission/COVER_LETTER_AMS_MCOM.md) (tarball [`SVH_AMS_Consolidated_Submission.tar.gz`](arxiv-papers/12-ams-consolidated-submission/SVH_AMS_Consolidated_Submission.tar.gz)), or see [From `Polynomial.flt_catalan` to ℤ — The Mathlib4 & arXiv Roadmap](guides-and-roadmaps/MATHLIB_ARXIV_ROADMAP.md).
 - **Cryptographic Priority Timestamp:** [OFFICIAL_TIMESTAMP.txt](OFFICIAL_TIMESTAMP.txt) & DigiCert RFC 3161 TSA token (`OFFICIAL_TIMESTAMP.tsr`, `Dec 13 17:11:11 2026 GMT`, Serial `0xCE794BB472225EC78C7B287426F8A7E3`).
 
 ---
@@ -56,7 +56,7 @@ svh-beal-conjecture/
 │       ├── ProofD_Collision.lean                      # AM-GM Q^3 bound, 2^12 cancellation & inversion law
 │       ├── ProofE_A03_EisensteinPicard.lean           # A03 6->3 kills, Eisenstein Picard, H_{3,5,7} & Gen-8 bounds
 │       └── ProofF_MathlibFLT_Hypergeometric.lean      # Unconditional Mathlib k[X] Beal, (3,4,13) & zero-wall motives
-├── arxiv-papers/                                      # 11 archived Series I-XI manuscripts + Track A AMS consolidated submission
+├── arxiv-papers/                                      # 11 archived Series I-XI manuscripts + Consolidated AMS submission
 │   ├── 01-eisenstein-descent-and-cubic-slice/
 │   ├── 02a-abc-hall-fermat-catalan-frontier/
 │   ├── 02b-10b-abc-and-cayley-gauss-hall/

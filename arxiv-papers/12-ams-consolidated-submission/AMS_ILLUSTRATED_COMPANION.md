@@ -1,12 +1,12 @@
 # Machine-Checked Obstructions, Proof-Collision Thresholds, and Zero-Wall Eisenstein Hypergeometric Motives for the Beal Conjecture
 
-**Illustrated Companion Edition to the Track A AMS *Mathematics of Computation* Submission (`main.tex`, `amsart`)**
+**Illustrated Companion Edition to the AMS *Mathematics of Computation* Submission (`main.tex`, `amsart`)**
 
 **SVH ✧ Silver Horses — ⚜ The Philosophers**
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)
 **Date:** December 14, 2026
 **MSC 2020:** Primary `11D41`, `11Y50`; Secondary `11F80`, `11G05`, `11G30`, `33C20`, `68V15`
-**Formal LaTeX Submission Package:** [AMS `amsart` Manuscript (`main.tex`)](main.tex) · [AMS Cover Letter](COVER_LETTER_AMS_MCOM.md) · [Ready-to-Upload Tarball (`SVH_TrackA_AMS_Consolidated_Submission.tar.gz`)](SVH_TrackA_AMS_Consolidated_Submission.tar.gz)
+**Formal LaTeX Submission Package:** [AMS `amsart` Manuscript (`main.tex`)](main.tex) · [AMS Cover Letter](COVER_LETTER_AMS_MCOM.md) · [Ready-to-Upload Tarball (`SVH_AMS_Consolidated_Submission.tar.gz`)](SVH_AMS_Consolidated_Submission.tar.gz)
 **Companion Guides & Archive:** [High School Algebra + Calculus Guide](../../guides-and-roadmaps/ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md) · [12-Stage Master Study Notes](../../guides-and-roadmaps/ALGEBRAIC_JOURNEY_MASTER_NOTES.md) · [Mathlib4 & arXiv Roadmap](../../guides-and-roadmaps/MATHLIB_ARXIV_ROADMAP.md) · [Fractal Bridge Article](../../guides-and-roadmaps/ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md)
 **Public Verification & Priority:** `https://github.com/svh-silverhorses/svh-beal-conjecture` (`65/65` CI-green Lean 4 theorems) · Zenodo DOI `10.5281/zenodo.25140123` · DigiCert RFC 3161 TSA (`Dec 13 17:11:11 2026 GMT`)
 
@@ -255,7 +255,7 @@ Direct Beukers–Cohen–Mellit finite-field Gauss-sum evaluation of our Rank-3 
 ![Figure 5: Complete Architectural Blueprint from 65 Verified Lean 4 Theorems and 5 Missing Mathlib4 Pillars to the 3 Final Doors to Z](../../guides-and-roadmaps/diagrams/fig12_stage11_12_mathlib_roadmap_two_doors.png)
 
 > **How to Read Figure 5 (Sections 6 & 7 — Architectural Blueprint from $`k[X]`$ to $`\mathbb{Z}`$):**
-> - **Bottom Emerald Layer (Verified Today):** `65/65` CI-green Lean 4 theorems (`0 sorryAx`, standard axioms only), unconditional Polynomial Beal closure over $`k[X]`$ via `Polynomial.flt_catalan`, `174/174` CRT floors (`482T+` checks), archived Series I–XI + Track A AMS submission, Zenodo DOI `10.5281/zenodo.25140123`, and DigiCert RFC 3161 timestamp.
+> - **Bottom Emerald Layer (Verified Today):** `65/65` CI-green Lean 4 theorems (`0 sorryAx`, standard axioms only), unconditional Polynomial Beal closure over $`k[X]`$ via `Polynomial.flt_catalan`, `174/174` CRT floors (`482T+` checks), archived Series I–XI + Consolidated AMS submission, Zenodo DOI `10.5281/zenodo.25140123`, and DigiCert RFC 3161 timestamp.
 > - **Middle Amber Layer (5 Missing Mathlib 4 Pillars):** Mining all `8,762` compiled modules of Mathlib `v4.37.0-rc2` confirmed `0` existing files across all five arithmetic-geometry pillars needed for end-to-end integer Generalized Fermat formalization.
 > - **Top Row (3 Final Doors to $`\mathbb{Z}`$):** Door A strikes `(3, 4, 13)` via our Rank-3 Eisenstein motive; Door B converts subexponential `abc`/Szpiro to any polynomial bound $`C_0 \le 10^{21.15}`$ (`10^{27.14}` post-`(3,4,13)`); Door C builds the 5 missing pillars in Mathlib 4.
 

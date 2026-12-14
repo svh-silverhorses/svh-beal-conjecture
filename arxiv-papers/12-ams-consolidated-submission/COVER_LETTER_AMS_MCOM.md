@@ -1,4 +1,4 @@
-# Cover Letter — AMS *Mathematics of Computation* Submission (Track A Consolidated Manuscript)
+# Cover Letter — AMS *Mathematics of Computation* Submission (Consolidated Manuscript)
 
 **To:** Editorial Board, *Mathematics of Computation* (American Mathematical Society)  
 **Subject:** Manuscript Submission — *Machine-Checked Obstructions, Proof-Collision Thresholds, and Zero-Wall Eisenstein Hypergeometric Motives for the Beal Conjecture*  
