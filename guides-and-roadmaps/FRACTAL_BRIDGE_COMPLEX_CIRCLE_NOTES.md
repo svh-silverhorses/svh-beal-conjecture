@@ -123,7 +123,7 @@ hits those exact handwritten marks one after another:
 
 | Input $`z`$ | Exact Output $`w = f(z)`$ | Scaled Inner Value ($`6w`$) | Where It Lands on the Handwritten Circle |
 | :---: | :---: | :---: | :--- |
-| $`z = -3`$ | **$`0`$** | $`0`$ | Top zero anchor (`72 | 0`) |
+| $`z = -3`$ | **$`0`$** | $`0`$ | Top zero anchor (`72 / 0`) |
 | $`z \to \infty`$ | **$`1`$** | $`6`$ | Exact **`1`** tick — directly matches **$`\lim_{H \to 1}`$** on Page 2 |
 | $`z \to 3`$ (hole) | **$`\frac{6}{5} = 1.2`$** | $`7.2`$ | Removable hole height, right next to the **`1.25`** tick |
 | $`z = 2`$ | **$`\frac{5}{4} = 1.25`$** | $`7.5`$ | Exact **`1.25`** tick on both photos (and $`f(2i) = 1.25 - 0.25i`$) |
@@ -188,5 +188,5 @@ Because a single degree-1 Möbius map is hyperbolic with smooth attracting/repel
 Looking back at these two handwritten pages alongside our 12-stage Beal Conjecture roadmap reveals a remarkably straight intellectual line:
 
 1. **Stage 0 ([Mandelbrot Iteration & Boundary Funnels](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md#stage-0--the-spark-mandelbrot-iteration--z_n1--z_n2--c--the-boundary-funnel)):** Treating an algebraic formula as an iterated map in $`\mathbb{C}`$ whose derivative $`\lvert f'(z)\rvert`$ separates attracting funnels from escaping chaos.
-2. **Stage 1 ([Eisenstein Integers $`\mathbb{Z}[\omega]`$](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md#stage-1--eisenstein-integers--mathbbzomega--factoring-intuition)):** Using the exact **6-fold rotational symmetry** of the unit circle (the same `6 : 1` symmetry linking your outer `12` clock to the inner `72` wheel) to split cubes $`A^3 + B^3 = (A + B)(A + \omega B)(A + \omega^2 B)`$ and close the cubic slice $`(3, 3, 3)`$.
+2. **Stage 1 ([Eisenstein Integers](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md#stage-1--eisenstein-integers--mathbbzomega--factoring-intuition), $`\mathbb{Z}[\omega]`$):** Using the exact **6-fold rotational symmetry** of the unit circle (the same `6 : 1` symmetry linking your outer `12` clock to the inner `72` wheel) to split cubes $`A^3 + B^3 = (A + B)(A + \omega B)(A + \omega^2 B)`$ and close the cubic slice $`(3, 3, 3)`$.
 3. **Stage 2 ([Modular Clock Math & CRT Sieving](ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md#stage-2--clock-math-modular-arithmetic-crt--2-adic-parity)):** Wrapping arithmetic onto discrete circular clocks so forbidden residues drop out immediately — the geometric idea that scaled all the way to our `482T+` Gen-8 NEON Beal sieve.
