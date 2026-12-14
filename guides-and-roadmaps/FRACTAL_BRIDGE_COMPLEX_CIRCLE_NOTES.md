@@ -1,6 +1,6 @@
 # From a Rational Expression to Complex-Plane Fractals: Decoding the Dual-Scale Circle Notebook
 
-**How Factoring $`\frac{x^2 - 9}{x^2 - x - 6}`$ on a 12 : 72 Clock Circle Bridges Elementary Algebra, Möbius Geometry, and Fractal Dynamics**
+**How Factoring $`\frac{x^2 - 9}{x^2 - x - 6}`$ on a 12 : 72 Clock Circle Bridges Elementary Algebra, Incremental Approach ($`\Delta`$), Möbius Geometry, and Fractal Dynamics**
 
 **SVH ✧ Silver Horses — ⚜ The Philosophers**
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)
@@ -15,10 +15,11 @@
 | :--- | :--- | :--- |
 | $`\mathbb{C}`$ / $`\widehat{\mathbb{C}}`$ | "complex plane" / "extended complex plane" | 2D numbers $`z = a + bi`$ (and with $`\infty`$ added, the Riemann sphere) |
 | $`f(z) = \frac{z + 3}{z + 2}`$ | "Möbius map $`f`$ of $`z`$" | A circle-preserving rational function on $`\widehat{\mathbb{C}}`$ |
+| $`\Delta h,\; \Delta n,\; \Delta z`$ | "incremental step (delta)" | A finite step increase added to a clock mark, inner count, or input $`z`$ |
+| $`\Delta f = f(z+\Delta z) - f(z)`$ | "incremental change in $`f`$" | How much the output moves when the input steps forward by $`\Delta z`$ |
 | $`\lvert z \rvert`$ | "modulus (radius) of $`z`$" | Distance from the origin $`0`$ in the complex plane ($`\sqrt{a^2 + b^2}`$) |
 | $`\mathrm{Re}(w)`$ | "real part of $`w`$" | Horizontal ($`x`$-axis) coordinate of the output point $`w = f(z)`$ |
-| $`\lim_{x \to 3}`$ | "limit as $`x`$ approaches $`3`$" | The exact height the curve aims at right next to a removable hole |
-| $`f'(z)`$ | "derivative of $`f`$ at $`z`$" | Local stretch factor: $`\lvert f'(z)\rvert < 1`$ attracts orbits; $`> 1`$ repels |
+| $`f'(z)`$ | "derivative of $`f`$ at $`z`$" | Instantaneous rate $`\Delta f / \Delta z`$ as $`\Delta z \to 0`$: $`\lvert f'\rvert < 1`$ attracts; $`> 1`$ repels |
 | $`z_+, z_-`$ | "attracting and repelling fixed points" | Solutions of $`f(z) = z`$ where orbits either settle in or flee away |
 | $`\implies, \iff`$ | "implies" / "if and only if" | Logical arrow: "therefore" / "means the exact same thing as" |
 
@@ -26,23 +27,23 @@
 
 ## 1. Clean Digital Reconstructions of the Author's Notebook Pages
 
-Both original handwritten notebook sheets have been redrawn below into high-contrast figures so every algebraic factoring step, dual-scale clock label, quarter-tick subdivision, inner spiral loop, radius vector, and limit note is crisp and effortless to read.
+Both original handwritten notebook sheets have been redrawn below into high-contrast figures so every algebraic factoring step, dual-scale clock label, quarter-tick increment $`\Delta h = 0.25`$, inner spiral loop, and radius vector is crisp and effortless to read.
 
 ### Figure 1A — Notebook Page 1: Rational Simplification & Initial Dual-Scale Argand Circle
 
 ![Figure 1A: Clean digital reconstruction of Notebook Page 1 showing rational simplification of (x^2 - 9)/(x^2 - x - 6) and the initial 12 to 72 Argand circle](diagrams/fig13a_notebook_page1_clean.png)
 
 > **How to Read Figure 1A (Notebook Page 1):**
-> - **Left Panel (Algebraic Simplification & Factor Checks):** Starts with the degree-2 rational expression $`\frac{x^2 - 9}{x^2 - x - 6}`$, factors numerator ($`x^2 - 9 = (x - 3)(x + 3)`$) and denominator ($`x^2 - x - 6 = (x - 3)(x + 2)`$), cancels the common factor $`(x - 3)`$ (leaving a removable hole at $`x = 3`$ with limit $`\frac{6}{5} = 1.2`$), and arrives at the reduced form $`\frac{x + 3}{x + 2}`$ (with vertical pole at $`x = -2`$). Below it sit the two sum-and-product checks ($`ax^2 + bx + c`$: "add to $`b`$", "multiply to $`c`$"): $`x^2 - 5x - 14 = (x - 7)(x + 2)`$ and $`x^2 - x - 6 = (x - 3)(x + 2)`$, confirming the linear denominator factor $`(x + 2)`$ (and correcting the brief scratch slip $`x(x - 1 - 6)`$).
+> - **Left Panel (Algebraic Simplification & Factor Checks):** Starts with the degree-2 rational expression $`\frac{x^2 - 9}{x^2 - x - 6}`$, factors numerator ($`x^2 - 9 = (x - 3)(x + 3)`$) and denominator ($`x^2 - x - 6 = (x - 3)(x + 2)`$), cancels the common factor $`(x - 3)`$ (leaving a removable hole at $`x = 3`$ where the curve approaches $`\frac{6}{5} = 1.2`$), and arrives at the reduced form $`\frac{x + 3}{x + 2}`$ (with vertical pole at $`x = -2`$). Below it sit the two sum-and-product checks ($`ax^2 + bx + c`$: "add to $`b`$", "multiply to $`c`$"): $`x^2 - 5x - 14 = (x - 7)(x + 2)`$ and $`x^2 - x - 6 = (x - 3)(x + 2)`$, confirming the linear denominator factor $`(x + 2)`$ (and correcting the brief scratch slip $`x(x - 1 - 6)`$).
 > - **Right Panel (Initial Argand Circle):** Orthogonal axes carry an upward arrow along the positive imaginary axis to **`12`** (`72 / 0`), with **`6`** (`36`) at the bottom, **`3`** (`18`) at the right, **`9`** (`54`) at the left, the four diagonal octants **`1.5`** (`9`), **`4.5`** (`27`), **`7.5`** (`45`), **`10.5`** (`63`), and fine blue quarter-ticks **`.25, .50, .75, 1, 1.25`** along the upper-right arc.
 
-### Figure 1B — Notebook Page 2: Full 48-Tick Dual-Scale Wheel, Nested Inner Loop, and Limit Note
+### Figure 1B — Notebook Page 2: Full 48-Tick Dual-Scale Wheel, Inner Loop, and Incremental Step $`\Delta`$
 
-![Figure 1B: Clean digital reconstruction of Notebook Page 2 showing the full 48-tick 12 to 72 circle, clockwise inner spiral loop, 1.5 and 9 radius vector, and limit H to 1](diagrams/fig13b_notebook_page2_clean.png)
+![Figure 1B: Clean digital reconstruction of Notebook Page 2 showing the full 48-tick 12 to 72 circle, clockwise inner spiral loop, 1.5 and 9 radius vector, and incremental step Delta approach](diagrams/fig13b_notebook_page2_clean.png)
 
 > **How to Read Figure 1B (Notebook Page 2):**
-> - **Left Panel (Complete 48-Tick Dual-Scale Wheel):** Refines Page 1's circle into 48 crisp quarter-hour steps ($`0.25`$ outer = $`1.5`$ inner = $`7.5^\circ`$ each), explicitly labeling `.25, .50, .75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75, 4` along the right half alongside the inner multiples of `9` (`72, 9, 18, 27, 36, 45, 54, 63`). Inside the wheel sit two decisive geometric additions: a **clockwise inner spiral loop** circling the origin and a **red radius vector pointing directly to the `1.5 / 9` ($`45^\circ`$) mark**.
-> - **Right Panel (Marginal Formulas & Asymptotic Intuition):** Records the growth notes $`H = r(1 + \dots)`$, $`H = h + \dots`$, and the bottom-left limit $`\lim_{H \to 1}`$, showing how each added visual feature on Page 2 locks directly onto the outputs and asymptotic contraction of $`f(z) = \frac{z + 3}{z + 2}`$.
+> - **Left Panel (Complete 48-Tick Dual-Scale Wheel):** Refines Page 1's circle into 48 crisp quarter-hour steps ($`\Delta h = 0.25`$ outer, $`\Delta n = 1.5`$ inner, $`\Delta \theta = 7.5^\circ`$ per step), explicitly labeling `.25, .50, .75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75, 4` along the right half alongside the inner multiples of `9` (`72, 9, 18, 27, 36, 45, 54, 63`). Inside the wheel sit two decisive geometric additions: a **clockwise inner spiral loop** circling the origin and a **red radius vector pointing directly to the `1.5 / 9` ($`45^\circ`$) mark**.
+> - **Right Panel (Incremental Step Forms & Function Approach):** Connects the additive and multiplicative step forms $`H = h + \Delta h`$ and $`H = r(1 + \Delta)`$ directly to the rational function $`f(z) = \frac{z + 3}{z + 2} = 1 + \frac{1}{z + 2}`$, showing exactly how each incremental increase $`\Delta z`$ produces a smaller and smaller output step $`\Delta f`$ as the function narrows onto its target values.
 
 ---
 
@@ -65,7 +66,7 @@ These two notebook pages move straight from elementary quadratic factoring to a 
    factoring gives $`x^2 - 9 = (x - 3)(x + 3)`$ and $`x^2 - x - 6 = (x - 3)(x + 2)`$. Canceling $`(x - 3)`$ (while preserving the domain restriction $`x \ne 3`$) produces the reduced rational function
 
 ```math
-f(z) = \frac{z + 3}{z + 2} \qquad (z \ne 3,\; z \ne -2).
+f(z) = \frac{z + 3}{z + 2} = 1 + \frac{1}{z + 2} \qquad (z \ne 3,\; z \ne -2).
 ```
 
 2. **Complex-plane circle geometry (Pages 1 and 2):**
@@ -86,7 +87,7 @@ Examining the exact numerical pairs on Figure 1A and Figure 1B uncovers a precis
 
 > **How to Read Figure 2 (Connecting Every Number on the Circle to $`f(z) = \frac{z + 3}{z + 2}`$):**
 > - **Left Panel (Exact `6 : 1` Dual-Scale Law):** Every outer-inner pair around the circle obeys $`n_{\mathrm{inner}} = 6 \cdot h_{\mathrm{outer}}`$. Because a full turn is $`360^\circ`$, each inner unit spans $`360^\circ / 72 = 5^\circ`$, each outer hour spans $`30^\circ`$, each octant spans $`45^\circ`$ (`1.5` outer = `9` inner), and each of the 48 fine quarter-ticks spans $`7.5^\circ`$ (`0.25` outer = `1.5` inner). The red radius vector from Figure 1B points straight to **`1.5 / 9`** — matching the exact origin evaluation $`f(0) = \frac{3}{2} = 1.5`$ and its inner partner $`6 \times 1.5 = 9`$.
-> - **Right Panel (Exact Möbius Action in the $`w`$-Plane):** Rewriting $`f(z) = \frac{z + 3}{z + 2} = 1 + \frac{1}{z + 2}`$ decomposes the map into a shift ($`+2`$), a circle inversion ($`1/w`$), and a shift ($`+1`$). Every origin-centered circle of radius $`R = 1, 3, 6, 12`$ maps to a crisp circle collapsing onto $`w = 1`$ (directly mirroring $`\lim_{H \to 1}`$), while the critical circle $`\lvert z\rvert = 2`$ (which passes through the pole $`z = -2`$) unrolls into the exact vertical orange dashed line $`\mathrm{Re}(w) = 1.25`$.
+> - **Right Panel (Exact Möbius Action in the $`w`$-Plane):** Rewriting $`f(z) = \frac{z + 3}{z + 2} = 1 + \frac{1}{z + 2}`$ decomposes the map into a shift ($`+2`$), a circle inversion ($`1/w`$), and a shift ($`+1`$). As the radius $`R`$ increases in steps ($`R = 1, 3, 6, 12`$), the image circles contract smoothly onto $`w = 1`$, while the critical circle $`\lvert z\rvert = 2`$ (which passes through the pole $`z = -2`$) unrolls into the exact vertical orange dashed line $`\mathrm{Re}(w) = 1.25`$.
 > - **The Red Orbit Bounce:** Iterating $`z_{n+1} = f(z_n)`$ from $`z_0 = 0`$ hops $`0 \to 1.5 \to 1.2857 \to 1.3043 \to \dots`$, settling tightly onto the attracting fixed point $`z_+ = \frac{-1 + \sqrt{13}}{2} \approx 1.3028`$ between the marked `1.25` and `1.5` ticks.
 
 ### 3.1 The Exact `6 : 1` Dual-Scale Structure
@@ -111,7 +112,7 @@ Evaluating $`f(z) = \frac{z + 3}{z + 2} = 1 + \frac{1}{z + 2}`$ at simple inputs
 | Input $`z`$ | Exact Output $`w = f(z)`$ | Scaled Inner Value ($`6w`$) | Where It Lands on the Dual-Scale Circle |
 | :---: | :---: | :---: | :--- |
 | $`z = -3`$ | **$`0`$** | $`0`$ | Top zero anchor (`72 / 0`) |
-| $`z \to \infty`$ | **$`1`$** | $`6`$ | Exact **`1`** tick — directly matches **$`\lim_{H \to 1}`$** on Page 2 |
+| $`z \to \infty`$ | **$`1`$** | $`6`$ | Exact **`1`** tick (horizontal asymptote approached as $`z`$ grows) |
 | $`z \to 3`$ (hole) | **$`\frac{6}{5} = 1.2`$** | $`7.2`$ | Removable hole height, right beside the **`1.25`** tick |
 | $`z = 2`$ | **$`\frac{5}{4} = 1.25`$** | $`7.5`$ | Exact **`1.25`** tick (and $`f(2i) = 1.25 - 0.25i`$) |
 | $`z = z_+`$ | **$`\frac{-1+\sqrt{13}}{2} \approx 1.3028`$** | $`7.82`$ | **Attracting fixed point** nestled between **`1.25`** and **`1.5`** |
@@ -121,39 +122,77 @@ Evaluating $`f(z) = \frac{z + 3}{z + 2} = 1 + \frac{1}{z + 2}`$ at simple inputs
 | $`z = -1.5`$ | **$`3`$** | **`18`** | Exact **`3 / 18`** east axis |
 | $`z = -2`$ (pole) | $`\infty`$ | $`\infty`$ | Vertical asymptote / pole of $`f(z)`$ |
 
-### 3.3 Exact Circle-to-Circle Action of $`f(z)`$ on Key Radii ($`R = 1, 2, 3, 6, 12`$)
+### 3.3 The Function's Incremental Increase ($`\Delta`$) and Step-by-Step Approach
+
+To see exactly what is happening as you step around the wheel and feed values into the rational function, track the **incremental increase $`\Delta`$** in both places:
+
+1. **Clock-wheel increments (Figure 1B):**
+   Moving clockwise one tick at a time advances the outer reading additively ($`H = h + \Delta h`$) and scales multiplicatively ($`H = r(1 + \Delta)`$):
+
+```math
+\Delta h = 0.25, \qquad \Delta n = 6\,\Delta h = 1.5, \qquad \Delta \theta = 7.5^\circ \quad (\text{48 steps per full turn}).
+```
+
+   Every 6 ticks complete one octant: $`6 \times 0.25 = 1.5`$ outer ($`6 \times 1.5 = 9`$ inner, $`45^\circ`$).
+
+2. **Exact function increment $`\Delta f`$ when the input increases by $`\Delta z`$:**
+   Using $`f(z) = \frac{z + 3}{z + 2} = 1 + \frac{1}{z + 2}`$, shifting the input from $`z`$ to $`z + \Delta z`$ changes the output by an exact closed-form increment:
+
+```math
+\Delta f \;=\; f(z + \Delta z) - f(z) \;=\; \frac{1}{(z + \Delta z) + 2} - \frac{1}{z + 2} \;=\; \frac{-\Delta z}{(z + 2)(z + \Delta z + 2)}.
+```
+
+   Dividing by $`\Delta z`$ and letting the step size shrink ($`\Delta z \to 0`$) recovers the exact Calc 1 instantaneous rate of change:
+
+```math
+\frac{\Delta f}{\Delta z} \;=\; \frac{-1}{(z + 2)(z + \Delta z + 2)} \;\longrightarrow\; f'(z) = \frac{-1}{(z + 2)^2}.
+```
+
+3. **How $`f(z)`$ approaches $`1`$ step-by-step as $`z`$ increases (shrinking gap $`\delta(z) = f(z) - 1 = \frac{1}{z + 2}`$):**
+
+| Input Step $`z`$ | Increment $`\Delta z`$ | Output $`f(z) = 1 + \frac{1}{z + 2}`$ | Output Change $`\Delta f`$ | Remaining Gap to $`1`$ ($`\frac{1}{z + 2}`$) |
+| :---: | :---: | :---: | :---: | :---: |
+| $`0`$ | — | $`1.5000`$ | — | $`+0.5000`$ |
+| $`1`$ | $`+1`$ | $`1.3333`$ | $`-0.1667`$ | $`+0.3333`$ |
+| $`2`$ | $`+1`$ | $`1.2500`$ | $`-0.0833`$ | $`+0.2500`$ |
+| $`3`$ *(hole)* | $`+1`$ | $`1.2000`$ | $`-0.0500`$ | $`+0.2000`$ |
+| $`6`$ | $`+3`$ | $`1.1250`$ | $`-0.0750`$ | $`+0.1250`$ |
+| $`12`$ | $`+6`$ | $`1.0714`$ | $`-0.0536`$ | $`+0.0714`$ |
+
+   Notice the clear geometric pattern: because the denominator $`(z + 2)(z + \Delta z + 2)`$ grows quadratically with $`z`$, **each equal step $`\Delta z`$ produces a smaller and smaller drop $`\Delta f`$**, smoothly compressing the gap $`\frac{1}{z + 2} \to 0`$ so $`f(z)`$ approaches $`1`$ without ever crossing it.
+
+### 3.4 Exact Circle-to-Circle Action of $`f(z)`$ as Radius $`R`$ Increases by $`\Delta R`$
 
 - **$`\lvert z\rvert = 1`$ (unit circle):** Maps to the circle centered at $`\frac{5}{3} \approx 1.667`$ with radius $`\frac{1}{3}`$ (real diameter $`[\frac{4}{3}, 2]`$).
 - **$`\lvert z\rvert = 2`$ (passes through the pole $`z = -2`$):** Unrolls into the **exact vertical straight line** $`\mathrm{Re}(w) = 1.25`$, passing through $`f(2) = 1.25`$ and $`f(2i) = 1.25 - 0.25i`$.
 - **$`\lvert z\rvert = 3`$ (passes through the removable hole $`z = 3`$ and zero $`z = -3`$):** Maps to the circle centered at $`0.6`$ with radius $`0.6`$ (real diameter $`[0, 1.2]`$).
 - **$`\lvert z\rvert = 6`$ (bottom anchor):** Maps to the circle centered at $`0.9375`$ with radius $`0.1875`$ (real diameter $`[0.75, 1.125]`$ — spanning **`.75`** across **`1`**).
-- **$`\lvert z\rvert = 12`$ (top anchor):** Maps to the tight circle centered at $`0.9857`$ with radius $`0.0857`$ (real diameter $`[0.90, 1.0714]`$). As $`R \to \infty`$, the nested image circles shrink directly onto $`w = 1`$, geometrically illustrating $`\lim_{z \to \infty} f(z) = 1`$ and the Page 2 note $`\lim_{H \to 1}`$.
+- **$`\lvert z\rvert = 12`$ (top anchor):** Maps to the tight circle centered at $`0.9857`$ with radius $`0.0857`$ (real diameter $`[0.90, 1.0714]`$). With every outward radius increment $`\Delta R`$, the image circle shrinks tighter around $`w = 1`$.
 
 ---
 
-## 4. From Rational Map to Fractal Geometry: Fixed Points & Two Fractal Routes
+## 4. From Rational Map to Fractal Geometry: Iterative Approach & Two Fractal Routes
 
-### 4.1 Calculus 1 Fixed-Point Stability of $`f(z) = \frac{z + 3}{z + 2}`$
+### 4.1 Iterative Approach to the Attracting Fixed Point $`z_+`$
 
-Solving $`f(z) = z`$ isolates the exact fixed points under repeated iteration:
+Solving $`f(z) = z`$ isolates the exact fixed points under repeated iteration $`z_{n+1} = f(z_n)`$:
 
 ```math
 \frac{z + 3}{z + 2} = z \iff z^2 + z - 3 = 0 \implies z_{\pm} = \frac{-1 \pm \sqrt{13}}{2}.
 ```
 
-Differentiating gives the Calc 1 local stretch factor (the exact same nudge-sensitivity principle used in Stage 0 of our Beal guide):
+At the **attracting fixed point** $`z_+ = \frac{-1 + \sqrt{13}}{2} \approx 1.30278`$, the local stretch factor is $`\lvert f'(z_+)\rvert = \frac{1}{(z_+ + 2)^2} \approx 0.0917 < 1`$, while at the **repelling fixed point** $`z_- = \frac{-1 - \sqrt{13}}{2} \approx -2.30278`$, $`\lvert f'(z_-)\rvert \approx 10.908 > 1`$.
 
-```math
-f'(z) = \frac{-1}{(z + 2)^2}.
-```
+Starting from $`z_0 = 0`$, look at how each iterative jump $`\Delta_n = z_{n+1} - z_n`$ flips sign and contracts by roughly $`11\times`$ per step:
 
-- **Attracting fixed point $`z_+ = \frac{-1 + \sqrt{13}}{2} \approx 1.30278`$:** Since $`\lvert f'(z_+)\rvert \approx 0.0917 < 1`$, every iteration contracts errors by nearly $`11\times`$. Starting from $`z_0 = 0`$:
-
-```math
-0 \;\to\; 1.5 \;\to\; 1.2857 \;\to\; 1.3043 \;\to\; 1.3026 \;\to\; 1.3028 \;\to\; \cdots \;\longrightarrow\; z_+.
-```
-
-- **Repelling fixed point $`z_- = \frac{-1 - \sqrt{13}}{2} \approx -2.30278`$:** Since $`\lvert f'(z_-)\rvert \approx 10.908 > 1`$, nearby orbits are pushed rapidly away toward $`z_+`$.
+| Iteration $`n`$ | Current Point $`z_n`$ | Step Jump $`\Delta_n = z_{n+1} - z_n`$ | Distance to $`z_+`$ ($`z_n - z_+`$) |
+| :---: | :---: | :---: | :---: |
+| $`0`$ | $`0.00000`$ | $`+1.50000`$ | $`-1.30278`$ |
+| $`1`$ | $`1.50000`$ | $`-0.21429`$ | $`+0.19722`$ |
+| $`2`$ | $`1.28571`$ | $`+0.01863`$ | $`-0.01706`$ |
+| $`3`$ | $`1.30435`$ | $`-0.00172`$ | $`+0.00157`$ |
+| $`4`$ | $`1.30263`$ | $`+0.00016`$ | $`-0.00014`$ |
+| $`5`$ | $`1.30279`$ | $`-0.00001`$ | $`+0.00001`$ |
 
 Because a single degree-1 Möbius map has smooth attracting and repelling dynamics on its own, **two classical extensions** turn this notebook setup into genuine fractal geometry:
 
