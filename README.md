@@ -76,7 +76,8 @@ svh-beal-conjecture/
 │   └── verified-benchmark-results/                    # Exact JSON & job-list verification outputs
 ├── guides-and-roadmaps/
 │   ├── MATHLIB_ARXIV_ROADMAP.md                       # From Polynomial.flt_catalan to Z: Mathlib4 & arXiv roadmap
-│   ├── ALGEBRAIC_JOURNEY_MASTER_NOTES.md              # Complete 12-stage study notes & solving process
+│   ├── ALGEBRAIC_JOURNEY_MASTER_NOTES.md
+│   ├── FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md     # Handwritten 12:72 circle notes -> Mobius map & fractal bridge              # Complete 12-stage study notes & solving process
 │   └── ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md      # High school algebra + calculus breakdown of every stage
 └── interactive-3d-visualizers/
     ├── beal_proof_collision_3d.html                   # Offline 9-chamber 3D Proof-Collision & Gate-Breaker engine
