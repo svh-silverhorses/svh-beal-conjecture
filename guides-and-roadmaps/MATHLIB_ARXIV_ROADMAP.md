@@ -102,7 +102,7 @@ Every single major ingredient needed to move from `Polynomial.flt_catalan` to in
 2. **Formalize Tate's Algorithm on `WeierstrassCurve` (Months 3–9):**
    - Build directly on Mathlib's `AlgebraicGeometry/EllipticCurve/Weierstrass.lean` and `NumberTheory/Padics/LocalField.lean` to define Kodaira types, Tamagawa numbers, and conductor exponents $`v_p(N_E)`$ — immediately unlocking computer-checkable conductor certificates for all Frey curves.
 3. **Connect `DivisionPolynomial` & `Height/EllipticCurve` to Explicit Descent (Months 6–12):**
-   - Formalize the Ferrari cubic resolvent of $`\psi_3(x)`$ on Mathlib's `DivisionPolynomial` (connecting `A03` symplectic inertia to Mathlib's elliptic curve API) and combine Stoll's `approx_parallelogram_law` with explicit canonical height bounds on `121b1` (`|h(nP_0) - 0.08988 n^2| <= 1.5040`).
+   - Formalize the Ferrari cubic resolvent of $`\psi_3(x)`$ on Mathlib's `DivisionPolynomial` (connecting `A03` symplectic inertia to Mathlib's elliptic curve API) and combine Stoll's `approx_parallelogram_law` with explicit canonical height bounds on `121b1` ($`\lvert h(nP_0) - 0.08988\,n^2\rvert \le 1.5040`$).
 4. **Formalize Finite-Field Hypergeometric Sums (Beukers–Cohen–Mellit) in Mathlib (Months 6–12):**
    - Mathlib ALREADY has Gauss sums (`NumberTheory/LegendreSymbol/QuadraticChar/GaussSum.lean`) and cyclotomic fields (`NumberTheory/Cyclotomic/`). Defining finite-field hypergeometric sums $`H_q(\alpha; \beta \mid t)`$ over `ZMod q` requires **zero** cohomology and immediately enables kernel-checked trace-sparsity proofs like our `96/169 (56.8%)` bound at $`q = 157`$.
 5. **Integrate with Imperial's FLT Modularity Pipeline (2026–2029+):**
@@ -139,7 +139,7 @@ While `Polynomial.flt_catalan` closes $`k[X]`$, our live December 2026 arXiv aud
 2. **arXiv Step 2 — Attack the New `#1` Open Unconditional Signature `(3, 4, 13)` via Zero-Wall Eisenstein Hypergeometric Motives:**
    - Signature `(3, 4, 13)` ($`A^3 + B^4 = C^{13}`$, $`S = 103/156 < 2/3`$) is uniquely ripe for an unconditional proof right now:
      - **Cartan obstruction already dead:** Balakrishnan–Dogra–Müller–Tuitman–Vonk (*Annals of Math.* 2019) proved unconditionally via Quadratic Chabauty that $`X_{\mathrm{ns}}^+(13) \cong X_{\mathrm{s}}^+(13)`$ has only 7 rational points (1 cusp + 6 CM).
-     - **Half the non-CM twists already dead:** Because $`13 \equiv 13 \pmod{24}`$ ($`\left(\frac{2}{13}\right) = -1, \left(\frac{3}{13}\right) = +1`$), our Lean-verified **Approach `A03`** (`beal_3413_symplectic_and_window2_transfer`) eliminates `4 | A` and cuts the 6 surviving non-CM twists down to **3** at $`N = 1728`$ (`864a1^(+2)`, `864b1^(-6)`, `864c1^(+2)`), with Window-2 lock $`C \equiv 9 \pmod{16}`$.
+     - **Half the non-CM twists already dead:** Because $`13 \equiv 13 \pmod{24}`$ ($`\left(\frac{2}{13}\right) = -1, \left(\frac{3}{13}\right) = +1`$), our Lean-verified **Approach `A03`** (`beal_3413_symplectic_and_window2_transfer`) eliminates $`4 \mid A`$ and cuts the 6 surviving non-CM twists down to **3** at $`N = 1728`$ ($`\mathrm{864a1}^{(+2)}`$, $`\mathrm{864b1}^{(-6)}`$, $`\mathrm{864c1}^{(+2)}`$), with Window-2 lock $`C \equiv 9 \pmod{16}`$.
      - **Standard Kraus fails, but our new zero-wall Eisenstein motive breaks saturation:** Single-prime mod-13 elliptic Kraus saturates `13/13` already at $`q = 53`$. To eliminate the final 3 $`N = 1728`$ twists without GRH, we propose attaching our **zero-wall Rank-3 Eisenstein hypergeometric motive over $`\mathbb{Q}(\sqrt{-3})`$**:
 
 ```math
