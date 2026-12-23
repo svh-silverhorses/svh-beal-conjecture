@@ -350,17 +350,17 @@ D \;=\; \frac{\ln 7}{\ln 3} \;\approx\; 1.77124 \qquad \left(\text{7 sub-clocks 
 | Outer Hour ($`h`$) | Inner Unit ($`6h`$) | Exact Fraction ($`\frac{h}{6h}`$) | Clockwise Angle | Role on the Whole Fractal Argand Clock |
 | :---: | :---: | :---: | :---: | :--- |
 | **`1`** | **`6`** | $`\frac{1}{6}`$ | $`30^\circ`$ | Tangent seam 1 (between north & 2 o'clock lobes); asymptote $`f(\infty) = 1`$ |
-| **`2`** | **`12`** | $`\frac{2}{12} = \frac{1}{6}`$ | $`60^\circ`$ | **Lobe 2 rim contact** ($`f(-1) = 2`$; critical pole radius $`\lvert z\rvert = 2`$) |
+| **`2`** | **`12`** | $`\frac{2}{12} = \frac{1}{6}`$ | $`60^\circ`$ | **Lobe 2 boundary-edge contact** ($`f(-1) = 2`$; critical pole radius $`\lvert z\rvert = 2`$) |
 | **`3`** | **`18`** | $`\frac{3}{18} = \frac{1}{6}`$ | $`90^\circ`$ | East Real axis — tangent seam 2; removable hole $`x = 3`$ ($`f(-1.5) = 3`$) |
-| **`4`** | **`24`** | $`\frac{4}{24} = \frac{1}{6}`$ | $`120^\circ`$ | **Lobe 3 rim contact** (Gen-1 sub-clock scale `4 : 24`) |
+| **`4`** | **`24`** | $`\frac{4}{24} = \frac{1}{6}`$ | $`120^\circ`$ | **Lobe 3 boundary-edge contact** (Gen-1 sub-clock scale `4 : 24`) |
 | **`5`** | **`30`** | $`\frac{5}{30} = \frac{1}{6}`$ | $`150^\circ`$ | Tangent seam 3 (echoing $`\lvert b\rvert = 5`$ in Check 1) |
-| **`6`** | **`36`** | **`6/36 = 1/6`** | $`180^\circ`$ | **South Imaginary axis — Lobe 4 rim contact**; denominator constant $`-6`$ & exact `6 : 1` multiplier |
+| **`6`** | **`36`** | **`6/36 = 1/6`** | $`180^\circ`$ | **South Imaginary axis — Lobe 4 boundary-edge contact**; denominator constant $`-6`$ & exact `6 : 1` multiplier |
 | **`7`** | **`42`** | $`\frac{7}{42} = \frac{1}{6}`$ | $`210^\circ`$ | Tangent seam 4 (echoing auxiliary root $`r = 7`$ in $`(x - 7)(x + 2)`$) |
-| **`8`** | **`48`** | $`\frac{8}{48} = \frac{1}{6}`$ | $`240^\circ`$ | **Lobe 5 rim contact** (`48` = total quarter-hour ticks around the wheel) |
+| **`8`** | **`48`** | $`\frac{8}{48} = \frac{1}{6}`$ | $`240^\circ`$ | **Lobe 5 boundary-edge contact** (`48` = total quarter-hour ticks around the wheel) |
 | **`9`** | **`54`** | $`\frac{9}{54} = \frac{1}{6}`$ | $`270^\circ`$ | West Real axis — tangent seam 5; numerator square $`9 = 3^2`$ |
-| **`10`** | **`60`** | $`\frac{10}{60} = \frac{1}{6}`$ | $`300^\circ`$ | **Lobe 6 rim contact** |
+| **`10`** | **`60`** | $`\frac{10}{60} = \frac{1}{6}`$ | $`300^\circ`$ | **Lobe 6 boundary-edge contact** |
 | **`11`** | **`66`** | $`\frac{11}{66} = \frac{1}{6}`$ | $`330^\circ`$ | Tangent seam 6 |
-| **`12`** | **`72`** (`0`) | **`12/72 = 1/6`** | $`0^\circ / 360^\circ`$ | **North Imaginary axis — Lobe 1 rim contact**; zero anchor $`f(-3) = 0`$ |
+| **`12`** | **`72`** (`0`) | **`12/72 = 1/6`** | $`0^\circ / 360^\circ`$ | **North Imaginary axis — Lobe 1 boundary-edge contact**; zero anchor $`f(-3) = 0`$ |
 
 ---
 

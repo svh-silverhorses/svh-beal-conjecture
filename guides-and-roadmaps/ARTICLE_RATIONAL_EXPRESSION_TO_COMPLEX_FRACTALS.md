@@ -167,7 +167,7 @@ At the origin $`x = 0`$, watch the secant slope tighten step-by-step onto the ex
 
 Evaluating at $`x = 0`$ yields a remarkable double link to the handwritten wheel:
 - **Height at the origin:** $`f(0) = 1.5`$ — the exact target of Page 2's red **`1.5 / 9`** radius vector.
-- **Slope magnitude at the origin:** $`\lvert f'(0)\rvert = 0.25`$ — the exact **`0.25`** quarter-tick spacing marked around Page 2's rim.
+- **Slope magnitude at the origin:** $`\lvert f'(0)\rvert = 0.25`$ — the exact **`0.25`** quarter-tick spacing marked around Page 2's boundary border.
 
 Unfolding the circular ticks onto the standard Cartesian $`(x, y)`$ plane in Figure 1C puts every one of those features in a single sightline.
 
@@ -258,7 +258,7 @@ The second route stays inside pure conformal circle geometry. Because Möbius tr
 
 ### Putting the Whole Fractal Inside the Full `12 : 72` Argand Clock
 
-Mounting the complete 4-level 6-fold circle fractal (`1 + 7 + 49 + 343 = 400` nested circles and `2,401` fourth-generation points, over a subtle degree-2 Julia web backdrop) directly inside the full `12`-hour : `72`-unit Argand clock reveals how tightly the geometry locks onto the notebook's fractions. Every single hour of the outer 12-hour scale pairs with its $`6\times`$ inner partner as an exact fraction **`h / 6h = 1/6`** — `1/6, 2/12, 3/18, 4/24, 5/30, 6/36, 7/42, 8/48, 9/54, 10/60, 11/66, 12/72` — while the six primary fractal lobes (radius $`R/3`$, scale `4 : 24`) touch the rim cleanly at every **even hour** (`12/72`, `2/12`, `4/24`, **`6/36`**, `8/48`, `10/60`) and the tangent seams align with every **odd hour** (`1/6`, `3/18`, `5/30`, `7/42`, `9/54`, `11/66`). Meanwhile, the central $`R/3`$ disk mirrors Page 2's inner loop and repeats the entire 7-disk clock recursively at every scale ($`R/3, R/9, R/27, R/81`$), giving exact Hausdorff dimension $`D = \frac{\ln 7}{\ln 3} \approx 1.7712`$.
+Mounting the complete 4-level 6-fold circle fractal (`1 + 7 + 49 + 343 = 400` nested circles and `2,401` fourth-generation points, over a subtle degree-2 Julia web backdrop) directly inside the full `12`-hour : `72`-unit Argand clock reveals how tightly the geometry locks onto the notebook's fractions. Every single hour of the outer 12-hour scale pairs with its $`6\times`$ inner partner as an exact fraction **`h / 6h = 1/6`** — `1/6, 2/12, 3/18, 4/24, 5/30, 6/36, 7/42, 8/48, 9/54, 10/60, 11/66, 12/72` — while the six primary fractal lobes (radius $`R/3`$, scale `4 : 24`) touch the boundary border cleanly at every **even hour** (`12/72`, `2/12`, `4/24`, **`6/36`**, `8/48`, `10/60`) and the tangent seams align with every **odd hour** (`1/6`, `3/18`, `5/30`, `7/42`, `9/54`, `11/66`). Meanwhile, the central $`R/3`$ disk mirrors Page 2's inner loop and repeats the entire 7-disk clock recursively at every scale ($`R/3, R/9, R/27, R/81`$), giving exact Hausdorff dimension $`D = \frac{\ln 7}{\ln 3} \approx 1.7712`$.
 
 ### Figure 3C — Complete Fraction Clock Atlas: Whole Fractal Inside the Full `12 : 72` Argand Clock (Outer 12h ↔ Inner 72)
 
