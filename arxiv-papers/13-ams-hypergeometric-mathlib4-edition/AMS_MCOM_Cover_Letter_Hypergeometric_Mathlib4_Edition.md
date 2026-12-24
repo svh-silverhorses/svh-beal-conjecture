@@ -7,7 +7,7 @@
 **MSC (2020):** Primary `11D41`, `11Y50`; Secondary `11F80`, `11G05`, `11G30`, `33C20`, `33F10`, `68V15`  
 **Primary Repository (Foundations Edition + AMS Editions):** https://github.com/svh-silverhorses/svh-beal-conjecture  
 **Unified Hypergeometric & Mathlib4 Synthesis Repository:** https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis  
-**Permanent Zenodo DOIs:** https://doi.org/10.5281/zenodo.25586220 *(Hypergeometric & Mathlib4 Edition)* &nbsp;|&nbsp; https://doi.org/10.5281/zenodo.25140123 *(Foundations Edition)*  
+**Permanent Zenodo DOIs:** https://doi.org/10.5281/zenodo.25588205 *(Hypergeometric & Mathlib4 Edition, v2026.12.23.1)* &nbsp;|&nbsp; https://doi.org/10.5281/zenodo.25140123 *(Foundations Edition)*  
 
 ---
 
@@ -43,4 +43,4 @@ Sincerely,
 Independent Researcher (SVH — Silver Horses)  
 GitHub (Foundations Edition): https://github.com/svh-silverhorses/svh-beal-conjecture  
 GitHub (Hypergeometric & Mathlib4 Edition): https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis  
-Zenodo DOIs: https://doi.org/10.5281/zenodo.25586220 (Synthesis) | https://doi.org/10.5281/zenodo.25140123 (Foundations) | https://doi.org/10.5281/zenodo.25586298 (Atlas) | https://doi.org/10.5281/zenodo.25586302 (Textbook)
+Zenodo DOIs: https://doi.org/10.5281/zenodo.25588205 (Synthesis v2026.12.23.1) | https://doi.org/10.5281/zenodo.25140123 (Foundations) | https://doi.org/10.5281/zenodo.25586298 (Atlas) | https://doi.org/10.5281/zenodo.25586302 (Textbook)
