@@ -1,24 +1,24 @@
-# Cover Letter — AMS *Mathematics of Computation* Submission (Updated Version 2)
+# Cover Letter — AMS *Mathematics of Computation* Submission (Hypergeometric & Mathlib4 Edition)
 
 **To:** Editorial Board, *Mathematics of Computation* (American Mathematical Society)  
-**Subject:** Updated Version 2 Manuscript Submission — *Infinite-Family Machine-Checked Obstructions, Proof-Collision Ceilings, and Petkovšek–Wilf–Zeilberger / NIST DLMF Chapter 16 Unification for the Beal Conjecture*  
+**Subject:** Hypergeometric & Mathlib4 Edition Manuscript Submission — *Infinite-Family Machine-Checked Obstructions, Proof-Collision Ceilings, and Petkovšek–Wilf–Zeilberger / NIST DLMF Chapter 16 Unification for the Beal Conjecture*  
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)  
 **Date:** December 23, 2026  
 **MSC (2020):** Primary `11D41`, `11Y50`; Secondary `11F80`, `11G05`, `11G30`, `33C20`, `33F10`, `68V15`  
-**Primary Repository (v1 + v2 AMS Package):** https://github.com/svh-silverhorses/svh-beal-conjecture  
-**V2 Unified Synthesis Repository:** https://github.com/svh-silverhorses/svh-unified-synthesis-pwz-dlmf-beal-argand-v2  
+**Primary Repository (Foundations Edition + AMS Editions):** https://github.com/svh-silverhorses/svh-beal-conjecture  
+**Unified Hypergeometric & Mathlib4 Synthesis Repository:** https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis  
 **Permanent Zenodo Archive:** https://doi.org/10.5281/zenodo.25140123  
 
 ---
 
 Dear Editors,
 
-I am pleased to submit the updated Version 2 research article, *"Infinite-Family Machine-Checked Obstructions, Proof-Collision Ceilings, and Petkovšek–Wilf–Zeilberger / NIST DLMF Chapter 16 Unification for the Beal Conjecture,"* for consideration in *Mathematics of Computation*.
+I am pleased to submit the Hypergeometric & Mathlib4 Edition research article, *"Infinite-Family Machine-Checked Obstructions, Proof-Collision Ceilings, and Petkovšek–Wilf–Zeilberger / NIST DLMF Chapter 16 Unification for the Beal Conjecture,"* for consideration in *Mathematics of Computation*.
 
-**Explicit Scope & Scientific Honesty Statement:** This manuscript does **not** claim an unconditional resolution of the classical integer Beal Conjecture ($A^x + B^y = C^z$ in coprime positive integers with $x, y, z \ge 3$), nor an unconditional closure of signature `(3, 4, 13)`. Both remain open over $\mathbb{Z}$. Recent 2025–2026 preprints on `(3, 4, p)`, `(3, 5, 7)`, and `(3, 3, p)` are explicitly labeled as preprints pending peer review. Rather, this updated Version 2 article extends our December 14, 2026 Version 1 consolidated manuscript with five substantial, fully reproducible formal, Diophantine, and symbolic-analytic advances:
+**Explicit Scope & Scientific Honesty Statement:** This manuscript does **not** claim an unconditional resolution of the classical integer Beal Conjecture ($A^x + B^y = C^z$ in coprime positive integers with $x, y, z \ge 3$), nor an unconditional closure of signature `(3, 4, 13)`. Both remain open over $\mathbb{Z}$. Recent 2025–2026 preprints on `(3, 4, p)`, `(3, 5, 7)`, and `(3, 3, p)` are explicitly labeled as preprints pending peer review. Rather, this Hypergeometric & Mathlib4 Edition article extends our December 14, 2026 Foundations Edition consolidated manuscript with five substantial, fully reproducible formal, Diophantine, and symbolic-analytic advances:
 
 1. **Kernel-Verified Infinite-Family Mathlib4 Pillar 3 PR (`A03_Halberstadt_Symplectic_PR.lean`):**
-   Upgrades Version 1's single-prime `ZMod 11` and `ZMod 13` checks into an upstream-ready Lean 4 + Mathlib4 module compiling cleanly via `lake env lean` (`0` errors, `0` warnings, `0` `sorry`). Using Mathlib's `legendreSym` quadratic reciprocity, it proves the global symplectic contradiction $\left(\frac{2}{p}\right) = -1 \neq +1 = \left(\frac{3}{p}\right)$ eliminating Frey twist `864a1^(-3)` across **every prime $p \equiv 11, 13 \pmod{24}$**, and proves via multiplicative-order induction that every Window-2 solution satisfies $C \equiv 9 \pmod{16}$ across **every odd exponent $p \ge 1$**, alongside the universal $4 \mid A$ good-at-2 model and Halberstadt Kodaira $\mathrm{III}^{\ast}$ mod-8 root-number table — directly targeting Pillar 3 of our 8,762-module Mathlib4 audit.
+   Upgrades Foundations Edition's single-prime `ZMod 11` and `ZMod 13` checks into an upstream-ready Lean 4 + Mathlib4 module compiling cleanly via `lake env lean` (`0` errors, `0` warnings, `0` `sorry`). Using Mathlib's `legendreSym` quadratic reciprocity, it proves the global symplectic contradiction $\left(\frac{2}{p}\right) = -1 \neq +1 = \left(\frac{3}{p}\right)$ eliminating Frey twist `864a1^(-3)` across **every prime $p \equiv 11, 13 \pmod{24}$**, and proves via multiplicative-order induction that every Window-2 solution satisfies $C \equiv 9 \pmod{16}$ across **every odd exponent $p \ge 1$**, alongside the universal $4 \mid A$ good-at-2 model and Halberstadt Kodaira $\mathrm{III}^{\ast}$ mod-8 root-number table — directly targeting Pillar 3 of our 8,762-module Mathlib4 audit.
 2. **Joint Non-GRH `(3, 4, 13)` Frontier Architecture:**
    Composes Balakrishnan–Dogra–Müller–Tuitman–Vonk's (2019 *Annals of Mathematics*) unconditional `7`-point closure of $`X_{\mathrm{ns}}^+(13)`$ directly with our kernel-verified `6 → 3` twist halving and Rank-3 Eisenstein motive trace sparsity (`20.7%` at $q = 37$, `56.8%` at $q = 157$), isolating the exact three surviving non-CM twists (`864a1^(+2)`, `864b1^(-6)`, `864c1^(+2)`) without GRH.
 3. **Expanded Zero $O(\cdot)$ Proof-Collision Ladder vs. Pasten (2024):**
@@ -29,10 +29,10 @@ I am pleased to submit the updated Version 2 research article, *"Infinite-Family
    Reports audited, deduplicated totals across all four public repositories (**`67` unique kernel-verified Lean 4 theorems** / `69` gross, **`19` exact $\mathbb{Q}$ symbolic certificates** = **`86` unique machine-verified results**, **`94` unique** with named structural laws, with `4,444` verified Argand clocks and `65` Gen-8 signature floors strictly separated).
 
 ### Included Submission Artifacts
-- `main_v2.tex` — Complete `amsart` LaTeX manuscript (with 25-entry bibliography and MSC2020 classifications)
-- `SVH_AMS_v2_Beal_Research_Article.pdf` — Typeset journal PDF edition with embedded figures
-- `AMS_V2_BEAL_RESEARCH_ARTICLE.md` — Illustrated Markdown companion edition
-- `SVH_AMS_v2_Beal_Submission_Source.tar.gz` — Complete arXiv / AMS source & verification bundle
+- `Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex` — Complete `amsart` LaTeX manuscript (with 25-entry bibliography and MSC2020 classifications)
+- `Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.pdf` — Typeset journal PDF edition with embedded figures
+- `Beal_Hypergeometric_Mathlib4_Illustrated_Article.md` — Illustrated Markdown companion edition
+- `SVH_Beal_Hypergeometric_Mathlib4_AMS_Source.tar.gz` — Complete arXiv / AMS source & verification bundle
 - `A03_Halberstadt_Symplectic_PR.lean`, `svh_pwz_dlmf_engine.rb`, and three verified CSV ledgers (`SVH_PWZ_DLMF_Verified_Certificates.csv`, `SVH_Ecosystem_Theorem_Census.csv`, `beal_conjecture_status_ledger.csv`)
 
 This manuscript is original, has not been published elsewhere, and is not under concurrent submission to another journal. Thank you for your time, editorial stewardship, and consideration.
@@ -41,6 +41,6 @@ Sincerely,
 
 **Jonathan Pyles**  
 Independent Researcher (SVH — Silver Horses)  
-GitHub (v1): https://github.com/svh-silverhorses/svh-beal-conjecture  
-GitHub (v2): https://github.com/svh-silverhorses/svh-unified-synthesis-pwz-dlmf-beal-argand-v2  
+GitHub (Foundations Edition): https://github.com/svh-silverhorses/svh-beal-conjecture  
+GitHub (Hypergeometric & Mathlib4 Edition): https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis  
 Zenodo Archive: https://doi.org/10.5281/zenodo.25140123

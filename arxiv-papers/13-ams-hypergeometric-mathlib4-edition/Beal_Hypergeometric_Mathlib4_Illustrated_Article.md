@@ -1,22 +1,22 @@
-# Infinite-Family Machine-Checked Obstructions, Proof-Collision Ceilings, and Petkovšek–Wilf–Zeilberger / NIST DLMF Chapter 16 Unification for the Beal Conjecture (Updated Version 2)
+# Infinite-Family Machine-Checked Obstructions, Proof-Collision Ceilings, and Petkovšek–Wilf–Zeilberger / NIST DLMF Chapter 16 Unification for the Beal Conjecture (Hypergeometric & Mathlib4 Edition)
 
 **Addressed To:** Editorial Board, *Mathematics of Computation* (American Mathematical Society)  
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)  
 **Date:** December 23, 2026  
 **MSC (2020):** Primary `11D41`, `11Y50`; Secondary `11F80`, `11G05`, `11G30`, `33C20`, `33F10`, `68V15`  
-**Authoritative LaTeX Manuscript:** [`main_v2.tex`](main_v2.tex) &nbsp;|&nbsp; **Typeset PDF:** [`SVH_AMS_v2_Beal_Research_Article.pdf`](SVH_AMS_v2_Beal_Research_Article.pdf) &nbsp;|&nbsp; **AMS Cover Letter:** [`COVER_LETTER_AMS_MCOM_v2.md`](COVER_LETTER_AMS_MCOM_v2.md) &nbsp;|&nbsp; **Source Tarball:** [`SVH_AMS_v2_Beal_Submission_Source.tar.gz`](SVH_AMS_v2_Beal_Submission_Source.tar.gz)
+**Authoritative LaTeX Manuscript:** [`Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex`](Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex) &nbsp;|&nbsp; **Typeset PDF:** [`Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.pdf`](Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.pdf) &nbsp;|&nbsp; **AMS Cover Letter:** [`AMS_MCOM_Cover_Letter_Hypergeometric_Mathlib4_Edition.md`](AMS_MCOM_Cover_Letter_Hypergeometric_Mathlib4_Edition.md) &nbsp;|&nbsp; **Source Tarball:** [`SVH_Beal_Hypergeometric_Mathlib4_AMS_Source.tar.gz`](SVH_Beal_Hypergeometric_Mathlib4_AMS_Source.tar.gz)
 
 ---
 
 ## Abstract & Explicit Scope Statement
 
-We present the updated **Version 2** consolidated research article of the SVH Beal Conjecture program targeting the generalized Fermat equation
+We present the **Hypergeometric & Mathlib4 Edition** consolidated research article of the SVH Beal Conjecture program targeting the generalized Fermat equation
 
 $$
 A^x + B^y = C^z, \qquad x, y, z \in \mathbb{Z}_{\ge 3}, \qquad \gcd(A, B, C) = 1.
 $$
 
-**Explicit Honesty Boundary:** This article does **not** claim an unconditional resolution of the classical integer Beal Conjecture over $\mathbb{Z}$, nor an unconditional closure of signature `(3, 4, 13)`. Both remain open. Rather, Version 2 extends our December 14, 2026 Version 1 manuscript (`12-ams-consolidated-submission/`) with **five verified formal, Diophantine, and symbolic-analytic advances**: (1) a kernel-verified infinite-family Lean 4 + Mathlib4 Pillar 3 upstream PR module (`0` errors, `0` warnings, `0` `sorry`), (2) a dual Archimedean / Buium $p$-adic differential framing of our function-field closure over $k[X]$, (3) a non-GRH three-layer `(3, 4, 13)` pipeline meshing BDMTV (2019 *Annals*) with SVH `A03` and Rank-3 trace sparsity, (4) certified zero $O(\cdot)$ Proof-Collision ceilings up to $10^{109.24}$ mapped against Pasten's (2024 *Inventiones*) subexponential $abc$ chasm, and (5) a zero-dependency exact $\mathbb{Q}$ Petkovšek–Wilf–Zeilberger (*A=B*) + NIST DLMF Chapter 16 engine (`19/19` live certificates) unifying SVH's Rank-3 $`{}_3F_2`$ motive with Picard–Fuchs differential equations, parametric excess, and Clausen's square identity.
+**Explicit Honesty Boundary:** This article does **not** claim an unconditional resolution of the classical integer Beal Conjecture over $\mathbb{Z}$, nor an unconditional closure of signature `(3, 4, 13)`. Both remain open. Rather, Hypergeometric & Mathlib4 Edition extends our December 14, 2026 Foundations Edition manuscript (`12-ams-consolidated-submission/`) with **five verified formal, Diophantine, and symbolic-analytic advances**: (1) a kernel-verified infinite-family Lean 4 + Mathlib4 Pillar 3 upstream PR module (`0` errors, `0` warnings, `0` `sorry`), (2) a dual Archimedean / Buium $p$-adic differential framing of our function-field closure over $k[X]$, (3) a non-GRH three-layer `(3, 4, 13)` pipeline meshing BDMTV (2019 *Annals*) with SVH `A03` and Rank-3 trace sparsity, (4) certified zero $O(\cdot)$ Proof-Collision ceilings up to $10^{109.24}$ mapped against Pasten's (2024 *Inventiones*) subexponential $abc$ chasm, and (5) a zero-dependency exact $\mathbb{Q}$ Petkovšek–Wilf–Zeilberger (*A=B*) + NIST DLMF Chapter 16 engine (`19/19` live certificates) unifying SVH's Rank-3 $`{}_3F_2`$ motive with Picard–Fuchs differential equations, parametric excess, and Clausen's square identity.
 
 ---
 
@@ -24,7 +24,7 @@ $$
 
 Over any characteristic $0$ polynomial ring $k[X]$, our zero-hypothesis Lean 4 theorem `ProofF.beal_polynomial_unconditional` closes Beal's Conjecture unconditionally via Mathlib4's `Polynomial.flt_catalan` (Mason–Stothers), using $\frac{1}{x} + \frac{1}{y} + \frac{1}{z} \le 1$.
 
-Why does this proof not port naively to $\mathbb{Z}$? Version 2 frames all three differential regimes cleanly:
+Why does this proof not port naively to $\mathbb{Z}$? Hypergeometric & Mathlib4 Edition frames all three differential regimes cleanly:
 - **Polynomial $k[X]$ ($\frac{d}{dX}$):** Exact additivity + exact Leibniz + strict degree drop $\deg(f') \lt \deg(f)$ $\implies$ unconditional closure.
 - **Integers $\mathbb{Z}$ (Arithmetic Derivative $n'$):** Satisfies Leibniz but violates additivity ($a + b = c \not\Rightarrow a' + b' = c'$).
 - **Integers $\mathbb{Z}$ (Buium $p$-Derivation $\delta_p(x) = \frac{x - x^p}{p}$):** Restores a nonlinear carry law, yet splits strictly by norm — Archimedean Wronskian heights explode ($`\lvert W_{2,3} \rvert \approx 10^{155.5}`$ on Reyssat's triple, killing naive Archimedean porting), while $p$-adic arithmetic jet spaces stay bounded and power Buium's Manin–Mumford and Chabauty breakthroughs.
@@ -33,10 +33,10 @@ Why does this proof not port naively to $\mathbb{Z}$? Version 2 frames all three
 
 ## 2. Kernel-Verified Mathlib4 Pillar 3 PR (`A03_Halberstadt_Symplectic_PR.lean`)
 
-Auditing all `8,762` compiled `.olean` modules of Mathlib4 (`v4.37.0-rc2`) revealed five core arithmetic-geometry pillars currently standing at `0` files. Version 2 delivers an upstream-ready Lean 4 module ([`A03_Halberstadt_Symplectic_PR.lean`](A03_Halberstadt_Symplectic_PR.lean), verified via `lake env lean` with `0` errors, `0` warnings, `0` `sorry`) directly addressing **Pillar 3 (Symplectic Criteria & Halberstadt $\mathrm{III}^{\ast}$)** across the Gate-2 family $A^3 + B^4 = C^p$:
+Auditing all `8,762` compiled `.olean` modules of Mathlib4 (`v4.37.0-rc2`) revealed five core arithmetic-geometry pillars currently standing at `0` files. Hypergeometric & Mathlib4 Edition delivers an upstream-ready Lean 4 module ([`A03_Halberstadt_Symplectic_PR.lean`](A03_Halberstadt_Symplectic_PR.lean), verified via `lake env lean` with `0` errors, `0` warnings, `0` `sorry`) directly addressing **Pillar 3 (Symplectic Criteria & Halberstadt $\mathrm{III}^{\ast}$)** across the Gate-2 family $A^3 + B^4 = C^p$:
 
 1. **Universal $4 \mid A$ Good-at-2 Model (`div4A_good_reduction_at_two`):** For every $A = 4k$ and odd $B = 2m + 1$, the $(-2)$-twist admits $y^2 + y = x^3 + 3kx + m(m + 1)$ with odd discriminant $\Delta = -27(64k^3 + B^4) \equiv 1 \pmod 2$, giving abelian inertia $`\Phi_2 \cong C_2`$ across all odd primes $p \ge 5$.
-2. **Infinite-Family Symplectic Kill of `864a1^(-3)` (`infinite_family_symplectic_incompat_mod24`):** Replaces v1's single-prime `ZMod 11`/`13` checks with a general quadratic-reciprocity proof over arbitrary `(p : ℕ) [Fact p.Prime]`:
+2. **Infinite-Family Symplectic Kill of `864a1^(-3)` (`infinite_family_symplectic_incompat_mod24`):** Replaces Foundations Edition's single-prime `ZMod 11`/`13` checks with a general quadratic-reciprocity proof over arbitrary `(p : ℕ) [Fact p.Prime]`:
 
 $$
 \left(\frac{2}{p}\right) = -1 \quad \text{and} \quad \left(\frac{3}{p}\right) = +1 \qquad \forall\enspace\text{prime } p \equiv 11, 13 \pmod{24},
@@ -50,7 +50,7 @@ $$
 (4n + 2)^3 + (2m + 1)^4 = C^p \implies C \equiv 9 \pmod{16} \qquad \forall\enspace\text{odd } p \ge 1.
 $$
 
-![Revision 01 Mathlib4 Upstream PR and Dual Wronskian Synthesis](figures/fig_01_rev01_mathlib_pr_and_dual_wronskian.svg)
+![Chapter 01 Mathlib4 Upstream PR and Dual Wronskian Synthesis](figures/fig_01_mathlib4_pr_and_dual_wronskian.svg)
 
 ---
 
@@ -60,7 +60,7 @@ Whereas $`X_{\mathrm{ns}}^+(11) \cong 121\mathrm{b}1`$ has Mordell–Weil rank `
 
 Composing BDMTV's Cartan closure with Section 2's kernel-verified `A03` eliminations (since $13 \equiv 13 \pmod{24}$) seals the Cartan image and halves the six non-CM level-864 twists to **exactly three open targets without GRH**: `864a1^(+2)`, `864b1^(-6)`, and `864c1^(+2)`. Layer 3 shields `(3, 4, 13)` with our zero-wall Rank-3 Eisenstein hypergeometric motive $`H(0, \frac{1}{4}, \frac{3}{4};\enspace \frac{1}{3}, \frac{1}{3}, \frac{1}{3} \mid -A^3/B^4)`$ ($\gamma = 0 \in \mathbb{Z}$, `20.7%` trace cap at $q = 37$, `56.8%` coverage at $q = 157$) and Gen-8 ARM64 NEON floor $M \gt 10^{40.0}$ (`23.86T` checks in `29.4 s`, `0` hits).
 
-![Revision 02 Joint Unconditional 3-4-13 Architecture](figures/fig_02_rev02_joint_3413_frontier_architecture.svg)
+![Chapter 02 Joint Unconditional 3-4-13 Architecture](figures/fig_02_non_grh_3413_frontier_architecture.svg)
 
 ---
 
@@ -81,13 +81,13 @@ $$
 
 Hector Pasten (*Inventiones Mathematicae*, 2024) broke Stewart–Yu's 23-year unconditional barrier on structured subfamilies of $a + b = c$, yet remains in the subexponential regime $\exp(c R^{\varepsilon})$. Bridging from $\exp(c R^{\varepsilon})$ down to any polynomial bound $`c_4^3 \le C_0 N^8`$ with $`C_0 \le 10^{109.24}`$ (or $10^{27.14}$ on `(3, 4, 13)`) triggers immediate integer closure across SVH's pre-built landing strip.
 
-![Revision 03 Proof-Collision Landing Strip vs Pasten Chasm](figures/fig_03_rev03_landing_strip_vs_pasten_chasm.svg)
+![Chapter 03 Proof-Collision Landing Strip vs Pasten Chasm](figures/fig_03_landing_strip_vs_pasten_chasm.svg)
 
 ---
 
 ## 5. Petkovšek–Wilf–Zeilberger (*A=B*) & NIST DLMF Chapter 16 Unification
 
-Implemented in our zero-dependency exact $\mathbb{Q}$ engine ([`svh_pwz_dlmf_engine.rb`](svh_pwz_dlmf_engine.rb), `19/19` verified certificates in [`SVH_PWZ_DLMF_Verified_Certificates.csv`](SVH_PWZ_DLMF_Verified_Certificates.csv)), Version 2 proves four core analytic and algorithmic theorems directly on SVH's Rank-3 factor
+Implemented in our zero-dependency exact $\mathbb{Q}$ engine ([`svh_pwz_dlmf_engine.rb`](svh_pwz_dlmf_engine.rb), `19/19` verified certificates in [`SVH_PWZ_DLMF_Verified_Certificates.csv`](SVH_PWZ_DLMF_Verified_Certificates.csv)), Hypergeometric & Mathlib4 Edition proves four core analytic and algorithmic theorems directly on SVH's Rank-3 factor
 
 $$
 G(t) = {}_3F_2\left(\frac{2}{3},\thinspace \frac{11}{12},\thinspace \frac{17}{12};\enspace 1,\thinspace 1;\enspace t\right) = \sum_{m=0}^{\infty} b_m t^m, \qquad
@@ -111,7 +111,7 @@ $$
 3. **PWZ (*A=B*) Exact $\mathbb{Q}$ Gosper & WZ Certificates (`GOSP-01`–`WZ-04`):** Solves SVH Stage-4 Double-Pole partial sums $`\sum_{n=0}^{N-1} (2n+1)/2^n = 6 - (4N+6)/2^N`$ via $M(n) = (-2n-3)/(n + \frac{1}{2})$, proves harmonic numbers $`H_N`$ admit no hypergeometric closed form, and verifies pointwise WZ 1-line rational certificates for Binomial, Chu–Vandermonde, balanced Pfaff–Saalschütz $`{}_3F_2(1)`$, and SVH's $H = 1$ alternating Lobe–Seam filter.
 4. **DLMF §16.12.2 Clausen Square Lift (`DLMF-16.12`):** Verifies $`\left[{}_2F_1\left(\frac{1}{3}, \frac{1}{4};\enspace \frac{13}{12};\enspace z\right)\right]^2 = {}_3F_2\left(\frac{2}{3}, \frac{1}{2}, \frac{7}{12};\enspace \frac{13}{12}, \frac{7}{6};\enspace z\right)`$ identically in $\mathbb{Q}$ through $n = 14$.
 
-![Revision 04 PWZ A=B and NIST DLMF Ch 16 Upgrade](figures/fig_04_rev04_pwz_ab_and_dlmf_ch16_upgrade.svg)
+![Chapter 04 PWZ A=B and NIST DLMF Ch 16 Upgrade](figures/fig_04_pwz_ab_and_dlmf_ch16_unification.svg)
 
 ---
 
@@ -127,4 +127,4 @@ Enforcing strict anti-double-counting across all four public SVH repositories ([
 
 ![Where Beal Conjecture Stands Today Five-Tier Map](figures/fig_08_where_beal_conjecture_stands_map.svg)
 
-![SVH v2 Five Pillars and Three Final Doors to Integer Beal Closure](figures/fig_10_v2_five_pillars_and_three_doors_roadmap.svg)
+![Unified Synthesis Five Pillars and Three Final Doors to Integer Beal Closure](figures/fig_10_five_pillars_and_three_doors_roadmap.svg)

@@ -49,7 +49,7 @@ theorem div4A_good_reduction_at_two (k m : ℤ) :
 
 /-! ## 2. Infinite-Family Global Symplectic Contradiction (`∀ p ≡ 11, 13 (mod 24)`) -/
 
-/-- **Upgrade over v1 (Generalizing `p = 11, 13` to ALL primes `p ≡ 11 or 13 (mod 24)`):**
+/-- **Upgrade over Foundations (Generalizing `p = 11, 13` to ALL primes `p ≡ 11 or 13 (mod 24)`):**
 For every prime `p` satisfying `p % 24 = 11 ∨ p % 24 = 13`:
   - `legendreSym p 2 = -1` (since `p ≡ 3 or 5 (mod 8)`), so the 2-adic `Q_8` odd
     normalizer element induces an **anti-symplectic** mod-`p` isomorphism (`σ_2 = -1`);

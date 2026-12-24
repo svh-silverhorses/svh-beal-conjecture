@@ -35,10 +35,10 @@
 \newcommand{\Fpq}[2]{{}_{#1}F_{#2}}
 \newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
 
-\title[Infinite-Family Lean~4 Obstructions, PWZ/DLMF Motives, and Beal v2]{%
+\title[Infinite-Family Lean~4 Obstructions, PWZ/DLMF Motives, and Beal Hypergeometric & Mathlib4]{%
   Infinite-Family Machine-Checked Obstructions, Proof-Collision Ceilings,\\
   and Petkov\v{s}ek--Wilf--Zeilberger / NIST DLMF Chapter~16 Unification\\
-  for the Beal Conjecture (Updated Version~2)}
+  for the Beal Conjecture (Hypergeometric (Hypergeometric Updated Hypergeometric Version~2 Mathlib4 Edition Mathlib4 Edition) Mathlib4 Edition)}
 
 \author{Jonathan Pyles}
 \address{Independent Researcher, SVH --- Silver Horses}
@@ -54,8 +54,8 @@
 \begin{document}
 
 \begin{abstract}
-We present the updated Version~2 consolidated research article of the SVH Beal Conjecture
-program, extending our December~2026 Version~1 study with four major formal, Diophantine,
+We present the Hypergeometric updated Hypergeometric Version~2 Mathlib4 Edition Mathlib4 Edition consolidated research article of the SVH Beal Conjecture
+program, extending our December~2026 Foundations Edition study with four major formal, Diophantine,
 and symbolic-analytic upgrades while maintaining a strict, referee-auditable separation
 between unconditional theorems, kernel-verified formalizations, computational certifications,
 and open integer gates.
@@ -108,7 +108,7 @@ over $\Z$ remains open.
 \maketitle
 
 % ==============================================================================
-\section{Introduction, Scope, and Summary of Version~2 Upgrades}\label{sec:intro}
+\section{Introduction, Scope, and Summary of Hypergeometric Version~2 Mathlib4 Edition Upgrades}\label{sec:intro}
 
 The Beal Conjecture~\cite{DarmonGranville1995,BennettChen2012} asserts that the
 generalized Fermat equation
@@ -124,16 +124,16 @@ descent methods have closed specific hyperbolic benchmarks including
 $(2,3,7)$~\cite{PoonenSchaeferStoll2007}, $(3,4,5)$~\cite{SiksekStoll2012}, and wide
 families of $(3,3,p)$, the full integer conjecture~\eqref{eq:beal} remains open.
 
-\subsection*{What Is New in Version~2 Relative to Version~1}
-Our December~14, 2026 consolidated manuscript~\cite{PylesArchive2026} (Version~1) established
+\subsection*{What Is New in Hypergeometric Version~2 Mathlib4 Edition Relative to Foundations Edition}
+Our December~14, 2026 consolidated manuscript~\cite{PylesArchive2026} (Foundations Edition) established
 a $65$-theorem \textsc{Lean~4} suite, an explicit $482 \times 10^{12}+$ check ARM64 NEON
 CRT search, single-prime symplectic eliminations at $p \in \{11,13\}$, and a zero-wall
 Rank-$3$ Eisenstein hypergeometric motive. Following an exhaustive comparative audit against
 adjacent formal-verification, modular-curve, $abc$, and computer-algebra literature,
-the present Version~2 article implements five substantive upgrades:
+the present Hypergeometric Version~2 Mathlib4 Edition article implements five substantive upgrades:
 \begin{enumerate}[label=(\roman*)]
   \item \textbf{Infinite-Family \textsc{Mathlib4} Pillar~3 PR (Section~\ref{sec:lean-pr}):}
-        Replaces Version~1's single-prime \texttt{ZMod~11} and \texttt{ZMod~13} decision
+        Replaces Foundations Edition's single-prime \texttt{ZMod~11} and \texttt{ZMod~13} decision
         checks with kernel-verified infinite-family proofs valid for \emph{all} primes
         $p \equiv 11, 13 \pmod{24}$ (using \textsc{Mathlib4}'s \texttt{legendreSym}
         quadratic reciprocity) and \emph{all} odd exponents $p \ge 1$ for the Window~2 lock
@@ -227,7 +227,7 @@ $\Z$, Buium $\delta_p(x) = \frac{x-x^p}{p}$ & Carry law & Twisted & Archimedean 
 % ==============================================================================
 \section{Kernel-Verified Mathlib4 Pillar~3 PR: Infinite-Family Symplectic and Odd-$p$ Proofs}\label{sec:lean-pr}
 
-In Version~1, we audited all $8{,}762$ compiled \texttt{.olean} modules of
+In Foundations Edition, we audited all $8{,}762$ compiled \texttt{.olean} modules of
 \textsc{Mathlib4} (\texttt{v4.37.0-rc2}) and isolated five missing arithmetic-geometry
 pillars separating $k[X]$ from $\Z$: (1)~Tate's algorithm and conductors, (2)~modularity
 and Ribet level lowering (targeted by the 2029 Imperial College \texttt{FLT} project),
@@ -236,11 +236,11 @@ and Ribet level lowering (targeted by the 2029 Imperial College \texttt{FLT} pro
 Szpiro. Every one of the five pillars currently contains zero files in upstream
 \textsc{Mathlib4}.
 
-To make an immediate, upstream-ready contribution to \textbf{Pillar~3}, Version~2 ships
+To make an immediate, upstream-ready contribution to \textbf{Pillar~3}, Hypergeometric Version~2 Mathlib4 Edition ships
 \texttt{lean4/SvhUnified/A03\_Halberstadt\_Symplectic\_PR.lean}, which imports
 \texttt{Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity} and compiles cleanly
 under \texttt{lake env lean} with \textbf{zero errors, zero warnings, and zero \texttt{sorry}}.
-Its four theorems upgrade Version~1's single-prime \texttt{ZMod~11} and \texttt{ZMod~13}
+Its four theorems upgrade Foundations Edition's single-prime \texttt{ZMod~11} and \texttt{ZMod~13}
 checks into infinite-family results for the Gate~2 equation
 \begin{equation}\label{eq:34p}
   A^3 + B^4 = C^p, \qquad \gcd(A,B,C) = 1, \qquad p \ge 5 \text{ odd prime}.
@@ -341,7 +341,7 @@ Even in late-2026 preprints pending peer review, $(3,4,13)$ remains GRH-conditio
 \textbf{$(3,4,13)$ the leading open unconditional Beal signature}.
 
 Crucially, at level $p = 13$, the Cartan obstruction is \emph{already unconditionally closed}.
-Version~2 assembles a three-layer non-GRH pipeline for $A^3 + B^4 = C^{13}$:
+Hypergeometric Version~2 Mathlib4 Edition assembles a three-layer non-GRH pipeline for $A^3 + B^4 = C^{13}$:
 \begin{enumerate}[label=\textbf{Layer~\arabic*.}]
   \item \textbf{Unconditional Cartan Closure (BDMTV~\cite{BDMTV2019}):}
         Balakrishnan, Dogra, M\"uller, Tuitman, and Vonk proved unconditionally via explicit
@@ -442,7 +442,7 @@ seal $(4,5,23)$ over $\Z$.
 % ==============================================================================
 \section{Petkov\v{s}ek--Wilf--Zeilberger ($A=B$) and NIST DLMF Chapter~16 Unification}\label{sec:pwz-dlmf}
 
-A principal analytical discovery of Version~2 is that \textbf{NIST DLMF Chapter~16}~\cite{DLMF16}
+A principal analytical discovery of Hypergeometric Version~2 Mathlib4 Edition is that \textbf{NIST DLMF Chapter~16}~\cite{DLMF16}
 and \textbf{Petkov\v{s}ek--Wilf--Zeilberger ($A=B$)}~\cite{PWZ1996} provide the exact
 differential, asymptotic, and algorithmic-summation spine for SVH's Rank-$3$ hypergeometric
 factor
@@ -569,7 +569,7 @@ quantiles (\texttt{AHM-NV-01}).
 To prevent count inflation across our four public repositories, Table~\ref{tab:census}
 reports the exact deduplicated census (\texttt{data/SVH\_Ecosystem\_Theorem\_Census.csv}):
 two upstream PR lifts in \texttt{A03\_Halberstadt\_Symplectic\_PR.lean} are deduplicated
-against Version~1's \texttt{ProofE}, overlapping \LaTeX\ monograph statements ($31$ theorems
+against Foundations Edition's \texttt{ProofE}, overlapping \LaTeX\ monograph statements ($31$ theorems
 and $10$ lemmas/propositions/corollaries across Monographs~I--XI) are excluded from the
 unique total, and computational catalog instances ($4{,}444$ rational Argand clocks and
 $65$ Gen-$8$ signature floors) are strictly separated.
@@ -584,7 +584,7 @@ $65$ Gen-$8$ signature floors) are strictly separated.
 Verification Class & Unique & Gross & Verification Standard / Source \\
 \midrule
 A. Kernel-Verified \textsc{Lean~4} Theorems & \textbf{67} & 69 & \textsc{Lean~4} + \textsc{Mathlib4} ($0$ \texttt{sorry}; $+2$ helper lemmas $= 69$ unique / $71$ gross) \\
-B. Exact-$\Q$ Symbolic/Analytic Certs (v2) & \textbf{19} & 19 & \texttt{svh\_pwz\_dlmf\_engine.rb} ($19/19$ exact-$\Q$ PASS) \\
+B. Exact-$\Q$ Symbolic/Analytic Certs (Hypergeometric & Mathlib4 Edition) & \textbf{19} & 19 & \texttt{svh\_pwz\_dlmf\_engine.rb} ($19/19$ exact-$\Q$ PASS) \\
 \textbf{Subtotal: Machine-Verified (A + B)} & \textbf{86} & \textbf{88} & $88$ unique ($90$ gross) incl.\ $2$ Lean helper lemmas \\
 C. Named Atlas \& Textbook Laws & \textbf{8} & 8 & $5$ Comparative Atlas ($M.1$--$S.3$) $+ 3$ Textbook laws \\
 \textbf{Grand Total Unique Verified (A + B + C)} & \textbf{94} & \textbf{96} & $96$ unique ($98$ gross) incl.\ $2$ Lean helper lemmas \\
@@ -595,11 +595,11 @@ D. Computational Catalogs (Separate) & 4{,}509 & 4{,}509 & $4{,}444$ verified Ar
 
 \subsection*{One-Command Reproducibility}
 All artifacts are publicly archived under the MIT license across
-\url{https://github.com/svh-silverhorses/svh-beal-conjecture} (Version~1, Zenodo DOI
+\url{https://github.com/svh-silverhorses/svh-beal-conjecture} (Foundations Edition, Zenodo DOI
 \texttt{10.5281/zenodo.25140123}, DigiCert RFC~3161 TSA timestamp
 \texttt{Dec 13 17:11:11 2026 GMT}, Serial \texttt{0xCE794BB472225EC78C7B287426F8A7E3}) and
-\url{https://github.com/svh-silverhorses/svh-unified-synthesis-pwz-dlmf-beal-argand-v2}
-(Version~2). Referees can independently verify every Version~2 formal proof and certificate
+\url{https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis}
+(Hypergeometric Version~2 Mathlib4 Edition). Referees can independently verify every Hypergeometric Version~2 Mathlib4 Edition formal proof and certificate
 via:
 \begin{itemize}
   \item \texttt{lake env lean A03\_Halberstadt\_Symplectic\_PR.lean} (exits $0$, $0$ errors,
@@ -620,7 +620,7 @@ $(3,4,5)$~\cite{SiksekStoll2012}, wide $(3,3,p)$ families, and Darmon--Granville
 finiteness~\cite{DarmonGranville1995}.
 \textbf{Tier~2 (Closed over $k[X]$ \& Kernel-Verified Partial Kills):}
 Theorem~\ref{thm:poly} ($k[X]$), BDMTV~\cite{BDMTV2019} ($X_{\mathrm{ns}}^+(13)$), and
-Theorems~\ref{thm:div4A}--\ref{thm:win2} (SVH Version~2 \textsc{Lean~4} PR).
+Theorems~\ref{thm:div4A}--\ref{thm:win2} (SVH Hypergeometric Version~2 Mathlib4 Edition \textsc{Lean~4} PR).
 \textbf{Tier~3 (GRH-Conditional \& Pending Preprints):} $(3,4,11)$ under
 GRH~\cite{FNS2020}, and late-2026 preprints on $(3,4,p)$, $(3,5,7)$, and $(3,3,p)$ pending
 peer review (leaving $(3,4,13)$ unconditionally open).
@@ -756,7 +756,7 @@ Duke Math.\ J.\ \textbf{137} (2007), no.~1, 103--158.
 J.~Pyles,
 \emph{The SVH Beal Conjecture Program: Lean~4 Formalizations (65~Theorems),
 Tier-4/Gen-8 256-Bit NEON CRT Engines, and Monograph Series~I--XI},
-Version~1.0.0, Zenodo (2026),
+Foundations Edition.0.0, Zenodo (2026),
 \url{https://doi.org/10.5281/zenodo.25140123}.
 
 \bibitem{SiksekStoll2012}

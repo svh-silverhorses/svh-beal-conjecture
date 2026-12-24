@@ -2,7 +2,7 @@
 # frozen_string_literal: true
 
 # ==============================================================================
-# SVH Unified Synthesis v2 — Executable PWZ (A=B) + NIST DLMF Ch. 16 Engine
+# SVH Unified Hypergeometric & Mathlib4 Synthesis — Executable PWZ (A=B) + NIST DLMF Ch. 16 Engine
 # Zero external dependencies (pure Ruby stdlib: Rational, Math, CSV, FileUtils).
 #
 # Implements and machine-verifies across exact Rational arithmetic:

@@ -5,7 +5,7 @@ Tier 1: Proved Over Z,"(3, 3, p) [p >= 3, p != 2,3]",CLOSED_UNCONDITIONAL (densi
 Tier 1: Proved Over Z,"(2, 3, 7), (2, 3, 8), (2, 3, 9), (2, 4, 5)",CLOSED_UNCONDITIONAL,CLOSED_UNCONDITIONAL,NO,N/A (Closed),N/A,"Poonen-Schaefer-Stoll (2007), Bruin (2003, 2005) [catalan/hyperbolic benchmarks]"
 Tier 1: Proved Over Z,"Fixed (x, y, z) with 1/x+1/y+1/z < 1",FINITE_SOLUTIONS_PROVED,CLOSED_UNCONDITIONAL,NO,N/A,N/A,"Darmon-Granville (1995) Bull. LMS (finiteness, not effective zero-count)"
 Tier 2: Kernel-Verified Partial,"All (x, y, z) over Polynomials k[X]",OPEN_OVER_Z,CLOSED_UNCONDITIONAL,NO,N/A,N/A,Mason-Stothers (1983/1981) & SVH Lean 4 ProofF.beal_polynomial_unconditional
-Tier 2: Kernel-Verified Partial,"(3, 4, p) twist 864a1^(-3) [p==11,13 mod 24]",TWIST_ELIMINATED_UNCONDITIONAL,CLOSED_UNCONDITIONAL,NO,40.0+,27.14+,SVH v2 Lean 4 Mathlib4 PR infinite_family_symplectic_incompat_mod24
+Tier 2: Kernel-Verified Partial,"(3, 4, p) twist 864a1^(-3) [p==11,13 mod 24]",TWIST_ELIMINATED_UNCONDITIONAL,CLOSED_UNCONDITIONAL,NO,40.0+,27.14+,SVH Unified Synthesis Lean 4 Mathlib4 PR infinite_family_symplectic_incompat_mod24
 Tier 2: Kernel-Verified Partial,"(3, 4, 13) Cartan curve X_ns+(13)",CARTAN_CLOSED_UNCONDITIONAL (7 pts),CLOSED_UNCONDITIONAL,NO,40.0,27.14,"Balakrishnan-Dogra-Muller-Tuitman-Vonk (BDMTV, 2019 Annals)"
 Tier 3: GRH / Preprint Frontier,"(3, 4, 11)",CONDITIONAL_ON_GRH,CLOSED_UNCONDITIONAL,YES (GRH),39.5+,24.8+,Freitas-Naskrecki-Stoll (2020) — rank-1 X_ns+(11) blocks elementary Chabauty
 Tier 3: GRH / Preprint Frontier,"(3, 4, 13) [#1 Open Unconditional Target]",OPEN_UNCONDITIONAL (GRH preprints),CLOSED_UNCONDITIONAL,YES (in preprints),40.0,27.14,"3 open twists (864a1^(+2), 864b1^(-6), 864c1^(+2)); Jaswal 2025-2026 preprints pending peer review"
