@@ -1,0 +1,20 @@
+Cert_ID,Framework,Theorem_or_Identity,Exact_Certificate_or_Law,Verification_Status
+GOSP-01,PWZ Gosper,SVH Stage-4 Double-Pole Clock Terms: t(n) = (2n+1) * (1/2)^n,M(n) = (-2*n - 3) / (n + (1/2)),VERIFIED_EXACT_Q (N=2..15)
+GOSP-02,PWZ Gosper,Telescoping Rational Clock: t(n) = 1 / ((n+1)(n+2)),M(n) = (-n - 2) / (1),VERIFIED_EXACT_Q (N=2..15)
+GOSP-03,PWZ Gosper,Factorial Rising Sum: t(n) = n * n!,M(n) = (1) / (n),VERIFIED_EXACT_Q (N=2..15)
+GOSP-04,PWZ Gosper,Harmonic Number Non-Summability Proof: t(n) = 1/(n+1),NO_HYPERGEOMETRIC_ANTIDIFFERENCE,PROVED_UNSOLVABLE
+WZ-01,PWZ WZ-Cert,"Binomial Sum Identity: sum_k C(n,k) / 2^n = 1","R(n,k) = -k / (2*(n - k + 1))",VERIFIED_POINTWISE_EXACT_Q
+WZ-02,PWZ WZ-Cert,"Chu-Vandermonde 2F1(-n, -n; 1; 1) = C(2n,n): sum_k C(n,k)^2 / C(2n,n) = 1","R(n,k) = -(3n + 3 - 2k)*k^2 / (2*(2n + 1)*(n + 1 - k)^2)",VERIFIED_POINTWISE_EXACT_Q
+WZ-03,PWZ WZ-Cert,"Pfaff-Saalschutz Balanced 3F2(-n, a, b; c, 1+a+b-c-n; 1) [a=1/2, b=1/3, c=5/2]","R(n,k) = -k*(c + k - 1)*(c - a - b + n - k) / ((n + 1 - k)*(c - a + n)*(c - b + n))",VERIFIED_POINTWISE_EXACT_Q
+WZ-04,PWZ WZ-Cert,"SVH Alternating Binomial Parity Filter (H=1 Lobe-Seam): sum_k (-1)^k C(n+1,k) = 0","R(n,k) = -k / (n + 1 - k) [telescopes F(n+1,k) = G(n,k+1) - G(n,k)]",VERIFIED_POINTWISE_EXACT_Q
+DLMF-16.2,DLMF §16.2/§16.11,SVH 3F2 Parametric Excess & Planck Pole Residue,s = -1; K = 1/(Gamma(2/3)Gamma(11/12)Gamma(17/12)) = 0.7892164650,EXACT_ANALYTIC_MATCH
+DLMF-16.8,DLMF §16.8,SVH 3F2 3rd-Order Picard-Fuchs ODE & MUM(0) Exponents,"theta^3 - t(theta+2/3)(theta+11/12)(theta+17/12) = 0; rho_0={0,0,0}, rho_1={0,1,-1}",VERIFIED_EXACT_Q (m=1..25)
+DLMF-16.3,DLMF §16.3.1,SVH 3F2 Exact Origin Slope & Curvature,G'(0) = 187/216; G''(0) = 623645/373248,VERIFIED_EXACT_Q
+DLMF-PLANCK,DLMF §16.2+§16.5,SVH 3F2 Sharp Thermal Corridor Theorem,0.7892164650 < (G(t)-1)/mu(t) < 187/216 (0.8657407407),VERIFIED_600_TERMS
+DLMF-16.12,DLMF §16.12.2,Clausen Square Identity Lifting 2F1 to 3F2,"[2F1(1/3,1/4; 13/12; z)]^2 = 3F2(2/3,1/2,7/12; 13/12,7/6; z)",VERIFIED_EXACT_Q (n=0..14)
+COLL-3357,Domain 3 Bridge,"Proof-Collision Landing Strip Tier-3 (3,5,7)","M=10^38.5, 6+eta=8 => log10(C0_max)=21.15",EXACT_LOG10_CERTIFIED
+COLL-3413,Domain 3 Bridge,"Proof-Collision Landing Strip Frontier (3,4,13)","M=10^40.0, 6+eta=8 => log10(C0_max)=27.14",EXACT_LOG10_CERTIFIED
+COLL-3423,Domain 3 Bridge,"Proof-Collision Landing Strip High (3,4,23)","M=10^43.5, 6+eta=8 => log10(C0_max)=41.29",EXACT_LOG10_CERTIFIED
+COLL-4523,Domain 3 Bridge,"Proof-Collision Landing Strip Peak (4,5,23)","M=10^54.0, 6+eta=8 => log10(C0_max)=109.24",EXACT_LOG10_CERTIFIED
+AHM-NV-01,Domain 5 Applied,General Stochastic AHM Newsvendor Upgrade,Exact Argand F*=x/(x+1) -> Normal/Exp/LogNormal Q* quantiles,VERIFIED_3_DISTRIBUTIONS
+SIMP-DFT-H6,Domain 5 Harmonics,Simpson (1759) -> DFT Equivalence at H=6,Delta_F^(6)(0.5) = 0.015628815629 (err 2.22e-16),VERIFIED_1E-14

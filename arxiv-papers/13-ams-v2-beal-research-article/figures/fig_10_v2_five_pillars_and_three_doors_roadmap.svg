@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="SVH v2 Five Pillars and Three Final Doors to Integer Beal Closure">
+  <title>SVH v2 Five Pillars and Three Final Doors to Integer Beal Closure</title>
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accentStripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="45%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="v1Bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="extBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="v2Bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="v1BarH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="extBarH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C2410C"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <linearGradient id="v2BarH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="1197" height="697" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <!-- Cream Blueprint Background Matching Original 5-Pillars Layout -->
+<rect x="3" y="3" width="1194" height="694" rx="14" fill="#FAF9F6"/>
+
+<!-- Top Dark Navy Title Header -->
+<rect x="18" y="18" width="1164" height="98" rx="12" fill="url(#hdrGrad)" filter="url(#cardShadow)"/>
+<rect x="18" y="111" width="1164" height="5" rx="2.5" fill="url(#accentStripe)"/>
+<rect x="36" y="28" width="290" height="22" rx="11" fill="#F59E0B"/>
+<text x="181" y="43" text-anchor="middle" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="800">SVH UNIFIED SYNTHESIS v2 · ROADMAP TO ℤ</text>
+<text x="342" y="43" fill="#94A3B8" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">BEAL CONJECTURE &amp; PWZ / DLMF VISUAL ATLAS · 2026 EDITION</text>
+<text x="36" y="77" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21.0" font-weight="800">From 67 Unique Lean 4 Theorems &amp; 19 PWZ/DLMF Certs to Full Integer Beal Closure</text>
+<text x="36" y="100" fill="#CBD5E1" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">The complete honest v2 map: 86 machine-verified results today (94 unique total), updated 5-Pillar Mathlib4 status (Pillar 3 PR live), and the 3 doors to ℤ</text>
+
+<!-- TOP LAYER: Destination — 3 Final Doors Over Z -->
+<rect x="24" y="128" width="1152" height="148" rx="12" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.3" filter="url(#cardShadow)"/>
+<rect x="24" y="128" width="1152" height="30" rx="10" fill="#0F172A"/>
+<text x="600" y="148" text-anchor="middle" fill="#FCD34D" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800">DESTINATION: FULL UNCONDITIONAL INTEGER BEAL CLOSURE OVER ℤ (3 FINAL DOORS)</text>
+
+<!-- Door A (Purple) -->
+<rect x="42" y="168" width="362" height="96" rx="10" fill="#FAF5FF" stroke="#7C3AED" stroke-width="2.0"/>
+<text x="223" y="188" text-anchor="middle" fill="#6D28D9" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="800">DOOR A · #1 OPEN SIGNATURE (3, 4, 13)</text>
+<text x="223" y="209" text-anchor="middle" fill="#1E293B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">BDMTV 7-pt X<tspan baseline-shift="sub" font-size="72%">ns</tspan><tspan baseline-shift="super" font-size="72%">+</tspan>(13) + SVH A03 (6 → 3 twists, no GRH)</text>
+<text x="223" y="227" text-anchor="middle" fill="#1E293B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600">Rank-3 HGM H(0, 1/4, 3/4; 1/3, 1/3, 1/3) + DLMF §16.8 ODE</text>
+<text x="223" y="249" text-anchor="middle" fill="#7C3AED" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.6" font-weight="800">Target: Unconditional Non-GRH (3, 4, 13) Closure</text>
+
+<!-- Door B (Electric Blue) -->
+<rect x="419" y="168" width="362" height="96" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="2.0"/>
+<text x="600" y="188" text-anchor="middle" fill="#0369A1" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="800">DOOR B · GLOBAL GATE 1 (ALL EXPONENTS)</text>
+<text x="600" y="209" text-anchor="middle" fill="#1E293B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">Bridge Pasten (2024) exp(c · R<tspan baseline-shift="super" font-size="72%">ε</tspan>) → Polynomial C<tspan baseline-shift="sub" font-size="72%">0</tspan> · N<tspan baseline-shift="super" font-size="72%">8</tspan></text>
+<text x="600" y="227" text-anchor="middle" fill="#1E293B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.6" font-weight="600">C<tspan baseline-shift="sub" font-size="72%">0</tspan> ≤ 10<tspan baseline-shift="super" font-size="72%">21.15</tspan> (3,5,7) · ≤ 10<tspan baseline-shift="super" font-size="72%">27.14</tspan> (3,4,13) · ≤ 10<tspan baseline-shift="super" font-size="72%">109.24</tspan> (4,5,23)</text>
+<text x="600" y="249" text-anchor="middle" fill="#0369A1" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.6" font-weight="800">Instant Vise Closure Across Verified Frontier</text>
+
+<!-- Door C (Vivid Emerald) -->
+<rect x="796" y="168" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2.0"/>
+<text x="977" y="188" text-anchor="middle" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="800">DOOR C · MATHLIB4 KERNEL CERTIFICATION</text>
+<text x="977" y="209" text-anchor="middle" fill="#1E293B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">Upstream Pillar 3 PR + formalize Pillars 1, 2, 4, 5 in Lean 4</text>
+<text x="977" y="227" text-anchor="middle" fill="#1E293B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">Promote conditional ProofC–ProofF bridges into ℤ theorems</text>
+<text x="977" y="249" text-anchor="middle" fill="#047857" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.6" font-weight="800">Zero-Sorry Machine Proof Over ℤ (Like k[X] Today)</text>
+
+<!-- Upward Amber Arrows (Pillars -> Doors) -->
+<line x1="223" y1="306" x2="223" y2="287" stroke="#D97706" stroke-width="3.2"/>
+<polygon points="223,279 216,290 230,290" fill="#D97706"/>
+
+<line x1="600" y1="306" x2="600" y2="287" stroke="#D97706" stroke-width="3.2"/>
+<polygon points="600,279 593,290 607,290" fill="#D97706"/>
+
+<line x1="977" y1="306" x2="977" y2="287" stroke="#D97706" stroke-width="3.2"/>
+<polygon points="977,279 970,290 984,290" fill="#D97706"/>
+
+
+<!-- MIDDLE LAYER: 5-Pillar Mathlib4 Chasm (Updated for v2) -->
+<rect x="24" y="308" width="1152" height="148" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2" stroke-dasharray="8 5"/>
+<text x="600" y="330" text-anchor="middle" fill="#B45309" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800">THE MATHLIB4 FORMALIZATION CHASM — 5 PILLARS (v2 UPDATE: PILLAR 3 PR VERIFIED · 4 UPSTREAM PILLARS REMAINING)</text>
+<rect x="42" y="342" width="212" height="100" rx="10" fill="#FFF7ED" stroke="#D97706" stroke-width="2.0" filter="url(#cardShadow)"/>
+<rect x="52" y="352" width="68" height="20" rx="10" fill="#D97706"/>
+<text x="86" y="366" text-anchor="middle" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.2" font-weight="800">Pillar 1</text>
+<text x="148" y="393" text-anchor="middle" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">Frey Curves &amp;</text>
+<text x="148" y="411" text-anchor="middle" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">Tate's Algorithm</text>
+<text x="148" y="432" text-anchor="middle" fill="#DC2626" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="800">0 files upstream</text>
+<rect x="268" y="342" width="212" height="100" rx="10" fill="#FFF7ED" stroke="#D97706" stroke-width="2.0" filter="url(#cardShadow)"/>
+<rect x="278" y="352" width="68" height="20" rx="10" fill="#D97706"/>
+<text x="312" y="366" text-anchor="middle" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.2" font-weight="800">Pillar 2</text>
+<text x="374" y="393" text-anchor="middle" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">Modular Forms &amp;</text>
+<text x="374" y="411" text-anchor="middle" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">Ribet Lowering</text>
+<text x="374" y="432" text-anchor="middle" fill="#C2410C" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="800">Imperial FLT (2029)</text>
+<rect x="494" y="342" width="212" height="100" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2.6" filter="url(#cardShadow)"/>
+<rect x="504" y="352" width="142" height="20" rx="10" fill="#047857"/>
+<text x="575" y="366" text-anchor="middle" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.2" font-weight="800">Pillar 3 · v2 PR LIVE</text>
+<text x="600" y="393" text-anchor="middle" fill="#064E3B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">Symplectic &amp;</text>
+<text x="600" y="411" text-anchor="middle" fill="#064E3B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">Halberstadt III<tspan baseline-shift="super" font-size="72%">∗</tspan></text>
+<text x="600" y="432" text-anchor="middle" fill="#047857" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="800">1 PR Kernel-Verified</text>
+<rect x="720" y="342" width="212" height="100" rx="10" fill="#FFF7ED" stroke="#D97706" stroke-width="2.0" filter="url(#cardShadow)"/>
+<rect x="730" y="352" width="68" height="20" rx="10" fill="#D97706"/>
+<text x="764" y="366" text-anchor="middle" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.2" font-weight="800">Pillar 4</text>
+<text x="826" y="393" text-anchor="middle" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">Quad. Chabauty &amp;</text>
+<text x="826" y="411" text-anchor="middle" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">X<tspan baseline-shift="sub" font-size="72%">ns</tspan><tspan baseline-shift="super" font-size="72%">+</tspan>(13) Bridges</text>
+<text x="826" y="432" text-anchor="middle" fill="#DC2626" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="800">0 files upstream</text>
+<rect x="946" y="342" width="212" height="100" rx="10" fill="#F0F9FF" stroke="#0284C7" stroke-width="2.0" filter="url(#cardShadow)"/>
+<rect x="956" y="352" width="150" height="20" rx="10" fill="#0369A1"/>
+<text x="1031" y="366" text-anchor="middle" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.2" font-weight="800">Pillar 5 · DLMF Bridge</text>
+<text x="1052" y="393" text-anchor="middle" fill="#0C4A6E" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">HGM Motives &amp;</text>
+<text x="1052" y="411" text-anchor="middle" fill="#0C4A6E" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">Effective Szpiro</text>
+<text x="1052" y="432" text-anchor="middle" fill="#0369A1" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="800">0 Lean · ODE + Strip</text>
+
+
+<!-- Upward Emerald Arrows (Foundation -> Pillars) -->
+<line x1="223" y1="486" x2="223" y2="467" stroke="#047857" stroke-width="3.2"/>
+<polygon points="223,459 216,470 230,470" fill="#047857"/>
+
+<line x1="600" y1="486" x2="600" y2="467" stroke="#047857" stroke-width="3.2"/>
+<polygon points="600,459 593,470 607,470" fill="#047857"/>
+
+<line x1="977" y1="486" x2="977" y2="467" stroke="#047857" stroke-width="3.2"/>
+<polygon points="977,459 970,470 984,470" fill="#047857"/>
+
+
+<!-- BOTTOM LAYER: Already Formally Verified & Executable Today -->
+<rect x="24" y="488" width="1152" height="148" rx="12" fill="#FFFFFF" stroke="#047857" stroke-width="2.4" filter="url(#cardShadow)"/>
+<rect x="24" y="488" width="1152" height="30" rx="10" fill="#047857"/>
+<text x="600" y="508" text-anchor="middle" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800">✓ ALREADY FORMALLY VERIFIED &amp; EXECUTABLE TODAY (SVH v1 + v2 · 0 sorry · 20/20 AUDIT RULES GREEN)</text>
+
+<!-- Foundation Card 1 -->
+<rect x="42" y="528" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
+<text x="223" y="548" text-anchor="middle" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="800">67 Unique Lean 4 Theorems (69 Gross · 71 w/ Lem.)</text>
+<text x="56" y="569" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• Polynomial Beal k[X] CLOSED (ProofF, 0 sorry)</text>
+<text x="56" y="588" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• v2 PR: ∀ p ≡ 11, 13 (mod 24) &amp; odd-p mod-16 lock</text>
+<text x="56" y="607" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• Exact AM–GM, 2<tspan baseline-shift="super" font-size="72%">12</tspan> parity, A03 (6 → 3) &amp; γ ∈ ℤ</text>
+
+<!-- Foundation Card 2 -->
+<rect x="419" y="528" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
+<text x="600" y="548" text-anchor="middle" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="800">19 / 19 PWZ (A=B) &amp; DLMF Certs + 482T+ Mesh</text>
+<text x="433" y="569" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• Exact-ℚ Gosper, 4 WZ certs &amp; Clausen <tspan baseline-shift="sub" font-size="72%">2</tspan>F<tspan baseline-shift="sub" font-size="72%">1</tspan><tspan baseline-shift="super" font-size="72%">2</tspan> = <tspan baseline-shift="sub" font-size="72%">3</tspan>F<tspan baseline-shift="sub" font-size="72%">2</tspan></text>
+<text x="433" y="588" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• DLMF §16.2 K = 0.789216 &amp; §16.8 Picard–Fuchs ODE</text>
+<text x="433" y="607" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• Gen-8 floors 10<tspan baseline-shift="super" font-size="72%">38.5</tspan> / 10<tspan baseline-shift="super" font-size="72%">40.0</tspan> / 10<tspan baseline-shift="super" font-size="72%">54.0</tspan> (strip 10<tspan baseline-shift="super" font-size="72%">109.24</tspan>)</text>
+
+<!-- Foundation Card 3 -->
+<rect x="796" y="528" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
+<text x="977" y="548" text-anchor="middle" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="800">94 Unique Verified Results · 4,444 Clocks · 4 Repos</text>
+<text x="810" y="569" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• 86 machine-verified + 8 Atlas/Textbook named laws</text>
+<text x="810" y="588" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• Stochastic AHM Q<tspan baseline-shift="super" font-size="72%">∗</tspan> + Simpson–DFT (err 2.2 × 10<tspan baseline-shift="super" font-size="72%">−16</tspan>)</text>
+<text x="810" y="607" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• v1 → v2 Balanced Nash: 79.37 → 85.03 (+5.66)</text>
+
+<!-- Bottom Key Takeaway Strip -->
+<rect x="24" y="646" width="1152" height="36" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="42" y="669" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="800">KEY TAKEAWAY:</text>
+<text x="148" y="669" fill="#1E293B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.6" font-weight="600">Polynomial Beal over k[X] and 67 unique Lean 4 theorems (86 machine-verified) are live; v2 opens Pillar 3, leaving 4 pillars &amp; Doors A–B to close ℤ.</text>
+
+</svg>

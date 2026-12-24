@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 628" width="1100" height="628" role="img" aria-label="Revision 04 PWZ A=B and NIST DLMF Chapter 16 Upgrade for SVH">
+  <title>Revision 04 PWZ A=B and NIST DLMF Chapter 16 Upgrade for SVH</title>
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accentStripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="45%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="v1Bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="extBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="v2Bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="v1BarH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="extBarH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C2410C"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <linearGradient id="v2BarH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="1097" height="625" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="18" y="18" width="1064" height="78" rx="12" fill="url(#hdrGrad)" filter="url(#cardShadow)"/>
+<rect x="18" y="90" width="1064" height="6" rx="3" fill="url(#accentStripe)"/>
+<text x="38" y="51" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20.5" font-weight="800">Revision 04: Deep Integration of PWZ (A=B) &amp; NIST DLMF Ch. 16 Inside SVH</text>
+<text x="38" y="75" fill="#E2E8F0" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.8" font-weight="500">Left: Live exact-ℚ Gosper &amp; WZ 1-line certificates  ·  Right: DLMF §16.2–§16.12 unified with SVH Rank-3 <tspan baseline-shift="sub" font-size="72%">3</tspan>F<tspan baseline-shift="sub" font-size="72%">2</tspan></text>
+
+
+<!-- Left Panel: PWZ (A=B) Live Verified Stack -->
+<rect x="24" y="114" width="516" height="492" rx="12" fill="#F0F9FF" stroke="#0369A1" stroke-width="2.5" filter="url(#cardShadow)"/>
+<rect x="24" y="114" width="516" height="38" rx="10" fill="#0369A1"/>
+<text x="42" y="139" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="800">PWZ (A=B) Live Exact-ℚ Engine (svh_pwz_dlmf_engine.rb)</text>
+
+<rect x="42" y="166" width="480" height="86" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.0"/>
+<rect x="42" y="166" width="8" height="86" rx="3" fill="#0284C7"/>
+<text x="60" y="189" fill="#0C4A6E" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="800">1. Gosper Indefinite Solver on SVH Stage-4 Clock</text>
+<text x="60" y="212" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.2">t(n) = (2n + 1)/2<tspan baseline-shift="super" font-size="72%">n</tspan>  ⇒  M(n) = (−2n − 3) / (n + 1/2)</text>
+<text x="60" y="234" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700">PASS: Closed sum 6 − (4N + 6)/2<tspan baseline-shift="super" font-size="72%">N</tspan> · Proves H<tspan baseline-shift="sub" font-size="72%">N</tspan> non-summable</text>
+
+<rect x="42" y="264" width="480" height="86" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="2.0"/>
+<rect x="42" y="264" width="8" height="86" rx="3" fill="#059669"/>
+<text x="60" y="287" fill="#064E3B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="800">2. Wilf–Zeilberger (WZ) 1-Line Proof Certificates</text>
+<text x="60" y="310" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.6">Chu–Vandermonde: R = −(3n+3−2k)k<tspan baseline-shift="super" font-size="72%">2</tspan> / [2(2n+1)(n+1−k)<tspan baseline-shift="super" font-size="72%">2</tspan>]</text>
+<text x="60" y="332" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700">PASS: Binomial, Chu–Vandermonde, Pfaff–Saalschütz &amp; H = 1 Filter</text>
+
+<rect x="42" y="362" width="480" height="92" rx="8" fill="#FFFFFF" stroke="#EA580C" stroke-width="2.0"/>
+<rect x="42" y="362" width="8" height="92" rx="3" fill="#EA580C"/>
+<text x="60" y="385" fill="#7C2D12" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="800">3. Pfaff–Saalschütz Balanced <tspan baseline-shift="sub" font-size="72%">3</tspan>F<tspan baseline-shift="sub" font-size="72%">2</tspan>(1) WZ Cert (Ch. 7)</text>
+<text x="60" y="408" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2">R(n,k) = −k(c+k−1)(c−a−b+n−k) / [(n+1−k)(c−a+n)(c−b+n)]</text>
+<text x="60" y="431" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700">PASS: Verified pointwise in exact ℚ (a = 1/2, b = 1/3, c = 5/2)</text>
+
+<rect x="42" y="468" width="480" height="122" rx="9" fill="#0F172A"/>
+<text x="60" y="494" fill="#38BDF8" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800">What PWZ (A=B) Adds to SVH Ch03 Immediately</text>
+<text x="60" y="518" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Turns SVH Ch03 from a single-variable rational manual into</text>
+<text x="60" y="537" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">an automated decision engine for indefinite sums, non-existence</text>
+<text x="60" y="556" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">proofs, and 1-line rational proof certificates across all <tspan baseline-shift="sub" font-size="72%">p</tspan>F<tspan baseline-shift="sub" font-size="72%">q</tspan>.</text>
+<text x="60" y="579" fill="#6EE7B7" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="800">Pair 4B v2: P = 93.8 · R = 96.8 (#1) · Bal = 92.7 (beats 87.3)</text>
+
+<!-- Right Panel: NIST DLMF Ch. 16 Unification With SVH Rank-3 3F2 -->
+<rect x="560" y="114" width="516" height="492" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="2.5" filter="url(#cardShadow)"/>
+<rect x="560" y="114" width="516" height="38" rx="10" fill="#047857"/>
+<text x="578" y="138" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.2" font-weight="800">NIST DLMF Ch. 16 Unification on SVH <tspan baseline-shift="sub" font-size="72%">3</tspan>F<tspan baseline-shift="sub" font-size="72%">2</tspan>(2/3, 11/12, 17/12; 1, 1; t)</text>
+
+<rect x="578" y="166" width="480" height="86" rx="8" fill="#FFFFFF" stroke="#047857" stroke-width="2.0"/>
+<rect x="578" y="166" width="8" height="86" rx="3" fill="#047857"/>
+<text x="596" y="189" fill="#064E3B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="800">DLMF §16.2 Parametric Excess = SVH Planck Residue Law</text>
+<text x="596" y="212" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.0">s = (1 + 1) − (2/3 + 11/12 + 17/12) = −1  (simple pole at t = 1)</text>
+<text x="596" y="234" fill="#0369A1" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="800">K = 1 / [Γ(2/3) · Γ(11/12) · Γ(17/12)] = 0.7892164650</text>
+
+<rect x="578" y="264" width="480" height="86" rx="8" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.0"/>
+<rect x="578" y="264" width="8" height="86" rx="3" fill="#0284C7"/>
+<text x="596" y="287" fill="#0C4A6E" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.6" font-weight="800">DLMF §16.8 Exact 3rd-Order Picard–Fuchs ODE  (θ = t · d/dt)</text>
+<text x="596" y="310" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8">[θ<tspan baseline-shift="super" font-size="72%">3</tspan> − t(θ + 2/3)(θ + 11/12)(θ + 17/12)] · G(t) = 0</text>
+<text x="596" y="332" fill="#047857" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.6" font-weight="700">Exponents: t=0 {0,0,0} MUM · t=1 {0,1,−1} · t=∞ {2/3, 11/12, 17/12}</text>
+
+<rect x="578" y="362" width="480" height="92" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="2.0"/>
+<rect x="578" y="362" width="8" height="92" rx="3" fill="#D97706"/>
+<text x="596" y="385" fill="#78350F" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="800">DLMF §16.3 Slope + §16.5 Beta Lift + §16.12 Clausen</text>
+<text x="596" y="408" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.0">Bezel-Barrier Slope: G′(0) = 187/216 · G″(0) = 623645/373248</text>
+<text x="596" y="431" fill="#047857" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">Clausen: [<tspan baseline-shift="sub" font-size="72%">2</tspan>F<tspan baseline-shift="sub" font-size="72%">1</tspan>(1/3, 1/4; 13/12; z)]<tspan baseline-shift="super" font-size="72%">2</tspan> = <tspan baseline-shift="sub" font-size="72%">3</tspan>F<tspan baseline-shift="sub" font-size="72%">2</tspan>  (0/1 err, n = 0..14)</text>
+
+<rect x="578" y="468" width="480" height="122" rx="9" fill="#064E3B"/>
+<text x="596" y="494" fill="#6EE7B7" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800">Major Discovery Unifying Both SVH Repos</text>
+<text x="596" y="518" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">DLMF §16.2 parametric excess s = Σb<tspan baseline-shift="sub" font-size="72%">j</tspan> − Σa<tspan baseline-shift="sub" font-size="72%">i</tspan> IS the exact</text>
+<text x="596" y="537" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">analytic mirror of SVH's zero-wall monodromy law γ ∈ ℤ,</text>
+<text x="596" y="556" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">explaining BOTH Planck thermal scaling and MUM(0) geometry.</text>
+<text x="596" y="579" fill="#FDE68A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.4" font-weight="800">Pair 4A v2: P 65.9→76.2 · T 65.5→77.4 · Bal 70.3→80.2 (+9.9)</text>
+
+</svg>

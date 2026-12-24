@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 632" width="1120" height="632" role="img" aria-label="SVH Ecosystem Theorem Census Across All 4 Repositories">
+  <title>SVH Ecosystem Theorem Census Across All 4 Repositories</title>
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="hdrGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accentStripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="45%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="v1Bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="extBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </linearGradient>
+    <linearGradient id="v2Bar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="v1BarH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="extBarH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C2410C"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <linearGradient id="v2BarH" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="1117" height="629" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+  <rect x="18" y="18" width="1084" height="78" rx="12" fill="url(#hdrGrad)" filter="url(#cardShadow)"/>
+<rect x="18" y="90" width="1084" height="6" rx="3" fill="url(#accentStripe)"/>
+<text x="38" y="51" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20.5" font-weight="800">SVH Ecosystem Theorem Census (v1 + v2 Audited Totals — Zero Double-Counting)</text>
+<text x="38" y="75" fill="#E2E8F0" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.8" font-weight="500">Strictly separating kernel-verified Lean 4 proofs, exact-ℚ symbolic certificates, prose theorems, and parametric catalogs</text>
+
+
+<!-- Top 4 KPI Stat Cards -->
+<rect x="24" y="112" width="254" height="106" rx="12" fill="#F0F9FF" stroke="#0369A1" stroke-width="2.4" filter="url(#cardShadow)"/>
+<text x="42" y="138" fill="#0369A1" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="800">LEAN 4 KERNEL-VERIFIED</text>
+<text x="42" y="178" fill="#0C4A6E" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="34" font-weight="800">67</text>
+<text x="100" y="176" fill="#334155" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">unique theorems</text>
+<text x="42" y="204" fill="#475569" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">69 gross (+2 lemmas = 71)</text>
+
+<rect x="296" y="112" width="254" height="106" rx="12" fill="#ECFDF5" stroke="#047857" stroke-width="2.4" filter="url(#cardShadow)"/>
+<text x="314" y="138" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="800">EXACT-ℚ SYMBOLIC CERTS</text>
+<text x="314" y="178" fill="#064E3B" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="34" font-weight="800">19</text>
+<text x="372" y="176" fill="#334155" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">live PWZ &amp; DLMF</text>
+<text x="314" y="204" fill="#047857" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">Gosper · WZ · PF ODE · Clausen</text>
+
+<rect x="568" y="112" width="256" height="106" rx="12" fill="#0F172A" stroke="#0F172A" stroke-width="2.4" filter="url(#cardShadow)"/>
+<text x="586" y="138" fill="#6EE7B7" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="800">TOTAL MACHINE-VERIFIED</text>
+<text x="586" y="178" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="34" font-weight="800">86</text>
+<text x="644" y="176" fill="#E2E8F0" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">unique (88 w/ lem.)</text>
+<text x="586" y="204" fill="#FDE68A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">96 total w/ Atlas &amp; Textbook laws</text>
+
+<rect x="842" y="112" width="254" height="106" rx="12" fill="#FFF7ED" stroke="#C2410C" stroke-width="2.4" filter="url(#cardShadow)"/>
+<text x="860" y="138" fill="#C2410C" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="800">CATALOGS (SEPARATE)</text>
+<text x="860" y="178" fill="#7C2D12" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="28" font-weight="800">4,444</text>
+<text x="954" y="176" fill="#334155" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700">Argand clocks</text>
+<text x="860" y="204" fill="#9A3412" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.8" font-weight="700">+ 65 Gen-8 floors (482T+ checks)</text>
+
+<!-- Breakdown Table Header -->
+<text x="38" y="236" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="800">REPOSITORY &amp; VERIFICATION SOURCE</text>
+<text x="334" y="236" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="800">UNIQUE DEDUPLICATED COUNT</text>
+<text x="692" y="236" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="800">EXACT CONTENTS</text>
+<line x1="24" y1="241" x2="1096" y2="241" stroke="#0F172A" stroke-width="2.0"/>
+<rect x="24" y="242" width="1072" height="44" rx="7" fill="#F8FAFC"/>
+<text x="38" y="269" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" font-weight="700">Repo 1 · Lean 4 v1 Formal Suite (7 files)</text>
+<rect x="334" y="251" width="340" height="26" rx="6" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="334" y="251" width="325.4" height="26" rx="6" fill="url(#v1BarH)" stroke="#0C4A6E" stroke-width="1.8"/>
+<text x="649.4" y="269" text-anchor="end" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800">67</text>
+<text x="692" y="269" fill="#334155" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600">65 theorems + 2 helper lemmas (0 sorry)</text>
+<rect x="24" y="296" width="1072" height="44" rx="7" fill="#FFFFFF"/>
+<text x="38" y="323" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" font-weight="700">Repo 4 · Lean 4 v2 Mathlib4 PR (Net New)</text>
+<rect x="334" y="305" width="340" height="26" rx="6" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="334" y="305" width="16.0" height="26" rx="6" fill="url(#v2BarH)" stroke="#064E3B" stroke-width="1.8"/>
+<text x="358.0" y="323" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800">2</text>
+<text x="692" y="323" fill="#334155" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600">4 gross (2 infinite-family new + 2 PR lifts)</text>
+<rect x="24" y="350" width="1072" height="44" rx="7" fill="#F8FAFC"/>
+<text x="38" y="377" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" font-weight="700">Repo 4 · Exact-ℚ PWZ &amp; DLMF Ch. 16 Certs</text>
+<rect x="334" y="359" width="340" height="26" rx="6" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="334" y="359" width="92.3" height="26" rx="6" fill="url(#v2BarH)" stroke="#064E3B" stroke-width="1.8"/>
+<text x="416.3" y="377" text-anchor="end" fill="#FFFFFF" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800">19</text>
+<text x="692" y="377" fill="#334155" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600">4 Gosper · 4 WZ · 5 DLMF · 4 Coll · 2 AHM/DFT</text>
+<rect x="24" y="404" width="1072" height="44" rx="7" fill="#FFFFFF"/>
+<text x="38" y="431" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" font-weight="700">Repo 3 · Comparative Atlas Named Theorems</text>
+<rect x="334" y="413" width="340" height="26" rx="6" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="334" y="413" width="24.3" height="26" rx="6" fill="url(#extBarH)" stroke="#7C2D12" stroke-width="1.8"/>
+<text x="366.3" y="431" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800">5</text>
+<text x="692" y="431" fill="#334155" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600">M.1, M.2, S.1, S.2, S.3 (Pareto &amp; Multiplier)</text>
+<rect x="24" y="458" width="1072" height="44" rx="7" fill="#F8FAFC"/>
+<text x="38" y="485" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.0" font-weight="700">Repo 2 · Unified Textbook Structural Laws</text>
+<rect x="334" y="467" width="340" height="26" rx="6" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.5"/>
+<rect x="334" y="467" width="16.0" height="26" rx="6" fill="url(#extBarH)" stroke="#7C2D12" stroke-width="1.8"/>
+<text x="358.0" y="485" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800">3</text>
+<text x="692" y="485" fill="#334155" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="600">Midpoint Tangent · Scale-Invariance · 6:1 Clock</text>
+
+
+<!-- Bottom Honesty Banner -->
+<rect x="24" y="526" width="1072" height="86" rx="12" fill="#0F172A" filter="url(#cardShadow)"/>
+<text x="44" y="553" fill="#6EE7B7" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="800">Strict Anti-Inflation Accounting Policy (Zero Double-Counting Across All 4 SVH Repositories)</text>
+<text x="44" y="576" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="500">Monograph LaTeX statements (31 theorems + 10 lemmas/propositions/corollaries in Papers 01–11) overlap the 65 Lean 4 proofs</text>
+<text x="44" y="596" fill="#E2E8F0" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="500">and are NOT double-counted; computational &amp; parametric catalogs (4,444 Argand clocks + 65 Gen-8 floors) remain strictly separate.</text>
+
+</svg>

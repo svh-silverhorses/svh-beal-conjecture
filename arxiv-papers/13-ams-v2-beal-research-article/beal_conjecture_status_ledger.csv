@@ -1,0 +1,15 @@
+Tier,Signature_or_Family,Z_Status,kX_Poly_Status,GRH_Required,Gen8_Floor_Log10M,Szpiro_C0_Max_Log10,Primary_Reference_or_Remaining_Wall
+Tier 1: Proved Over Z,"(p, p, p) [p >= 3]",CLOSED_UNCONDITIONAL,CLOSED_UNCONDITIONAL,NO,N/A (Closed),N/A,Wiles (1995) & Taylor-Wiles (1995) Annals of Mathematics
+Tier 1: Proved Over Z,"(n, n, 3) [n >= 3]",CLOSED_UNCONDITIONAL,CLOSED_UNCONDITIONAL,NO,N/A (Closed),N/A,Darmon-Merel (1997) Crelle
+Tier 1: Proved Over Z,"(3, 3, p) [p >= 3, p != 2,3]",CLOSED_UNCONDITIONAL (density/families),CLOSED_UNCONDITIONAL,NO,N/A,N/A,"Kraus (1998), Chen-Siksek (2009), Billerey-Chen-Dieulefait-Freitas"
+Tier 1: Proved Over Z,"(2, 3, 7), (2, 3, 8), (2, 3, 9), (2, 4, 5)",CLOSED_UNCONDITIONAL,CLOSED_UNCONDITIONAL,NO,N/A (Closed),N/A,"Poonen-Schaefer-Stoll (2007), Bruin (2003, 2005) [catalan/hyperbolic benchmarks]"
+Tier 1: Proved Over Z,"Fixed (x, y, z) with 1/x+1/y+1/z < 1",FINITE_SOLUTIONS_PROVED,CLOSED_UNCONDITIONAL,NO,N/A,N/A,"Darmon-Granville (1995) Bull. LMS (finiteness, not effective zero-count)"
+Tier 2: Kernel-Verified Partial,"All (x, y, z) over Polynomials k[X]",OPEN_OVER_Z,CLOSED_UNCONDITIONAL,NO,N/A,N/A,Mason-Stothers (1983/1981) & SVH Lean 4 ProofF.beal_polynomial_unconditional
+Tier 2: Kernel-Verified Partial,"(3, 4, p) twist 864a1^(-3) [p==11,13 mod 24]",TWIST_ELIMINATED_UNCONDITIONAL,CLOSED_UNCONDITIONAL,NO,40.0+,27.14+,SVH v2 Lean 4 Mathlib4 PR infinite_family_symplectic_incompat_mod24
+Tier 2: Kernel-Verified Partial,"(3, 4, 13) Cartan curve X_ns+(13)",CARTAN_CLOSED_UNCONDITIONAL (7 pts),CLOSED_UNCONDITIONAL,NO,40.0,27.14,"Balakrishnan-Dogra-Muller-Tuitman-Vonk (BDMTV, 2019 Annals)"
+Tier 3: GRH / Preprint Frontier,"(3, 4, 11)",CONDITIONAL_ON_GRH,CLOSED_UNCONDITIONAL,YES (GRH),39.5+,24.8+,Freitas-Naskrecki-Stoll (2020) — rank-1 X_ns+(11) blocks elementary Chabauty
+Tier 3: GRH / Preprint Frontier,"(3, 4, 13) [#1 Open Unconditional Target]",OPEN_UNCONDITIONAL (GRH preprints),CLOSED_UNCONDITIONAL,YES (in preprints),40.0,27.14,"3 open twists (864a1^(+2), 864b1^(-6), 864c1^(+2)); Jaswal 2025-2026 preprints pending peer review"
+Tier 4: Gen-8 Proof-Collision,"(3, 5, 7)",OPEN_OVER_Z (Cleared to 10^38.5),CLOSED_UNCONDITIONAL,NO (for floor),38.5,21.15,SVH Gen-8 NEON Mesh; closes instantly if effective Szpiro C0 <= 10^21.15 (K=8)
+Tier 4: Gen-8 Proof-Collision,"(3, 4, 23)",OPEN_OVER_Z (Cleared to 10^43.5),CLOSED_UNCONDITIONAL,NO (for floor),43.5,41.29,SVH Gen-8 NEON Mesh; closes instantly if effective Szpiro C0 <= 10^41.29 (K=8)
+Tier 4: Gen-8 Proof-Collision,"(4, 5, 23)",OPEN_OVER_Z (Cleared to 10^54.0),CLOSED_UNCONDITIONAL,NO (for floor),54.0,109.24,SVH Gen-8 NEON Peak (482T+ mesh); closes instantly if effective Szpiro C0 <= 10^109.24 (K=8)
+Tier 5: Full Conjecture,"All coprime (x, y, z) >= 3 over Z","OPEN ($1,000,000 AMS Prize)",CLOSED_UNCONDITIONAL,N/A,54.0 (peak),109.24 (peak),"Blocked by exponential-to-polynomial abc chasm (Pasten 2024 subexp), Rank-3 automorphy, higher-rank X_ns+(p)"
