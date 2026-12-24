@@ -1,0 +1,53 @@
+================================================================================
+SVH UNIFIED HYPERGEOMETRIC & MATHLIB4 SYNTHESIS — OFFICIAL CRYPTOGRAPHIC TIMESTAMP
+================================================================================
+UTC Timestamp           : 2026-12-24T02:23:11Z
+Author / Affiliation    : Jonathan Pyles (Independent Researcher, SVH — Silver Horses)
+Permanent Zenodo DOI    : 10.5281/zenodo.25586220 (https://doi.org/10.5281/zenodo.25586220)
+Continues Zenodo DOI    : 10.5281/zenodo.25140123 (https://doi.org/10.5281/zenodo.25140123)
+GitHub Repository       : https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis
+GitHub Release Tag      : 2026.12.23  (Commit SHA: a64d1ad877c4ea1327485a48a6a8c04e2132bcbd)
+GitHub HEAD Commit      : main    (Commit SHA: a64d1ad877c4ea1327485a48a6a8c04e2132bcbd)
+Lean 4 Pillar 3 PR      : 4/4 theorems verified (0 errors, 0 warnings, 0 sorryAx)
+PWZ / DLMF Ch. 16 Suite : 19/19 exact-Q symbolic & analytic certificates PASS
+Ecosystem Census        : 67 unique Lean 4 theorems, 86 machine-verified, 94 unique total
+Master SHA-256 Root     : f9fb2e3f3675e5a481aa84507a3524c0a980bd1d514a547a9f550192cc3270a6
+
+--- LEAN 4 PR, EXECUTABLE ENGINES & CITATION METADATA (SHA-256) ---
+  64201cf4a96e0cbb18ca1dcbfafc3d933f9525aa8685a0223bb4de3e185ad0a6  lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean
+  2bca9d469934671d50706634acefbf672ffdf71c2e60372b4ddcba7d496dc141  scripts/svh_pwz_dlmf_engine.rb
+  20b8b19105317645cd10e207654ac630445042eed3c59650724e75aba9bfe78c  scripts/build_synthesis_atlas.rb
+  2889fffe268f9fdedc4c7d404d4ff93e511055532664a069c7fe159a4f0c9273  scripts/audit_repo.rb
+  65b3deb5c04bc8d66ab1e7cbdf327d3ca928dae86aae07db830a780320f1107b  CITATION.cff
+  d07d07bdd9cacb40340b35a6cfe01c217735cb5aeac0619cf2ecd0fa4e78bbfd  .zenodo.json
+
+--- VERIFIED CSV LEDGERS & MANIFESTS (SHA-256) ---
+  c0544c6532a63f854d3182392431727a890088874ae909f477d1da52d178c9bd  data/SVH_PWZ_DLMF_Verified_Certificates.csv
+  55ce8b2677c358701f59be2e509bbe525ef2bdf06dcf0d111b1bae7e8e9da0a2  data/SVH_Foundations_vs_Synthesis_Benchmark_Ledger.csv
+  5ea8bbfd71edd194866ce23147c6e8b534e95c0b9e22fc02a9b1275c1eb54ea8  data/SVH_Ecosystem_Theorem_Census.csv
+  b69c27b489fcf9590414408f5eafca6846339b150957d595dd36c393821aa8ec  what-improved/Foundations_to_Synthesis_Upgrade_Summary.csv
+  95e6f56f53302b6d42eebafc178092f13b79cc42bfa942578b70c7aca215ad9c  where-the-conjecture-stands/beal_conjecture_status_ledger.csv
+  4b5d8c0eea25c0acd88c763ee94d32e97d75c455d2e7fd89c954d124bf0801b1  ams-submission-dossier/MANIFEST_All_Synthesis_Artifacts.csv
+
+--- CORE SYNTHESIS CHAPTERS & AMS DOSSIER SOURCES (SHA-256) ---
+  891b9e01e9a77c1a373eb6d44e627d3d2c22157cd42f3db7f37c3bdc889c3244  GUIDE_Architecture_and_Upgrade_Traceability.md
+  74d5d3d5aadbb1e0f3b7576b8f0c07310a84fc9a4c519942713ceb2c2c3fbc39  THEOREM_CENSUS.md
+  fde07aabd071a8e9f33b1e3d4d2ac8483348ff64fac5dc16c4fb6819596c47d5  chapters/01_Mathlib4_Symplectic_PR_and_Dual_Wronskian.md
+  a40a25f5f9208575ca7da5494c5d07ddec5a08b68c485ebc80e00d0c232452e7  chapters/02_Non_GRH_3_4_13_Pipeline_BDMTV_and_A03.md
+  ccca57fd00642c186b1d0bc3146302c54df0bdc87acb8176d50f7f9973178018  chapters/03_Proof_Collision_Landing_Strip_vs_Pasten_ABC.md
+  9ab58e0709b7377d7b09bfba4d1146682e2ce21c3c045c2fdfb23ffee978cdb6  chapters/04_PWZ_AB_and_NIST_DLMF_Ch16_Unification.md
+  2af4ee6b4f5a99f60b2390bf365a06cff3ab93a34c2de17d776d3c2f5d230f88  chapters/05_Needham_Stochastic_Newsvendor_DFT_and_Optics.md
+  543cd153c25a1a2470736882e4186d5c0b4bceb042346bdd7bd41710da118f01  chapters/06_Foundations_vs_Synthesis_Benchmark_Uplift.md
+  f1a8eb265a606ad62a1257f77cec48af3328c1354c4cd23c2e623713790a88a6  ams-submission-dossier/Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex
+  d512759d147f4989c4ad29d311587c2d9bd83c943c52221a5bb42293da26a781  ams-submission-dossier/Beal_Hypergeometric_Mathlib4_Illustrated_Article.md
+  47f72946d9889da7fe55ff786c79534eae197b7c24e40ddb6e0fdbd3b0fff4d1  ams-submission-dossier/AMS_MCOM_Cover_Letter_Hypergeometric_Mathlib4_Edition.md
+
+--- AMS MCOM TYPESET PDF & SUBMISSION SOURCE BUNDLES (SHA-256) ---
+  1d59b9a0fd65898fb0705c25ef40e31bdb234431a058f826ce21a7758b92d311  Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.pdf
+  7e0dac0b0d94a898b41bde55d22f3ba45ed2660a73c049411c76aa942189a7a2  Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex
+  0542cb29608ac707bb9122775bd2ddb2b528db3d8308fc27275f2e1b68efeb6f  SVH_Beal_Hypergeometric_Mathlib4_AMS_Source.tar.gz
+
+================================================================================
+Verification: Recompute SHA-256 of any file above or verify RFC 3161 TSA token
+(OFFICIAL_TIMESTAMP.tsr) against OFFICIAL_TIMESTAMP.txt.
+================================================================================

@@ -4,6 +4,7 @@
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)  
 **Date:** December 23, 2026  
 **MSC (2020):** Primary `11D41`, `11Y50`; Secondary `11F80`, `11G05`, `11G30`, `33C20`, `33F10`, `68V15`  
+**Permanent Zenodo DOIs:** [`10.5281/zenodo.25586220`](https://doi.org/10.5281/zenodo.25586220) *(Hypergeometric & Mathlib4 Edition)* &nbsp;|&nbsp; [`10.5281/zenodo.25140123`](https://doi.org/10.5281/zenodo.25140123) *(Foundations Edition)* &nbsp;|&nbsp; [`10.5281/zenodo.25586298`](https://doi.org/10.5281/zenodo.25586298) *(Atlas)* &nbsp;|&nbsp; [`10.5281/zenodo.25586302`](https://doi.org/10.5281/zenodo.25586302) *(Textbook)*  
 **Authoritative LaTeX Manuscript:** [`Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex`](Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.tex) &nbsp;|&nbsp; **Typeset PDF:** [`Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.pdf`](Beal_Hypergeometric_Mathlib4_Edition_AMS_MCOM.pdf) &nbsp;|&nbsp; **AMS Cover Letter:** [`AMS_MCOM_Cover_Letter_Hypergeometric_Mathlib4_Edition.md`](AMS_MCOM_Cover_Letter_Hypergeometric_Mathlib4_Edition.md) &nbsp;|&nbsp; **Source Tarball:** [`SVH_Beal_Hypergeometric_Mathlib4_AMS_Source.tar.gz`](SVH_Beal_Hypergeometric_Mathlib4_AMS_Source.tar.gz)
 
 ---
