@@ -25,6 +25,10 @@ A^x + B^y = C^z, \qquad x, y, z \ge 3, \qquad \gcd(A, B, C) = 1.
 
 ![SVH Beal Conjecture Visual Blueprint](guides-and-roadmaps/diagrams/fig12_stage11_12_mathlib_roadmap_two_doors.png)
 
+### Upgraded Visual Blueprint (Hypergeometric & Mathlib4 Edition): 67 Unique Lean 4 Theorems & 19 PWZ/DLMF Certs → 3 Final Doors to $`\mathbb{Z}`$
+
+![SVH Hypergeometric & Mathlib4 Five Pillars and Three Final Doors to Integer Beal Closure](arxiv-papers/13-ams-hypergeometric-mathlib4-edition/figures/fig_10_five_pillars_and_three_doors_roadmap.svg)
+
 > *Full 22-figure Visual Lesson Atlas (`fig00`–`fig14b`, including `fig02b` Equation 4.5, fraction-annotated notebook pages `fig13a`–`fig13b`, output curve `fig13c`, auxiliary quadratic intuition `fig13d`, original & high-res fractal bridges `fig14`–`fig14a`, and the complete fraction fractal Argand clock `fig14b`) is embedded throughout [`ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md`](guides-and-roadmaps/ARTICLE_RATIONAL_EXPRESSION_TO_COMPLEX_FRACTALS.md), [`FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md`](guides-and-roadmaps/FRACTAL_BRIDGE_COMPLEX_CIRCLE_NOTES.md), [`ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_HIGH_SCHOOL_CALCULUS.md), [`ALGEBRAIC_JOURNEY_MASTER_NOTES.md`](guides-and-roadmaps/ALGEBRAIC_JOURNEY_MASTER_NOTES.md), and [`MATHLIB_ARXIV_ROADMAP.md`](guides-and-roadmaps/MATHLIB_ARXIV_ROADMAP.md).*
 
 ## Honest Verification Scope
