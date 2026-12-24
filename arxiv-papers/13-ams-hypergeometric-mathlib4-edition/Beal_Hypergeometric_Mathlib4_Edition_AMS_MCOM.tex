@@ -35,10 +35,10 @@
 \newcommand{\Fpq}[2]{{}_{#1}F_{#2}}
 \newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
 
-\title[Infinite-Family Lean~4 Obstructions, PWZ/DLMF Motives, and Beal Hypergeometric & Mathlib4]{%
+\title[Infinite-Family Lean~4 Obstructions, PWZ/DLMF Motives, and Hypergeometric \& Mathlib4 Edition]{%
   Infinite-Family Machine-Checked Obstructions, Proof-Collision Ceilings,\\
   and Petkov\v{s}ek--Wilf--Zeilberger / NIST DLMF Chapter~16 Unification\\
-  for the Beal Conjecture (Hypergeometric (Hypergeometric Updated Hypergeometric Version~2 Mathlib4 Edition Mathlib4 Edition) Mathlib4 Edition)}
+  for the Beal Conjecture (Hypergeometric \& Mathlib4 Edition)}
 
 \author{Jonathan Pyles}
 \address{Independent Researcher, SVH --- Silver Horses}
@@ -54,8 +54,8 @@
 \begin{document}
 
 \begin{abstract}
-We present the Hypergeometric updated Hypergeometric Version~2 Mathlib4 Edition Mathlib4 Edition consolidated research article of the SVH Beal Conjecture
-program, extending our December~2026 Foundations Edition study with four major formal, Diophantine,
+We present the Hypergeometric \& Mathlib4 Edition consolidated research article of the SVH Beal Conjecture
+program, extending our December~14, 2026 Foundations Edition study with four major formal, Diophantine,
 and symbolic-analytic upgrades while maintaining a strict, referee-auditable separation
 between unconditional theorems, kernel-verified formalizations, computational certifications,
 and open integer gates.
@@ -99,16 +99,20 @@ establishing $\mathrm{MUM}(0)$ exponents $\{0,0,0\}$ and three non-logarithmic o
 continuation branches at $\infty$; DLMF~\S16.3.1 delivers the exact origin slope
 $G'(0) = 187/216$ and curvature $G''(0) = 623645/373248$; and DLMF~\S16.12.2 lifts
 $\Fpq{2}{1}(\frac{1}{3},\frac{1}{4};\frac{13}{12};z)^2$ exactly into $\Fpq{3}{2}$.
-Finally, we report a strict anti-double-counting census ($67$ unique kernel-verified
-\textsc{Lean~4} theorems, $19$ exact-$\Q$ certificates, $94$ unique verified results across
-four public repositories) and affirm explicitly that the classical integer Beal Conjecture
-over $\Z$ remains open.
+Finally, we report a strict anti-double-counting ecosystem census keeping number-theory
+and structural formalizations explicitly separated ($A1$: $67$ unique Beal/number-theory
+\textsc{Lean~4} theorems; $A2$: $8$ newly kernel-verified Comparative Atlas and Unified
+Textbook structural laws in \texttt{AtlasAndTextbookLaws.lean}, \texttt{\#print axioms}
+audited with zero \texttt{sorryAx} and standard axioms only; totaling $75$ unique
+\textsc{Lean~4} theorems plus $B$: $19$ exact-$\Q$ certificates $= 94/94$, $100\%$
+machine-verified, with $4{,}444$ Argand clocks and $65$ Gen-$8$ floors kept separate) and
+affirm explicitly that the classical integer Beal Conjecture over $\Z$ remains open.
 \end{abstract}
 
 \maketitle
 
 % ==============================================================================
-\section{Introduction, Scope, and Summary of Hypergeometric Version~2 Mathlib4 Edition Upgrades}\label{sec:intro}
+\section{Introduction, Scope, and Summary of Hypergeometric \& Mathlib4 Edition Upgrades}\label{sec:intro}
 
 The Beal Conjecture~\cite{DarmonGranville1995,BennettChen2012} asserts that the
 generalized Fermat equation
@@ -124,21 +128,26 @@ descent methods have closed specific hyperbolic benchmarks including
 $(2,3,7)$~\cite{PoonenSchaeferStoll2007}, $(3,4,5)$~\cite{SiksekStoll2012}, and wide
 families of $(3,3,p)$, the full integer conjecture~\eqref{eq:beal} remains open.
 
-\subsection*{What Is New in Hypergeometric Version~2 Mathlib4 Edition Relative to Foundations Edition}
+\subsection*{What Is New in Hypergeometric \& Mathlib4 Edition Relative to Foundations Edition}
 Our December~14, 2026 consolidated manuscript~\cite{PylesArchive2026} (Foundations Edition) established
 a $65$-theorem \textsc{Lean~4} suite, an explicit $482 \times 10^{12}+$ check ARM64 NEON
 CRT search, single-prime symplectic eliminations at $p \in \{11,13\}$, and a zero-wall
 Rank-$3$ Eisenstein hypergeometric motive. Following an exhaustive comparative audit against
 adjacent formal-verification, modular-curve, $abc$, and computer-algebra literature,
-the present Hypergeometric Version~2 Mathlib4 Edition article implements five substantive upgrades:
+the present Hypergeometric \& Mathlib4 Edition article implements five substantive upgrades:
 \begin{enumerate}[label=(\roman*)]
-  \item \textbf{Infinite-Family \textsc{Mathlib4} Pillar~3 PR (Section~\ref{sec:lean-pr}):}
+  \item \textbf{Infinite-Family \textsc{Mathlib4} Pillar~3 PR \& Complete Structural Laws Formalization (Sections~\ref{sec:lean-pr} and~\ref{sec:census}):}
         Replaces Foundations Edition's single-prime \texttt{ZMod~11} and \texttt{ZMod~13} decision
         checks with kernel-verified infinite-family proofs valid for \emph{all} primes
         $p \equiv 11, 13 \pmod{24}$ (using \textsc{Mathlib4}'s \texttt{legendreSym}
         quadratic reciprocity) and \emph{all} odd exponents $p \ge 1$ for the Window~2 lock
-        $C \equiv 9 \pmod{16}$, bringing the deduplicated formal corpus to $67$ unique
-        \textsc{Lean~4} theorems ($69$ gross theorem declarations plus $2$ helper lemmas).
+        $C \equiv 9 \pmod{16}$, bringing the Beal/number-theory formal corpus ($A1$) to
+        $67$ unique \textsc{Lean~4} theorems ($69$ gross theorem declarations plus $2$
+        helper lemmas), and additionally promotes all $8$ Comparative Atlas ($M.1$--$S.3$)
+        and Unified Textbook structural laws ($A2$) into kernel-verified \textsc{Lean~4}
+        (\texttt{AtlasAndTextbookLaws.lean}, \texttt{\#print axioms} audited with zero
+        \texttt{sorryAx}, lifting the combined \textsc{Lean~4} corpus to $75$ unique
+        theorems and total machine-verified coverage to $94/94$, $100\%$).
   \item \textbf{Dual Archimedean / Buium $p$-Adic Differential Framing (Section~\ref{sec:poly}):}
         Couples our kernel-verified function-field closure over $k[X]$ and Archimedean
         Wronskian obstruction ($|W_{2,3}| \approx 10^{155.5}$ on Reyssat's triple) with
@@ -236,10 +245,11 @@ and Ribet level lowering (targeted by the 2029 Imperial College \texttt{FLT} pro
 Szpiro. Every one of the five pillars currently contains zero files in upstream
 \textsc{Mathlib4}.
 
-To make an immediate, upstream-ready contribution to \textbf{Pillar~3}, Hypergeometric Version~2 Mathlib4 Edition ships
+To make an immediate, upstream-ready contribution to \textbf{Pillar~3}, Hypergeometric \& Mathlib4 Edition ships
 \texttt{lean4/SvhUnified/A03\_Halberstadt\_Symplectic\_PR.lean}, which imports
 \texttt{Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity} and compiles cleanly
-under \texttt{lake env lean} with \textbf{zero errors, zero warnings, and zero \texttt{sorry}}.
+under \texttt{lake env lean} with \textbf{zero errors, zero warnings, and zero \texttt{sorryAx}}
+(verified via \texttt{\#print axioms} in \texttt{AXIOM\_AUDIT\_LOG.txt}).
 Its four theorems upgrade Foundations Edition's single-prime \texttt{ZMod~11} and \texttt{ZMod~13}
 checks into infinite-family results for the Gate~2 equation
 \begin{equation}\label{eq:34p}
@@ -341,7 +351,7 @@ Even in late-2026 preprints pending peer review, $(3,4,13)$ remains GRH-conditio
 \textbf{$(3,4,13)$ the leading open unconditional Beal signature}.
 
 Crucially, at level $p = 13$, the Cartan obstruction is \emph{already unconditionally closed}.
-Hypergeometric Version~2 Mathlib4 Edition assembles a three-layer non-GRH pipeline for $A^3 + B^4 = C^{13}$:
+Hypergeometric \& Mathlib4 Edition assembles a three-layer non-GRH pipeline for $A^3 + B^4 = C^{13}$:
 \begin{enumerate}[label=\textbf{Layer~\arabic*.}]
   \item \textbf{Unconditional Cartan Closure (BDMTV~\cite{BDMTV2019}):}
         Balakrishnan, Dogra, M\"uller, Tuitman, and Vonk proved unconditionally via explicit
@@ -442,7 +452,7 @@ seal $(4,5,23)$ over $\Z$.
 % ==============================================================================
 \section{Petkov\v{s}ek--Wilf--Zeilberger ($A=B$) and NIST DLMF Chapter~16 Unification}\label{sec:pwz-dlmf}
 
-A principal analytical discovery of Hypergeometric Version~2 Mathlib4 Edition is that \textbf{NIST DLMF Chapter~16}~\cite{DLMF16}
+A principal analytical discovery of Hypergeometric \& Mathlib4 Edition is that \textbf{NIST DLMF Chapter~16}~\cite{DLMF16}
 and \textbf{Petkov\v{s}ek--Wilf--Zeilberger ($A=B$)}~\cite{PWZ1996} provide the exact
 differential, asymptotic, and algorithmic-summation spine for SVH's Rank-$3$ hypergeometric
 factor
@@ -576,18 +586,18 @@ $65$ Gen-$8$ signature floors) are strictly separated.
 
 \begin{table}[ht]
 \centering
-\caption{Strict Anti-Double-Counting SVH Ecosystem Census (Versions~1 and~2 Combined).}
+\caption{Strict Anti-Double-Counting SVH Ecosystem Census (Foundations \& Hypergeometric Editions Combined — $94/94$ Machine-Verified).}
 \label{tab:census}
 \small
-\begin{tabular}{@{}lccp{0.40\textwidth}@{}}
+\begin{tabular}{@{}lccp{0.38\textwidth}@{}}
 \toprule
 Verification Class & Unique & Gross & Verification Standard / Source \\
 \midrule
-A. Kernel-Verified \textsc{Lean~4} Theorems & \textbf{67} & 69 & \textsc{Lean~4} + \textsc{Mathlib4} ($0$ \texttt{sorry}; $+2$ helper lemmas $= 69$ unique / $71$ gross) \\
-B. Exact-$\Q$ Symbolic/Analytic Certs (Hypergeometric & Mathlib4 Edition) & \textbf{19} & 19 & \texttt{svh\_pwz\_dlmf\_engine.rb} ($19/19$ exact-$\Q$ PASS) \\
-\textbf{Subtotal: Machine-Verified (A + B)} & \textbf{86} & \textbf{88} & $88$ unique ($90$ gross) incl.\ $2$ Lean helper lemmas \\
-C. Named Atlas \& Textbook Laws & \textbf{8} & 8 & $5$ Comparative Atlas ($M.1$--$S.3$) $+ 3$ Textbook laws \\
-\textbf{Grand Total Unique Verified (A + B + C)} & \textbf{94} & \textbf{96} & $96$ unique ($98$ gross) incl.\ $2$ Lean helper lemmas \\
+A1. Beal / Number Theory \textsc{Lean~4} & \textbf{67} & 69 & \textsc{Lean~4} + \textsc{Mathlib4} ($0$ \texttt{sorryAx}; $+2$ helper lemmas $= 69$ unique / $71$ gross) \\
+A2. Atlas ($5$) \& Textbook ($3$) \textsc{Lean~4} & \textbf{8} & 8 & \texttt{AtlasAndTextbookLaws.lean} ($M.1$--$S.3$ + $3$ Textbook laws; \texttt{\#print axioms}: std only, $0$ on $S.1/S.2$) \\
+\textbf{Subtotal~A: All \textsc{Lean~4} (A1 + A2)} & \textbf{75} & \textbf{77} & $77$ unique ($79$ gross) incl.\ $2$ helper lemmas; $0$ \texttt{sorryAx} \\
+B. Exact-$\Q$ PWZ \& DLMF Ch.~16 Certs & \textbf{19} & 19 & \texttt{svh\_pwz\_dlmf\_engine.rb} ($19/19$ exact-$\Q$ PASS in $< 0.2\text{ s}$) \\
+\textbf{Grand Total Machine-Verified (A + B)} & \textbf{94} & \textbf{96} & \textbf{$94/94$ ($100\%$ machine-verified)}; $96$ unique ($98$ gross) incl.\ $2$ lemmas \\
 D. Computational Catalogs (Separate) & 4{,}509 & 4{,}509 & $4{,}444$ verified Argand clocks $+ 65$ Gen-$8$ floors ($482\text{T}+$ checks) \\
 \bottomrule
 \end{tabular}
@@ -596,18 +606,21 @@ D. Computational Catalogs (Separate) & 4{,}509 & 4{,}509 & $4{,}444$ verified Ar
 \subsection*{One-Command Reproducibility}
 All artifacts are publicly archived under the MIT license across
 \url{https://github.com/svh-silverhorses/svh-beal-conjecture} (Foundations Edition, Zenodo DOI
-\texttt{10.5281/zenodo.25140123 (Foundations) and 10.5281/zenodo.25586220 (Hypergeometric 10.5281/zenodo.25140123 Mathlib4)}, DigiCert RFC~3161 TSA timestamp
+\texttt{10.5281/zenodo.25140123}, DigiCert RFC~3161 TSA timestamp
 \texttt{Dec 13 17:11:11 2026 GMT}, Serial \texttt{0xCE794BB472225EC78C7B287426F8A7E3}) and
 \url{https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis}
-(Hypergeometric Version~2 Mathlib4 Edition). Referees can independently verify every Hypergeometric Version~2 Mathlib4 Edition formal proof and certificate
-via:
+(Hypergeometric \& Mathlib4 Edition, Zenodo DOI \texttt{10.5281/zenodo.25586220},
+Release \texttt{2026.12.23.1}). Referees can independently verify every formal proof,
+axiom audit, and symbolic certificate via:
 \begin{itemize}
-  \item \texttt{lake env lean A03\_Halberstadt\_Symplectic\_PR.lean} (exits $0$, $0$ errors,
-        $0$ warnings, $0$ \texttt{sorry});
+  \item \texttt{lake env lean A03\_Halberstadt\_Symplectic\_PR.lean} and
+        \texttt{lake env lean AtlasAndTextbookLaws.lean} (both exit $0$, $0$ errors,
+        $0$ warnings, $0$ \texttt{sorryAx}; full $12$-theorem \texttt{\#print axioms}
+        audit logged in \texttt{AXIOM\_AUDIT\_LOG.txt});
   \item \texttt{ruby -EUTF-8 scripts/svh\_pwz\_dlmf\_engine.rb} (recomputes all $19/19$
         exact-$\Q$ certificates in $< 0.2\text{ s}$ with zero external gems);
-  \item \texttt{ruby -EUTF-8 scripts/audit\_repo.rb} ($21/21$ automated verification rules
-        passing across all Markdown pages, CSVs, and typeset SVGs).
+  \item \texttt{ruby -EUTF-8 scripts/audit\_repo.rb} ($22/22$ automated verification rules
+        passing across all $19$ Markdown pages, $6$ CSVs, and $11$ typeset SVGs).
 \end{itemize}
 
 % ==============================================================================
@@ -620,7 +633,7 @@ $(3,4,5)$~\cite{SiksekStoll2012}, wide $(3,3,p)$ families, and Darmon--Granville
 finiteness~\cite{DarmonGranville1995}.
 \textbf{Tier~2 (Closed over $k[X]$ \& Kernel-Verified Partial Kills):}
 Theorem~\ref{thm:poly} ($k[X]$), BDMTV~\cite{BDMTV2019} ($X_{\mathrm{ns}}^+(13)$), and
-Theorems~\ref{thm:div4A}--\ref{thm:win2} (SVH Hypergeometric Version~2 Mathlib4 Edition \textsc{Lean~4} PR).
+Theorems~\ref{thm:div4A}--\ref{thm:win2} (SVH Hypergeometric \& Mathlib4 Edition \textsc{Lean~4} PR).
 \textbf{Tier~3 (GRH-Conditional \& Pending Preprints):} $(3,4,11)$ under
 GRH~\cite{FNS2020}, and late-2026 preprints on $(3,4,p)$, $(3,5,7)$, and $(3,3,p)$ pending
 peer review (leaving $(3,4,13)$ unconditionally open).
@@ -754,10 +767,12 @@ Duke Math.\ J.\ \textbf{137} (2007), no.~1, 103--158.
 
 \bibitem{PylesArchive2026}
 J.~Pyles,
-\emph{The SVH Beal Conjecture Program: Lean~4 Formalizations (65~Theorems),
+\emph{The SVH Beal Conjecture Program: Lean~4 Formalizations,
 Tier-4/Gen-8 256-Bit NEON CRT Engines, and Monograph Series~I--XI},
-Foundations Edition.0.0, Zenodo (2026),
-\url{https://doi.org/10.5281/zenodo.25140123 (Foundations) and 10.5281/zenodo.25586220 (Hypergeometric 10.5281/zenodo.25140123 Mathlib4)}.
+Zenodo (2026),
+Foundations Edition DOI \url{https://doi.org/10.5281/zenodo.25140123}
+and Hypergeometric \& Mathlib4 Edition DOI \url{https://doi.org/10.5281/zenodo.25586220}
+(companion Atlas \texttt{10.5281/zenodo.25586298}, Unified Textbook \texttt{10.5281/zenodo.25586302}).
 
 \bibitem{SiksekStoll2012}
 S.~Siksek and M.~Stoll,

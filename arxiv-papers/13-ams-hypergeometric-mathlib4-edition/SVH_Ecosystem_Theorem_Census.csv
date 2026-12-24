@@ -1,13 +1,13 @@
 Category,Repository,Module_or_Source,Gross_Count,Unique_Net_Count,Verification_Tier,Notes
-A. Lean 4 Formal Theorems,Repo 1: svh-beal-conjecture,ProofA_Valleys.lean,7,7,Lean 4 + Mathlib4 (0 sorry),Exact rational/valuation valley identities
-A. Lean 4 Formal Theorems,Repo 1: svh-beal-conjecture,ProofB_Z0_11.lean,15,15,Lean 4 + Mathlib4 (0 sorry),14 theorem decls + 1 helper lemma
-A. Lean 4 Formal Theorems,Repo 1: svh-beal-conjecture,ProofC_DarmonC5.lean,14,14,Lean 4 + Mathlib4 (0 sorry),Darmon C5 / Frey-Hellegouarch descent identities
-A. Lean 4 Formal Theorems,Repo 1: svh-beal-conjecture,ProofD_Collision.lean,8,8,Lean 4 + Mathlib4 (0 sorry),Exact zero-O(.) Proof-Collision Inversion
-A. Lean 4 Formal Theorems,Repo 1: svh-beal-conjecture,ProofE_A03_EisensteinPicard.lean,11,11,Lean 4 + Mathlib4 (0 sorry),"A03 twist kills, Picard A2 cusp wall, H_357 node"
-A. Lean 4 Formal Theorems,Repo 1: svh-beal-conjecture,ProofF_MathlibFLT_Hypergeometric.lean,4,4,Lean 4 + Mathlib4 (0 sorry),"Polynomial Beal over k[X], zero-wall monodromy, post-2026 Szpiro"
-A. Lean 4 Formal Theorems,Repo 1: svh-beal-conjecture,SeriesI_Eisenstein.lean,8,8,Lean 4 + Mathlib4 (0 sorry),7 theorem decls + 1 helper lemma (Eisenstein descent)
-A. Lean 4 Formal Theorems,Repo 4: svh-beal-hypergeometric-synthesis,A03_Halberstadt_Symplectic_PR.lean,4,2,Lean 4 + Mathlib4 (0 sorry),2 strictly new infinite-family theorems (mod 24 & odd-p mod 16) + 2 upstream PR lifts
+A1. Beal / Number Theory Lean 4,Repo 1: svh-beal-conjecture,ProofA_Valleys.lean,7,7,Lean 4 + Mathlib4 (0 sorryAx),Exact rational/valuation valley identities
+A1. Beal / Number Theory Lean 4,Repo 1: svh-beal-conjecture,ProofB_Z0_11.lean,15,15,Lean 4 + Mathlib4 (0 sorryAx),14 theorem decls + 1 helper lemma
+A1. Beal / Number Theory Lean 4,Repo 1: svh-beal-conjecture,ProofC_DarmonC5.lean,14,14,Lean 4 + Mathlib4 (0 sorryAx),Darmon C5 / Frey-Hellegouarch descent identities
+A1. Beal / Number Theory Lean 4,Repo 1: svh-beal-conjecture,ProofD_Collision.lean,8,8,Lean 4 + Mathlib4 (0 sorryAx),Exact zero-O(.) Proof-Collision Inversion
+A1. Beal / Number Theory Lean 4,Repo 1: svh-beal-conjecture,ProofE_A03_EisensteinPicard.lean,11,11,Lean 4 + Mathlib4 (0 sorryAx),"A03 twist kills, Picard A2 cusp wall, H_357 node"
+A1. Beal / Number Theory Lean 4,Repo 1: svh-beal-conjecture,ProofF_MathlibFLT_Hypergeometric.lean,4,4,Lean 4 + Mathlib4 (0 sorryAx),"Polynomial Beal over k[X], zero-wall monodromy, post-2026 Szpiro"
+A1. Beal / Number Theory Lean 4,Repo 1: svh-beal-conjecture,SeriesI_Eisenstein.lean,8,8,Lean 4 + Mathlib4 (0 sorryAx),7 theorem decls + 1 helper lemma (Eisenstein descent)
+A1. Beal / Number Theory Lean 4,Repo 4: svh-beal-hypergeometric-synthesis,A03_Halberstadt_Symplectic_PR.lean,4,2,Lean 4 + Mathlib4 (0 sorryAx),2 strictly new infinite-family theorems (mod 24 & odd-p mod 16) + 2 upstream PR lifts
+A2. Comparative Atlas Lean 4,Repo 4 (formalizing Repo 3),AtlasAndTextbookLaws.lean (M.1-S.3),5,5,Lean 4 + Mathlib4 (0 sorryAx),"Promoted from Cat C: M.1 Gradient, M.2 AM-GM, S.1/S.2 Pareto (0 axioms), S.3 Multiplier"
+A2. Unified Textbook Lean 4,Repo 4 (formalizing Repo 2),AtlasAndTextbookLaws.lean (Laws 6-8),3,3,Lean 4 + Mathlib4 (0 sorryAx),"Promoted from Cat C: Asymptote Midpoint Tangent, Newsvendor Mirror, Clock/Countable Q[X]^2"
 B. Exact-Q Symbolic Certs,Repo 4: svh-beal-hypergeometric-synthesis,svh_pwz_dlmf_engine.rb,19,19,Exact Ruby Rational (19/19 PASS),4 Gosper + 4 WZ 1-line + 5 DLMF Ch.16 + 4 Collision + 2 AHM/DFT
-C. Metamathematical & Law,Repo 3: comparative-atlas,"GUIDE + Analysis 06 (M.1-M.2, S.1-S.3)",5,5,Exact Algebraic Proof,"Parsability Gradient, AM-GM Penalty, 2D/3D Pareto, Complementarity Multiplier"
-C. Metamathematical & Law,Repo 2: textbook-unified,Ch01 + Study Guide Structural Laws,3,3,Exact Algebraic Derivation,"Asymptote Midpoint Tangent, Scale-Invariance, 6:1 Dual-Scale Clock + zeta(4)/aleph_0"
 D. Verified Catalogs (Sep.),Repos 1 & 2,"4,444 Argand Clocks + 65 Gen-8 Floors",4509,4509,Automated Audit / ARM64 NEON,"Strictly separated from formal theorems: 4,444 verified clocks & 65 Gen-8 floors (482T+ checks)"

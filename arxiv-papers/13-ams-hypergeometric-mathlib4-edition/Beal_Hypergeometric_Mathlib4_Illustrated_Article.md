@@ -116,13 +116,15 @@ $$
 
 ---
 
-## 6. Audited Ecosystem Theorem Census & Honest Five-Tier Status
+## 6. Audited Ecosystem Theorem Census (`94 / 94` Machine-Verified) & Honest Five-Tier Status
 
-Enforcing strict anti-double-counting across all four public SVH repositories ([`SVH_Ecosystem_Theorem_Census.csv`](SVH_Ecosystem_Theorem_Census.csv)):
-- **`67` unique kernel-verified Lean 4 theorems** (`69` gross theorem declarations + `2` helper lemmas = `71` declarations; `0` `sorry`).
-- **`19` live exact $\mathbb{Q}$ symbolic & analytic certificates** (`86` unique machine-verified results combined; `88` with helper lemmas).
-- **`8` named metamathematical & textbook structural laws** (`94` unique verified results total; `96` with helper lemmas).
-- **`4,444` verified Argand clocks + `65` Gen-8 signature floors** (`482T+` checks, `0` hits), kept strictly separate from formal theorems.
+Enforcing strict anti-double-counting and explicit domain separation across all four public SVH repositories ([`SVH_Ecosystem_Theorem_Census.csv`](SVH_Ecosystem_Theorem_Census.csv), [`AtlasAndTextbookLaws.lean`](AtlasAndTextbookLaws.lean), [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt)):
+- **A1 (Beal / Number Theory Lean 4):** **`67` unique kernel-verified Lean 4 theorems** (`69` gross theorem declarations + `2` helper lemmas = `71` declarations; `0 sorryAx`).
+- **A2 (Comparative Atlas `5` + Unified Textbook `3` Lean 4):** **`8` unique kernel-verified Lean 4 theorems** (`AtlasAndTextbookLaws.lean`: `M.1`–`S.3` + `3` Textbook structural laws; `#print axioms` audited in `AXIOM_AUDIT_LOG.txt` with `0 sorryAx`, standard axioms only, and zero axioms on `S.1` and `S.2`).
+- **Subtotal A (All Lean 4 Kernel Proofs, A1 + A2):** **`75` unique Lean 4 theorems** (`77` gross; `77` unique / `79` gross incl. `2` helper lemmas).
+- **B (Exact $\mathbb{Q}$ PWZ & NIST DLMF Ch. 16 Certificates):** **`19` live exact $\mathbb{Q}$ certificates** (`svh_pwz_dlmf_engine.rb`, `19/19` PASS).
+- **Grand Total Machine-Verified (A + B):** **`94 / 94` (`100%` machine-verified)** (`96` incl. `2` Lean helper lemmas; zero prose-only laws remaining).
+- **D (Computational Catalogs, Strictly Separate):** **`4,444` verified Argand clocks + `65` Gen-8 signature floors** (`482T+` checks, `0` hits), kept strictly separate from formal theorems.
 
 ![SVH Ecosystem Theorem Census Across All 4 Repositories](figures/fig_09_svh_ecosystem_theorem_census.svg)
 

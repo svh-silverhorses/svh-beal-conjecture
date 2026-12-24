@@ -50,8 +50,8 @@
 <rect x="36" y="28" width="372" height="22" rx="11" fill="#F59E0B"/>
 <text x="222" y="43" text-anchor="middle" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" font-weight="800">SVH HYPERGEOMETRIC &amp; MATHLIB4 · ROADMAP TO ℤ</text>
 <text x="424" y="43" fill="#94A3B8" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">BEAL CONJECTURE &amp; PWZ / DLMF VISUAL ATLAS · 2026 EDITION</text>
-<text x="36" y="77" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21.0" font-weight="800">From 67 Unique Lean 4 Theorems &amp; 19 PWZ/DLMF Certs to Full Integer Beal Closure</text>
-<text x="36" y="100" fill="#CBD5E1" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">The complete honest 2026 map: 86 machine-verified results today (94 unique total), updated 5-Pillar Mathlib4 status (Pillar 3 PR live), and the 3 doors to ℤ</text>
+<text x="36" y="77" fill="#FFFFFF" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21.0" font-weight="800">From 75 Unique Lean 4 Theorems &amp; 19 PWZ/DLMF Certs to Full Integer Beal Closure</text>
+<text x="36" y="100" fill="#CBD5E1" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="500">Complete 2026 map: 94/94 (100%) machine-verified (A1: 67 Beal/NT + A2: 8 Atlas/Book + B: 19 Exact-ℚ), Pillar 3 PR live, and 3 doors to ℤ</text>
 
 <!-- TOP LAYER: Destination — 3 Final Doors Over Z -->
 <rect x="24" y="128" width="1152" height="148" rx="12" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.3" filter="url(#cardShadow)"/>
@@ -143,28 +143,28 @@
 
 <!-- Foundation Card 1 -->
 <rect x="42" y="528" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
-<text x="223" y="548" text-anchor="middle" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="800">67 Unique Lean 4 Theorems (69 Gross · 71 w/ Lem.)</text>
-<text x="56" y="569" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• Polynomial Beal k[X] CLOSED (ProofF, 0 sorry)</text>
-<text x="56" y="588" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• Synthesis PR: ∀ p ≡ 11, 13 (mod 24) &amp; odd-p lock</text>
-<text x="56" y="607" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• Exact AM–GM, 2<tspan baseline-shift="super" font-size="72%">12</tspan> parity, A03 (6 → 3) &amp; γ ∈ ℤ</text>
+<text x="223" y="548" text-anchor="middle" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="800">75 Unique Lean 4 (A1: 67 Beal/NT + A2: 8 Laws)</text>
+<text x="56" y="569" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600">• A1: 67 Beal/NT (k[X] closed, mod 24 &amp; odd-p PR)</text>
+<text x="56" y="588" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600">• A2: 5 Atlas (M.1–S.3) + 3 Textbook Laws (Lean 4)</text>
+<text x="56" y="607" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600">• #print axioms verified: 0 sorryAx, std axioms only</text>
 
 <!-- Foundation Card 2 -->
 <rect x="419" y="528" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
-<text x="600" y="548" text-anchor="middle" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="800">19 / 19 PWZ (A=B) &amp; DLMF Certs + 482T+ Mesh</text>
+<text x="600" y="548" text-anchor="middle" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="800">B: 19 / 19 PWZ (A=B) &amp; DLMF + 482T+ Mesh</text>
 <text x="433" y="569" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• Exact-ℚ Gosper, 4 WZ certs &amp; Clausen <tspan baseline-shift="sub" font-size="72%">2</tspan>F<tspan baseline-shift="sub" font-size="72%">1</tspan><tspan baseline-shift="super" font-size="72%">2</tspan> = <tspan baseline-shift="sub" font-size="72%">3</tspan>F<tspan baseline-shift="sub" font-size="72%">2</tspan></text>
 <text x="433" y="588" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• DLMF §16.2 K = 0.789216 &amp; §16.8 Picard–Fuchs ODE</text>
 <text x="433" y="607" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• Gen-8 floors 10<tspan baseline-shift="super" font-size="72%">38.5</tspan> / 10<tspan baseline-shift="super" font-size="72%">40.0</tspan> / 10<tspan baseline-shift="super" font-size="72%">54.0</tspan> (strip 10<tspan baseline-shift="super" font-size="72%">109.24</tspan>)</text>
 
 <!-- Foundation Card 3 -->
 <rect x="796" y="528" width="362" height="96" rx="10" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.8"/>
-<text x="977" y="548" text-anchor="middle" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="800">94 Unique Verified Results · 4,444 Clocks · 4 Repos</text>
-<text x="810" y="569" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• 86 machine-verified + 8 Atlas/Textbook named laws</text>
-<text x="810" y="588" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">• Stochastic AHM Q<tspan baseline-shift="super" font-size="72%">∗</tspan> + Simpson–DFT (err 2.2 × 10<tspan baseline-shift="super" font-size="72%">−16</tspan>)</text>
+<text x="977" y="548" text-anchor="middle" fill="#047857" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" font-weight="800">94 / 94 Machine-Verified · 4,444 Clocks · 4 Repos</text>
+<text x="810" y="569" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600">• 100% machine-verified (75 Lean 4 + 19 Exact-ℚ)</text>
+<text x="810" y="588" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600">• Stochastic AHM Q<tspan baseline-shift="super" font-size="72%">∗</tspan> + Simpson–DFT (err 2.2 × 10<tspan baseline-shift="super" font-size="72%">−16</tspan>)</text>
 <text x="810" y="607" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.0" font-weight="600">• Foundations → Synthesis Nash: 79.37 → 85.03 (+5.66)</text>
 
 <!-- Bottom Key Takeaway Strip -->
 <rect x="24" y="646" width="1152" height="36" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
 <text x="42" y="669" fill="#0F172A" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.0" font-weight="800">KEY TAKEAWAY:</text>
-<text x="148" y="669" fill="#1E293B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.4" font-weight="600">Polynomial Beal over k[X] and 67 unique Lean 4 theorems (86 machine-verified) are live; Synthesis opens Pillar 3, leaving 4 pillars &amp; Doors A–B for ℤ.</text>
+<text x="148" y="669" fill="#1E293B" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" font-weight="600">Polynomial Beal k[X] and 75 Lean 4 theorems (A1: 67 Beal/NT + A2: 8 Laws = 94/94 machine-verified) are live; Synthesis opens Pillar 3 for ℤ.</text>
 
 </svg>
