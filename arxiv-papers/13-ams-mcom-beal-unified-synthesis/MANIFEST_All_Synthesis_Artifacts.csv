@@ -1,0 +1,19 @@
+Category,Path_or_Folder,Artifact_Count,Verification_Status,Summary
+AMS Submission Home,AMS_MCOM_Beal_Conjecture_Unified_Synthesis/README.md,1,AUDITED_23_RULES,Master landing page for the December 25 2026 AMS MCOM unified submission package
+AMS Typeset PDF,AMS_MCOM_Beal_Conjecture_Unified_Synthesis/SVH_Beal_Conjecture_Unified_Synthesis_AMS_MCOM.pdf,1,VISUAL_QA_VERIFIED,Natural-flow full-proof AMS MCOM journal PDF with embedded bold vector figures
+AMS LaTeX Manuscript,AMS_MCOM_Beal_Conjecture_Unified_Synthesis/SVH_Beal_Conjecture_Unified_Synthesis_AMS_MCOM.tex,1,AMSART_FORMATTED,Standalone 9-section amsart LaTeX manuscript (33 references MSC 2020)
+AMS Illustrated Companion,AMS_MCOM_Beal_Conjecture_Unified_Synthesis/SVH_Beal_Conjecture_Unified_Synthesis_Illustrated_Article.md,1,AUDITED_23_RULES,Single-page illustrated monograph uniting all 6 contributions 17 USC 102b framework and bridges
+AMS Editorial Cover Letter,AMS_MCOM_Beal_Conjecture_Unified_Synthesis/SVH_AMS_MCOM_Cover_Letter_Unified_Synthesis.md,1,AUDITED_23_RULES,Formal cover letter to AMS MCOM editors with honesty and anti-inflation disclosures
+AMS Source Tarball,AMS_MCOM_Beal_Conjecture_Unified_Synthesis/SVH_Beal_Conjecture_Unified_Synthesis_AMS_MCOM_Source.tar.gz,1,ARCHIVAL_TARBALL,Complete self-contained AMS/arXiv source and verification archive
+Formal Lean 4 PR (A1),lean4/SvhUnified/A03_Halberstadt_Symplectic_PR.lean,4 theorems,KERNEL_VERIFIED_0_SORRYAX,Infinite-family p == 11 or 13 mod 24 symplectic kill plus universal odd-p Window-2 lock
+Formal Lean 4 Laws (A2),lean4/SvhUnified/AtlasAndTextbookLaws.lean,8 theorems,KERNEL_VERIFIED_0_SORRYAX,All 5 Comparative Atlas theorems (M.1-S.3) and 3 Unified Textbook structural laws
+Formal Lean 4 Bridges (A3),lean4/SvhUnified/ClassicalToFrontierBridges.lean,6 theorems,KERNEL_VERIFIED_0_SORRYAX,Five Classical-Laws-to-Diophantine-Frontiers bridges (AM-GM lift EOQ j SL2Z Cardano/Vieta Simpson zeta4)
+Formal Lean 4 RH (A4),lean4/SvhUnified/RiemannHypothesisClockBridges.lean,4 theorems,KERNEL_VERIFIED_0_SORRYAX,Four RH Argand-Clock and SL2Z bridges (Critical-Line Clock Eisenstein order-3 Joukowsky Cardano-Jensen)
+Lean 4 Axiom Audit Log,lean4/SvhUnified/AXIOM_AUDIT_LOG.txt,22 theorems,ZERO_SORRYAX_STD_ONLY,Complete #print axioms verification log across all 4 Synthesis Lean 4 modules
+Symbolic PWZ/DLMF Engine,scripts/svh_pwz_dlmf_engine.rb,19 certs,19_OF_19_EXACT_Q_PASS,Exact-Q Gosper solver 4 WZ certs DLMF 16.2/16.3/16.5/16.8/16.12 Proof-Collision AHM and Simpson-DFT
+Classical-Laws Bridge Papers,17-USC-102b-Laws-to-Diophantine-Frontiers/,5 standalone + combined,AUDITED_AND_VERIFIED,17 USC 102b public-commons package: 5 dedicated proof tabs/papers plus combined 8-page paper and 10+46 certs
+RH Argand-Clock Article,Riemann_Hypothesis_Argand_Clock_SL2Z_Bridges/,1 paper + 31 certs,31_OF_31_CERTS_PASS,Full-proof RH Argand-clock and SL2Z bridges article with 2 bold SVGs and honest 3-wall boundary
+Revision Chapters,chapters/01..06_*.md,6 chapters,AUDITED_23_RULES,Six domain synthesis revisions implementing all conclusions from Benchmark Comparisons 01-06
+What-Improved & Status,what-improved/ + where-the-conjecture-stands/,8 files,AUDITED_23_RULES,Foundations-to-Synthesis uplift ledger 5-tier Beal honesty dossier and four exact remaining walls
+Theorem Census & Live Sync,THEOREM_CENSUS.md + BEAL_STATUS_LATEST.json,2 files,104_OF_104_VERIFIED,Audited 104/104 ecosystem census (85 Lean 4 + 19 exact-Q) and automated cross-repo status manifest
+Editorial Vector Figures,figures/ + bridge & RH figures/,20 SVGs,REXML_AND_RULE_20_PASS,Twenty high-contrast bold editorial SVGs with true Unicode math glyphs and tspan super/subscripts

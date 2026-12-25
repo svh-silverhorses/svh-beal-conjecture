@@ -1,0 +1,32 @@
+Cert_ID,Bridge_Group,Quantity_Tested,Computed_Value,Reference_or_Target,Residual_or_Err,Status
+RH-SL2Z-01,SL2(Z) Planck Factorization,M_g = S * M_mu & det(M_g) = 1,"[[1,-1],[1,0]]","[[1,-1],[1,0]]",0/1,PASS
+RH-SL2Z-02,Eisenstein Minimal Poly,M_g^3 = -I & M_g^2 - M_g + I = 0,"[[0,0],[0,0]]","[[0,0],[0,0]]",0/1,PASS
+RH-SL2Z-03,Functional-Eq Inversion,g(1-s)*g(s) = 1 & g = S o mu on Q(i),1/1,1/1,0/1,PASS
+RH-CLK-01,Critical-Line Argand Clock,rho_1 = 1/2 + 14.134725i (theta=4.052 deg),|w|=1.000000000000000; |zeta|=6.83e-15,|g(rho)| = 1; zeta(rho) = 0,6.83e-15,PASS
+RH-CLK-02,Critical-Line Argand Clock,rho_2 = 1/2 + 21.022040i (theta=2.725 deg),|w|=1.000000000000000; |zeta|=1.18e-14,|g(rho)| = 1; zeta(rho) = 0,1.18e-14,PASS
+RH-CLK-03,Critical-Line Argand Clock,rho_3 = 1/2 + 25.010858i (theta=2.291 deg),|w|=1.000000000000000; |zeta|=7.48e-15,|g(rho)| = 1; zeta(rho) = 0,7.48e-15,PASS
+RH-CLK-04,Critical-Line Argand Clock,rho_4 = 1/2 + 30.424876i (theta=1.883 deg),|w|=1.000000000000000; |zeta|=1.36e-15,|g(rho)| = 1; zeta(rho) = 0,1.36e-15,PASS
+RH-CLK-05,Critical-Line Argand Clock,rho_5 = 1/2 + 32.935062i (theta=1.740 deg),|w|=1.000000000000000; |zeta|=1.28e-14,|g(rho)| = 1; zeta(rho) = 0,1.28e-14,PASS
+RH-CLK-06,Critical-Line Argand Clock,rho_6 = 1/2 + 37.586178i (theta=1.524 deg),|w|=1.000000000000000; |zeta|=1.07e-14,|g(rho)| = 1; zeta(rho) = 0,1.07e-14,PASS
+RH-CLK-07,Critical-Line Argand Clock,rho_7 = 1/2 + 40.918719i (theta=1.400 deg),|w|=1.000000000000000; |zeta|=8.21e-15,|g(rho)| = 1; zeta(rho) = 0,8.21e-15,PASS
+RH-CLK-08,Critical-Line Argand Clock,rho_8 = 1/2 + 43.327073i (theta=1.322 deg),|w|=1.000000000000000; |zeta|=2.28e-14,|g(rho)| = 1; zeta(rho) = 0,2.28e-14,PASS
+RH-CLK-09,Critical-Line Argand Clock,rho_9 = 1/2 + 48.005151i (theta=1.193 deg),|w|=1.000000000000000; |zeta|=1.44e-14,|g(rho)| = 1; zeta(rho) = 0,1.44e-14,PASS
+RH-CLK-10,Critical-Line Argand Clock,rho_10 = 1/2 + 49.773832i (theta=1.151 deg),|w|=1.000000000000000; |zeta|=1.83e-14,|g(rho)| = 1; zeta(rho) = 0,1.83e-14,PASS
+RH-LI-01,Li Criterion Coefficient,lambda_1 (Cauchy 64-pt |s-1|=0.5),0.023095708966,Exact 0.023095708966 > 0,1.84e-15,PASS
+RH-LI-02,Li Criterion Coefficient,lambda_2 (Cauchy 64-pt |s-1|=0.5),0.092345735228,Strict positivity > 0,1.53e-16,PASS
+RH-LI-03,Li Criterion Coefficient,lambda_3 (Cauchy 64-pt |s-1|=0.5),0.207638920554,Strict positivity > 0,2.89e-16,PASS
+RH-LI-04,Li Criterion Coefficient,lambda_4 (Cauchy 64-pt |s-1|=0.5),0.368790479492,Strict positivity > 0,3.24e-15,PASS
+RH-LI-05,Li Criterion Coefficient,lambda_5 (Cauchy 64-pt |s-1|=0.5),0.575542714461,Strict positivity > 0,7.91e-15,PASS
+RH-LI-06,Li Criterion Coefficient,lambda_6 (Cauchy 64-pt |s-1|=0.5),0.827566012282,Strict positivity > 0,1.22e-14,PASS
+RH-JOUK-01,EOQ Joukowsky Off-Line Gap,rho_off = 0.75 + 14.134725i (r = |g(rho)|),r=0.99875142; J(r)=1.0000007804 > 1,J(r) > 1 => r^n + r^(-n) -> inf,2.22e-16,PASS
+RH-MERT-01,Mertens Mobius Sieve,M(10) & M(X)/sqrt(X),M=-1; M/sqrt(X)=-0.316228,Exact integer M(10) = -1,0/1,PASS
+RH-MERT-02,Mertens Mobius Sieve,M(100) & M(X)/sqrt(X),M=1; M/sqrt(X)=+0.100000,Exact integer M(100) = 1,0/1,PASS
+RH-MERT-03,Mertens Mobius Sieve,M(1000) & M(X)/sqrt(X),M=2; M/sqrt(X)=+0.063246,Exact integer M(1000) = 2,0/1,PASS
+RH-MERT-04,Mertens Mobius Sieve,M(10000) & M(X)/sqrt(X),M=-23; M/sqrt(X)=-0.230000,Exact integer M(10000) = -23,0/1,PASS
+RH-MERT-05,Mertens Mobius Sieve,M(100000) & M(X)/sqrt(X),M=-48; M/sqrt(X)=-0.151789,Exact integer M(100000) = -48,0/1,PASS
+RH-JENS-00,Cardano-Jensen Degree 3,"J^(3,0)(X) depressed cubic disc",Delta=3.2423e+08 > 0; roots=[-70.37; -49.20; -28.76],Hyperbolic (-4p^3 - 27q^2 > 0),1.58e-12,PASS
+RH-JENS-01,Cardano-Jensen Degree 3,"J^(3,1)(X) depressed cubic disc",Delta=2.9535e+08 > 0; roots=[-72.79; -51.77; -31.81],Hyperbolic (-4p^3 - 27q^2 > 0),5.03e-13,PASS
+RH-JENS-02,Cardano-Jensen Degree 3,"J^(3,2)(X) depressed cubic disc",Delta=2.7581e+08 > 0; roots=[-75.09; -54.21; -34.58],Hyperbolic (-4p^3 - 27q^2 > 0),3.78e-13,PASS
+RH-JENS-03,Cardano-Jensen Degree 3,"J^(3,3)(X) depressed cubic disc",Delta=2.6200e+08 > 0; roots=[-77.31; -56.53; -37.14],Hyperbolic (-4p^3 - 27q^2 > 0),2.06e-12,PASS
+RH-JENS-04,Cardano-Jensen Degree 3,"J^(3,4)(X) depressed cubic disc",Delta=2.5196e+08 > 0; roots=[-79.43; -58.74; -39.52],Hyperbolic (-4p^3 - 27q^2 > 0),1.37e-12,PASS
+RH-JENS-05,Cardano-Jensen Degree 3,"J^(3,5)(X) depressed cubic disc",Delta=2.4449e+08 > 0; roots=[-81.49; -60.86; -41.77],Hyperbolic (-4p^3 - 27q^2 > 0),6.45e-12,PASS

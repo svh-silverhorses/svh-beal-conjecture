@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-label="Free AM-GM and Eisenstein Proof-Collision Lift and Beal-Frey j-Invariant Law">
+  <defs>
+    <linearGradient id="hdrGrad1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="55%" stop-color="#132238"/>
+      <stop offset="100%" stop-color="#0F2942"/>
+    </linearGradient>
+    <linearGradient id="accent1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp white canvas background for dark/light mode GitHub compatibility -->
+  <rect x="0" y="0" width="1120" height="620" rx="14" fill="#FFFFFF"/>
+
+  <!-- Header Band -->
+  <rect x="16" y="14" width="1088" height="74" rx="11" fill="url(#hdrGrad1)"/>
+  <rect x="16" y="83" width="1088" height="5" rx="2" fill="url(#accent1)"/>
+  <text x="36" y="45" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800">Figure 1. Free AM–GM + Eisenstein Proof-Collision Lift &amp; Beal–Frey j-Invariant Law</text>
+  <text x="36" y="69" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.2" font-weight="500">Weighted AM–GM raises Modified Szpiro ceilings 12×–24.6× with zero extra compute · EOQ Joukowsky J(k) locks j(E) ≥ 1,728</text>
+
+  <!-- Panel A Frame -->
+  <rect x="20" y="106" width="528" height="422" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <rect x="20" y="106" width="528" height="36" rx="10" fill="#0369A1"/>
+  <text x="38" y="129" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800">A. Free Szpiro Ceiling Boost (K = 8) via AM–GM + Eisenstein</text>
+  <rect x="38" y="150" width="14" height="10" rx="2" fill="#0284C7"/>
+  <text x="58" y="159" fill="#0C4A6E" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">Pure Integer AM–GM (Lean 4 Proved, ~98.6% of Gain)</text>
+  <rect x="358" y="150" width="14" height="10" rx="2" fill="#059669"/>
+  <text x="378" y="159" fill="#065F46" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700">+ Joint Eisenstein Tip</text>
+  <rect x="38" y="172" width="496" height="64" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="48" y="196" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.0" font-weight="800">(3, 5, 7)</text>
+<text x="48" y="216" fill="#475569" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">u* = 0.586</text>
+<rect x="144.0" y="181" width="268" height="22" rx="5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+<rect x="144.0" y="181" width="168.1" height="22" rx="5" fill="#059669"/>
+<rect x="144.0" y="181" width="161.0" height="22" rx="5" fill="url(#blueGrad)"/>
+<text x="424" y="197" fill="#0369A1" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="800">17.56×</text>
+<text x="424" y="216" fill="#047857" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">+1.24 dec</text>
+<text x="144.0" y="221" fill="#1E293B" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.0" font-weight="700">C<tspan baseline-shift="sub" font-size="72%">0</tspan><tspan baseline-shift="super" font-size="72%">max</tspan>: 10<tspan baseline-shift="super" font-size="72%">21.15</tspan> → <tspan fill="#047857">10<tspan baseline-shift="super" font-size="72%">22.40</tspan></tspan> (equiv. 128× M)</text>
+<rect x="38" y="250" width="496" height="64" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="48" y="274" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.0" font-weight="800">(3, 4, 13)</text>
+<text x="48" y="294" fill="#475569" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">u* = 0.550</text>
+<rect x="144.0" y="259" width="268" height="22" rx="5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+<rect x="144.0" y="259" width="235.1" height="22" rx="5" fill="#059669"/>
+<rect x="144.0" y="259" width="231.8" height="22" rx="5" fill="url(#blueGrad)"/>
+<text x="424" y="275" fill="#0369A1" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="800">24.56×</text>
+<text x="424" y="294" fill="#047857" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">+1.39 dec</text>
+<text x="144.0" y="299" fill="#1E293B" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.0" font-weight="700">C<tspan baseline-shift="sub" font-size="72%">0</tspan><tspan baseline-shift="super" font-size="72%">max</tspan>: 10<tspan baseline-shift="super" font-size="72%">27.14</tspan> → <tspan fill="#047857">10<tspan baseline-shift="super" font-size="72%">28.53</tspan></tspan> (equiv. 86× M)</text>
+<rect x="38" y="328" width="496" height="64" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="48" y="352" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.0" font-weight="800">(3, 4, 23)</text>
+<text x="48" y="372" fill="#475569" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">u* = 0.550</text>
+<rect x="144.0" y="337" width="268" height="22" rx="5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+<rect x="144.0" y="337" width="235.1" height="22" rx="5" fill="#059669"/>
+<rect x="144.0" y="337" width="231.8" height="22" rx="5" fill="url(#blueGrad)"/>
+<text x="424" y="353" fill="#0369A1" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="800">24.56×</text>
+<text x="424" y="372" fill="#047857" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">+1.39 dec</text>
+<text x="144.0" y="377" fill="#1E293B" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.0" font-weight="700">C<tspan baseline-shift="sub" font-size="72%">0</tspan><tspan baseline-shift="super" font-size="72%">max</tspan>: 10<tspan baseline-shift="super" font-size="72%">41.29</tspan> → <tspan fill="#047857">10<tspan baseline-shift="super" font-size="72%">42.68</tspan></tspan> (equiv. 26× M)</text>
+<rect x="38" y="406" width="496" height="64" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="48" y="430" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.0" font-weight="800">(4, 5, 23)</text>
+<text x="48" y="450" fill="#475569" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600">u* = 0.536</text>
+<rect x="144.0" y="415" width="268" height="22" rx="5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+<rect x="144.0" y="415" width="114.4" height="22" rx="5" fill="#059669"/>
+<rect x="144.0" y="415" width="113.5" height="22" rx="5" fill="url(#blueGrad)"/>
+<text x="424" y="431" fill="#0369A1" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="800">11.95×</text>
+<text x="424" y="450" fill="#047857" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">+1.08 dec</text>
+<text x="144.0" y="455" fill="#1E293B" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.0" font-weight="700">C<tspan baseline-shift="sub" font-size="72%">0</tspan><tspan baseline-shift="super" font-size="72%">max</tspan>: 10<tspan baseline-shift="super" font-size="72%">109.24</tspan> → <tspan fill="#047857">10<tspan baseline-shift="super" font-size="72%">110.32</tspan></tspan> (equiv. 3× M)</text>
+
+  <text x="284" y="512" text-anchor="middle" fill="#475569" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700">Pure-Integer Law: (x+y)<tspan baseline-shift="super" font-size="72%">x+y</tspan>·(AB)<tspan baseline-shift="super" font-size="72%">xy</tspan> ≤ x<tspan baseline-shift="super" font-size="72%">x</tspan>·y<tspan baseline-shift="super" font-size="72%">y</tspan>·C<tspan baseline-shift="super" font-size="72%">z(x+y)</tspan>  (Zero Extra Hardware Runtime)</text>
+
+  <!-- Panel B Frame -->
+  <rect x="564" y="106" width="536" height="422" rx="12" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+  <rect x="564" y="106" width="536" height="36" rx="10" fill="#0F766E"/>
+  <text x="582" y="129" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="800">B. Beal–Frey j-Invariant as EOQ Joukowsky Curve J(k)</text>
+
+  <!-- Plot area -->
+  <rect x="626.0" y="176.0" width="438.0" height="286.0" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.6"/>
+  <line x1="626.0" y1="462.0" x2="1064.0" y2="462.0" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="618.0" y="466.0" text-anchor="end" fill="#475569" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600">1,000</text>
+<line x1="626.0" y1="419.5" x2="1064.0" y2="419.5" stroke="#059669" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="618.0" y="423.5" text-anchor="end" fill="#047857" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="800">1,728</text>
+<line x1="626.0" y1="376.7" x2="1064.0" y2="376.7" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="618.0" y="380.7" text-anchor="end" fill="#475569" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600">3,000</text>
+<line x1="626.0" y1="283.2" x2="1064.0" y2="283.2" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="618.0" y="287.2" text-anchor="end" fill="#475569" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600">10,000</text>
+<line x1="626.0" y1="198.0" x2="1064.0" y2="198.0" stroke="#E2E8F0" stroke-width="1.0" />
+<text x="618.0" y="202.0" text-anchor="end" fill="#475569" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="600">30,000</text>
+
+  <line x1="626.0" y1="176.0" x2="626.0" y2="462.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="626.0" y="480.0" text-anchor="middle" fill="#475569" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">0.1</text>
+<line x1="713.1" y1="176.0" x2="713.1" y2="462.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="713.1" y="480.0" text-anchor="middle" fill="#475569" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">1/4</text>
+<line x1="779.1" y1="176.0" x2="779.1" y2="462.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="779.1" y="480.0" text-anchor="middle" fill="#475569" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">1/2</text>
+<line x1="845.0" y1="176.0" x2="845.0" y2="462.0" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="845.0" y="480.0" text-anchor="middle" fill="#0F172A" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="800">1</text>
+<line x1="910.9" y1="176.0" x2="910.9" y2="462.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="910.9" y="480.0" text-anchor="middle" fill="#475569" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2</text>
+<line x1="976.9" y1="176.0" x2="976.9" y2="462.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="976.9" y="480.0" text-anchor="middle" fill="#475569" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">4</text>
+<line x1="1064.0" y1="176.0" x2="1064.0" y2="462.0" stroke="#F1F5F9" stroke-width="1.0"/>
+<text x="1064.0" y="480.0" text-anchor="middle" fill="#475569" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">10</text>
+
+  <polyline points="626.0,200.8 628.2,204.1 630.4,207.4 632.6,210.7 634.8,214.0 637.0,217.3 639.1,220.6 641.3,223.8 643.5,227.1 645.7,230.3 647.9,233.6 650.1,236.8 652.3,240.0 654.5,243.2 656.7,246.4 658.8,249.6 661.0,252.8 663.2,255.9 665.4,259.1 667.6,262.2 669.8,265.4 672.0,268.5 674.2,271.6 676.4,274.7 678.6,277.7 680.8,280.8 682.9,283.8 685.1,286.8 687.3,289.8 689.5,292.8 691.7,295.8 693.9,298.8 696.1,301.7 698.3,304.6 700.5,307.5 702.6,310.4 704.8,313.2 707.0,316.1 709.2,318.9 711.4,321.7 713.6,324.4 715.8,327.2 718.0,329.9 720.2,332.6 722.4,335.2 724.6,337.9 726.7,340.5 728.9,343.1 731.1,345.6 733.3,348.1 735.5,350.6 737.7,353.1 739.9,355.5 742.1,357.9 744.3,360.3 746.4,362.6 748.6,364.9 750.8,367.2 753.0,369.4 755.2,371.6 757.4,373.8 759.6,375.9 761.8,377.9 764.0,380.0 766.2,382.0 768.4,383.9 770.5,385.8 772.7,387.7 774.9,389.5 777.1,391.2 779.3,393.0 781.5,394.6 783.7,396.3 785.9,397.8 788.1,399.4 790.2,400.8 792.4,402.3 794.6,403.6 796.8,405.0 799.0,406.2 801.2,407.4 803.4,408.6 805.6,409.7 807.8,410.7 810.0,411.7 812.2,412.7 814.3,413.5 816.5,414.4 818.7,415.1 820.9,415.8 823.1,416.5 825.3,417.0 827.5,417.6 829.7,418.0 831.9,418.4 834.0,418.8 836.2,419.0 838.4,419.3 840.6,419.4 842.8,419.5 845.0,419.5 847.2,419.5 849.4,419.4 851.6,419.3 853.8,419.0 856.0,418.8 858.1,418.4 860.3,418.0 862.5,417.6 864.7,417.0 866.9,416.5 869.1,415.8 871.3,415.1 873.5,414.4 875.7,413.5 877.8,412.7 880.0,411.7 882.2,410.7 884.4,409.7 886.6,408.6 888.8,407.4 891.0,406.2 893.2,405.0 895.4,403.6 897.6,402.3 899.8,400.8 901.9,399.4 904.1,397.8 906.3,396.3 908.5,394.6 910.7,393.0 912.9,391.2 915.1,389.5 917.3,387.7 919.5,385.8 921.6,383.9 923.8,382.0 926.0,380.0 928.2,377.9 930.4,375.9 932.6,373.8 934.8,371.6 937.0,369.4 939.2,367.2 941.4,364.9 943.6,362.6 945.7,360.3 947.9,357.9 950.1,355.5 952.3,353.1 954.5,350.6 956.7,348.1 958.9,345.6 961.1,343.1 963.3,340.5 965.4,337.9 967.6,335.2 969.8,332.6 972.0,329.9 974.2,327.2 976.4,324.4 978.6,321.7 980.8,318.9 983.0,316.1 985.2,313.2 987.4,310.4 989.5,307.5 991.7,304.6 993.9,301.7 996.1,298.8 998.3,295.8 1000.5,292.8 1002.7,289.8 1004.9,286.8 1007.1,283.8 1009.2,280.8 1011.4,277.7 1013.6,274.7 1015.8,271.6 1018.0,268.5 1020.2,265.4 1022.4,262.2 1024.6,259.1 1026.8,255.9 1029.0,252.8 1031.2,249.6 1033.3,246.4 1035.5,243.2 1037.7,240.0 1039.9,236.8 1042.1,233.6 1044.3,230.3 1046.5,227.1 1048.7,223.8 1050.9,220.6 1053.0,217.3 1055.2,214.0 1057.4,210.7 1059.6,207.4 1061.8,204.1 1064.0,200.8" fill="none" stroke="#0369A1" stroke-width="3.2"/>
+
+  <!-- Symmetric Joukowsky mirror pairs -->
+  <line x1="779.1" y1="392.8" x2="910.9" y2="392.8" stroke="#D97706" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <circle cx="779.1" cy="392.8" r="5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="910.9" cy="392.8" r="5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="845.0" y="384.8" text-anchor="middle" fill="#B45309" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="800">k = 1/2 &amp; 2 → j = 2,439</text>
+
+  <line x1="740.5" y1="356.2" x2="949.5" y2="356.2" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <circle cx="740.5" cy="356.2" r="4.8" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"/>
+  <circle cx="949.5" cy="356.2" r="4.8" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="845.0" y="348.2" text-anchor="middle" fill="#6D28D9" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.8" font-weight="800">k = 1/3 &amp; 3 → j = 3,906</text>
+
+  <!-- Global AM-GM CM Minimum at k = 1, j = 1728 -->
+  <circle cx="845.0" cy="419.5" r="7.5" fill="#059669" stroke="#FFFFFF" stroke-width="2.2"/>
+  <rect x="723.0" y="433.5" width="244" height="40" rx="7" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+  <text x="845.0" y="450.5" text-anchor="middle" fill="#065F46" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.4" font-weight="800">Exact AM–GM Floor: k = 1, J(1) = 1</text>
+  <text x="845.0" y="466.5" text-anchor="middle" fill="#047857" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700">φ = 1/2 · j(E) = 1,728 (Gaussian CM)</text>
+
+  <!-- Formula pill inside top center of plot -->
+  <rect x="698" y="186" width="294" height="40" rx="7" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.5"/>
+  <text x="845" y="203" text-anchor="middle" fill="#0C4A6E" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="800">j(E) = 128 · (2J(k) + 1)<tspan baseline-shift="super" font-size="72%">3</tspan> / (J(k) + 1)</text>
+  <text x="845" y="219" text-anchor="middle" fill="#475569" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.6" font-weight="700">= 256 · (1 − φ + φ<tspan baseline-shift="super" font-size="72%">2</tspan>)<tspan baseline-shift="super" font-size="72%">3</tspan> / [φ<tspan baseline-shift="super" font-size="72%">2</tspan>(1 − φ)<tspan baseline-shift="super" font-size="72%">2</tspan>]</text>
+
+  <!-- Axis titles -->
+  <text x="845.0" y="502.0" text-anchor="middle" fill="#0F172A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700">Beal Power-Balance Ratio k = A<tspan baseline-shift="super" font-size="72%">x</tspan> / B<tspan baseline-shift="super" font-size="72%">y</tspan> (Log Scale · Exact k ↔ 1/k Symmetry)</text>
+
+  <!-- Bottom Dark Verification Strip -->
+  <rect x="20" y="544" width="1080" height="58" rx="10" fill="#0B1220"/>
+  <text x="40" y="569" fill="#38BDF8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="800">Lean 4 + Mathlib4 Kernel Verified (ClassicalToFrontierBridges.lean · 0 sorryAx · #print axioms Audited)</text>
+  <text x="40" y="590" fill="#E2E8F0" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.0" font-weight="600">(3,4,13): 823,543·(AB)<tspan baseline-shift="super" font-size="72%">12</tspan> ≤ 6,912·C<tspan baseline-shift="super" font-size="72%">7p</tspan> (+1.39 dec) · j(E) − 1,728 = 64(J−1)(4J+5)<tspan baseline-shift="super" font-size="72%">2</tspan>/(J+1) ≥ 0 · 0.00e+00 Residual</text>
+</svg>
