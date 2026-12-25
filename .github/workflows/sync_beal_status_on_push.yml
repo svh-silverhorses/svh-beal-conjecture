@@ -1,0 +1,44 @@
+name: Auto-Sync Latest Beal Conjecture Status
+
+on:
+  push:
+    branches:
+      - main
+  repository_dispatch:
+    types:
+      - synthesis-push
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: svh-beal-readme-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-latest-beal-status:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout svh-beal-conjecture
+        uses: actions/checkout@v4
+
+      - name: Sync latest Beal status block from svh-beal-hypergeometric-synthesis
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ruby -EUTF-8 scripts/sync_beal_status_readme.rb
+
+      - name: Commit updated README.md if changed
+        run: |
+          if ! git diff --quiet README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "Auto-sync latest Beal Conjecture status from svh-beal-hypergeometric-synthesis [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "README.md is already in sync with svh-beal-hypergeometric-synthesis."
+          fi
