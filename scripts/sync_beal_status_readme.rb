@@ -11,25 +11,42 @@ ROOT = File.expand_path('..', __dir__)
 README_PATH = File.join(ROOT, 'README.md')
 SYNTH_REPO = 'svh-silverhorses/svh-beal-hypergeometric-synthesis'
 MANIFEST_URL = "https://raw.githubusercontent.com/#{SYNTH_REPO}/main/BEAL_STATUS_LATEST.json"
+MANIFEST_API_URL = "https://api.github.com/repos/#{SYNTH_REPO}/contents/BEAL_STATUS_LATEST.json"
 COMMIT_API_URL = "https://api.github.com/repos/#{SYNTH_REPO}/commits/main"
 
-def fetch_json(url, headers = {})
-  uri = URI.parse(url)
-  req = Net::HTTP::Get.new(uri)
-  req['User-Agent'] = 'svh-beal-status-sync/1.0'
-  headers.each { |k, v| req[k] = v }
-  resp = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 15, read_timeout: 20) do |http|
-    http.request(req)
+def fetch_json(url, headers = {}, retries: 4)
+  last_err = nil
+  retries.times do |attempt|
+    begin
+      uri = URI.parse(url)
+      req = Net::HTTP::Get.new(uri)
+      req['User-Agent'] = 'svh-beal-status-sync/1.1'
+      headers.each { |k, v| req[k] = v }
+      resp = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 15, read_timeout: 20) do |http|
+        http.request(req)
+      end
+      return JSON.parse(resp.body) if resp.is_a?(Net::HTTPSuccess)
+      last_err = "HTTP #{resp.code} fetching #{url}"
+    rescue => e
+      last_err = "#{e.class}: #{e.message}"
+    end
+    sleep(2 ** attempt) if attempt < retries - 1
   end
-  raise "HTTP #{resp.code} fetching #{url}" unless resp.is_a?(Net::HTTPSuccess)
-  JSON.parse(resp.body)
+  raise last_err
 end
 
 # Allow local testing via ENV['LOCAL_MANIFEST_PATH'] before GitHub push
 manifest = if ENV['LOCAL_MANIFEST_PATH'] && File.file?(ENV['LOCAL_MANIFEST_PATH'])
              JSON.parse(File.read(ENV['LOCAL_MANIFEST_PATH'], encoding: 'UTF-8'))
            else
-             fetch_json(MANIFEST_URL)
+             api_headers = { 'Accept' => 'application/vnd.github.raw+json' }
+             api_headers['Authorization'] = "Bearer #{ENV['GITHUB_TOKEN']}" if ENV['GITHUB_TOKEN'] && !ENV['GITHUB_TOKEN'].empty?
+             begin
+               fetch_json(MANIFEST_API_URL, api_headers)
+             rescue => e
+               warn "GitHub Contents API fallback (#{e.message}); trying raw.githubusercontent.com..."
+               fetch_json(MANIFEST_URL)
+             end
            end
 
 # Optionally enrich commit SHA/date directly from live GitHub Commits API
