@@ -13,6 +13,7 @@ A^x + B^y = C^z, \qquad x, y, z \ge 3, \qquad \gcd(A, B, C) = 1.
 <!-- SVH-AUTO-BEAL-STATUS:START -->
 > [!IMPORTANT]
 > **Most Updated Edition — Where Beal's Conjecture Stands Today (December 25, 2026 · Auto-Synced on Every Push):**
+>
 > [![Audited SVH Census](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsvh-silverhorses%2Fsvh-beal-hypergeometric-synthesis%2Fmain%2FBEAL_STATUS_LATEST.json&query=%24.census.summary_badge&label=Audited%20SVH%20Census&color=059669)](https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis/blob/main/THEOREM_CENSUS.md)
 > [![Beal Szpiro Ceiling](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsvh-silverhorses%2Fsvh-beal-hypergeometric-synthesis%2Fmain%2FBEAL_STATUS_LATEST.json&query=%24.beal_szpiro_lift.max_ceiling_badge&label=Beal%20Szpiro%20Ceiling&color=1d4ed8)](https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis/tree/main/17-USC-102b-Laws-to-Diophantine-Frontiers/01_Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost)
 > [![Latest Synthesis Push](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsvh-silverhorses%2Fsvh-beal-hypergeometric-synthesis%2Fmain%2FBEAL_STATUS_LATEST.json&query=%24.status_badge_label&label=Latest%20Synthesis%20Push&color=6d28d9)](https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis/commit/1d415c0)
@@ -40,7 +41,9 @@ A^x + B^y = C^z, \qquad x, y, z \ge 3, \qquad \gcd(A, B, C) = 1.
 
 ![SVH Beal Conjecture Visual Blueprint](guides-and-roadmaps/diagrams/fig12_stage11_12_mathlib_roadmap_two_doors.png)
 
-<!-- SVH-AUTO-BP:START -->### Upgraded Visual Blueprint (Hypergeometric & Mathlib4 Edition — Most Updated Beal Status): 75 → 85 Unique Lean 4 Theorems (`104/104` Ecosystem) → 3 Final Doors to $`\mathbb{Z}`$<!-- SVH-AUTO-BP:END -->
+<!-- SVH-AUTO-BP:START -->
+### Upgraded Visual Blueprint (Hypergeometric & Mathlib4 Edition — Most Updated Beal Status): 75 → 85 Unique Lean 4 Theorems (`104/104` Ecosystem) → 3 Final Doors to $`\mathbb{Z}`$
+<!-- SVH-AUTO-BP:END -->
 
 ![SVH Hypergeometric & Mathlib4 Five Pillars and Three Final Doors to Integer Beal Closure](arxiv-papers/13-ams-hypergeometric-mathlib4-edition/figures/fig_10_five_pillars_and_three_doors_roadmap.svg)
 

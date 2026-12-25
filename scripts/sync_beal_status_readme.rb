@@ -82,6 +82,7 @@ auto_block = <<~MD.chomp
 <!-- SVH-AUTO-BEAL-STATUS:START -->
 > [!IMPORTANT]
 > **Most Updated Edition — Where Beal's Conjecture Stands Today (#{live_date_display} · Auto-Synced on Every Push):**
+>
 > [![Audited SVH Census](#{badge_census})](https://github.com/#{SYNTH_REPO}/blob/main/THEOREM_CENSUS.md)
 > [![Beal Szpiro Ceiling](#{badge_ceiling})](https://github.com/#{SYNTH_REPO}/tree/main/17-USC-102b-Laws-to-Diophantine-Frontiers/01_Weighted_AMGM_Eisenstein_Beal_Szpiro_Boost)
 > [![Latest Synthesis Push](#{badge_sync})](https://github.com/#{SYNTH_REPO}/commit/#{live_sha})
@@ -116,7 +117,7 @@ end
 
 bp_pat = /<!-- SVH-AUTO-BP:START -->.*?<!-- SVH-AUTO-BP:END -->/m
 if updated.match?(bp_pat)
-  bp_snippet = "<!-- SVH-AUTO-BP:START -->### Upgraded Visual Blueprint (Hypergeometric & Mathlib4 Edition — Most Updated Beal Status): 75 → #{lean_u} Unique Lean 4 Theorems (`#{grand}/#{grand}` Ecosystem) → 3 Final Doors to $`\\mathbb{Z}`$<!-- SVH-AUTO-BP:END -->"
+  bp_snippet = "<!-- SVH-AUTO-BP:START -->\n### Upgraded Visual Blueprint (Hypergeometric & Mathlib4 Edition — Most Updated Beal Status): 75 → #{lean_u} Unique Lean 4 Theorems (`#{grand}/#{grand}` Ecosystem) → 3 Final Doors to $`\\mathbb{Z}`$\n<!-- SVH-AUTO-BP:END -->"
   updated = updated.sub(bp_pat, bp_snippet)
 end
 
