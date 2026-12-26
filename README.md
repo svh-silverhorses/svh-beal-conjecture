@@ -1,7 +1,7 @@
 # SVH Beal Conjecture Program — Lean 4 Proofs, C++20/Python Engines & Papers
 
 [![Lean 4 Formal Verification](https://github.com/svh-silverhorses/svh-beal-conjecture/actions/workflows/lean_ci.yml/badge.svg)](https://github.com/svh-silverhorses/svh-beal-conjecture/actions/workflows/lean_ci.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25140123.svg)](https://doi.org/10.5281/zenodo.25140123)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25648055.svg)](https://doi.org/10.5281/zenodo.25648055)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Formal **Lean 4 + Mathlib** verification modules (**65/65 CI-passing theorems**), reproducible **C++20 / ARM64 NEON** and **Python** computational engines (`482T+` checks), **11 arXiv-ready LaTeX** manuscripts (SVH Monograph Series I–XI), step-by-step **study guides & Mathlib/arXiv roadmaps**, and an offline **9-chamber 3D Proof-Collision & Gate-Breaker interactive visualizer** for the Beal Conjecture:
